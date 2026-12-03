@@ -212,7 +212,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.1.21</title>
+  <title>Builder-a4u v9.1.24</title>
   
   <script src="https://cdn.tailwindcss.com">
   // v9.0.42: 대상 폴더 변경 시 실시간 경로 미리보기
@@ -260,9 +260,9 @@
   <!-- 미리보기 화면 캡처용 html2canvas 라이브러리 -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   
-  <link rel="manifest" href="./manifest.json?v=9.1.21">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.1.21">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.1.21">
+  <link rel="manifest" href="./manifest.json?v=9.1.24">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.1.24">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.1.24">
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=9.1.20">
   
   <style>
@@ -551,7 +551,7 @@ body.modal-open { overflow: hidden; position: fixed; width: 100%; height: 100%; 
     .card { box-shadow: none !important; }
   }
   #livePreviewBox:not(.active) #livePreviewFrame { display: none !important; content-visibility: hidden !important; }
-  #livePreviewFrame { content-visibility: auto; contain: strict; }
+  #livePreviewFrame { content-visibility: visible; contain: none; }
   html.perf-lite *, html.perf-lite *::before, html.perf-lite *::after { animation: none !important; transition: none !important; }
   /* v9.1.20 FIX: 경량모드 ON이면 다른 코드가 박스를 강제로 띄워도 CSS로 막음 */
   html.perf-lite #livePreviewBox { display: none !important; visibility: hidden !important; }
@@ -678,7 +678,7 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.1.21</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.1.24</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
@@ -890,7 +890,7 @@ window.__perfToggle = function(){
         <h2 class="font-bold text-[11.5px] text-blue-600 dark:text-blue-400 flex items-center gap-1"><span class="animate-pulse">📡</span> 실시간 빌드 로그</h2>
         <button id="clearLogBtn" class="btn text-[9px] py-0.5 px-2 border-gray-300">지우기</button>
       </div>
-      <div id="logArea" class="log h-[210px] bg-white dark:bg-[#0a0c10] shadow-inner text-[11px]"><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 2:08:44] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 2:08:44] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 2:08:46] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 4:26:31] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 4:26:31] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 4:26:33] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:31:57] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:31:57] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:31:59] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:58:35] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:58:35] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:58:37] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:49:26] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:49:26] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:49:28] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 6:12:21] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 6:12:21] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 6:12:22] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:44:18] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:44:18] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:44:20] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오전 11:00:02] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오전 11:00:02] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 11:36:09] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 11:36:09] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 11:36:11] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:52:09] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:52:09] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:52:11] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 4:27:32] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 4:27:32] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 4:27:34] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div></div>
+      <div id="logArea" class="log h-[210px] bg-white dark:bg-[#0a0c10] shadow-inner text-[11px]"><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 2:08:44] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 2:08:44] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 2:08:46] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 4:26:31] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 4:26:31] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 4:26:33] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:31:57] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:31:57] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:31:59] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:58:35] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:58:35] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:58:37] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:49:26] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:49:26] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:49:28] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 6:12:21] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 6:12:21] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 6:12:22] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:44:18] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:44:18] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:44:20] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오전 11:00:02] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오전 11:00:02] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 11:36:09] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 11:36:09] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 11:36:11] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:52:09] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:52:09] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:52:11] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:03:10] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:03:10] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:03:12] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div></div>
     </div>
   </div>
 </div>
@@ -1724,7 +1724,7 @@ window.__perfToggle = function(){
 규칙:
 - 여러 곳 수정 시 블록 여러 개 출력
 - SEARCH는 원본에 100% 존재하는 코드만
-- 마지막에 [빌드 넘버: v9.1.21] [요약: ...] 형식 한 줄 추가
+- 마지막에 [빌드 넘버: v9.1.24] [요약: ...] 형식 한 줄 추가
 
 [아이디어 목록]
 ${ideaText}
@@ -2890,7 +2890,7 @@ window.downloadCodeAsTextDoc = function(autoMode = false) {
         <input type="checkbox" ${idea.checked ? 'checked' : ''} onchange="onOtherIdeaCheck(${i}, this.checked)" class="mt-1 w-4 h-4 text-blue-600 rounded cursor-pointer">
         <div class="flex-1 min-w-0">
           ${idea.status === 'working' ? `<button onclick="clearOtherWorkingTag(${i})" title="작업중 해제" class="inline-flex items-center gap-1 text-[9px] font-black px-1.5 py-0.5 rounded-full bg-orange-200 text-orange-800 cursor-pointer mb-1">✕ 해제</button>` : ''}
-          <textarea class="textarea flex-1 w-full text-[11.5px] !min-h-[28px] !p-1 resize-none overflow-hidden bg-transparent border-none shadow-none focus:ring-0" rows="1" onfocus="window._lastFocusedOtherIdx=${i}" oninput="currentOtherIdeas[${i}].text=this.value; autoResizeTextarea(this); window._lastFocusedOtherIdx=${i}; saveOtherIdea(false);">${idea.text}</textarea>
+          <textarea class="textarea flex-1 w-full text-[11.5px] !min-h-[28px] !p-1 resize-none overflow-hidden bg-transparent border-none shadow-none focus:ring-0" rows="1" onfocus="window._lastFocusedOtherIdx=${i}" oninput="currentOtherIdeas[${i}].text=this.value; autoResizeTextarea(this); window._lastFocusedOtherIdx=${i}; saveOtherIdea(false);">${escapeHtmlStar(idea.text)}</textarea>
           ${imgHtml}
         </div>
         <button onclick="currentOtherIdeas.splice(${i}, 1); renderOtherIdeas(); saveOtherIdea(false);" class="text-red-400 hover:text-red-600 p-1 text-[12px] font-bold">✕</button>
@@ -3046,7 +3046,7 @@ window.downloadCodeAsTextDoc = function(autoMode = false) {
         <input type="checkbox" ${idea.checked ? 'checked' : ''} onchange="onRepoIdeaCheck(${i}, this.checked)" class="mt-1.5 w-4 h-4 text-emerald-600 rounded cursor-pointer">
         <div class="flex-1 min-w-0">
           ${badge ? `<div class="mb-1">${badge}${idea.buildAt ? ` <span class="text-[8px] opacity-60">${new Date(idea.buildAt).toLocaleTimeString()}</span>` : ''}</div>` : ''}
-          <textarea class="textarea w-full text-[12px] !min-h-[32px] !p-1.5 resize-none overflow-hidden bg-transparent border-none shadow-none focus:ring-0" rows="1" onfocus="window._lastFocusedIdeaIdx=${i}" oninput="currentRepoIdeas[${i}].text=this.value; autoResizeTextarea(this); window._lastFocusedIdeaIdx=${i}; saveRepoIdea(null, false);" data-idea-idx="${i}">${idea.text}</textarea>
+          <textarea class="textarea w-full text-[12px] !min-h-[32px] !p-1.5 resize-none overflow-hidden bg-transparent border-none shadow-none focus:ring-0" rows="1" onfocus="window._lastFocusedIdeaIdx=${i}" oninput="currentRepoIdeas[${i}].text=this.value; autoResizeTextarea(this); window._lastFocusedIdeaIdx=${i}; saveRepoIdea(null, false);" data-idea-idx="${i}">${escapeHtmlStar(idea.text)}</textarea>
           ${imgHtml}
         </div>
         <button onclick="currentRepoIdeas.splice(${i}, 1); renderRepoIdeas(); saveRepoIdea(null, false);" class="text-red-400 hover:text-red-600 p-1.5 text-[12px] font-bold shrink-0">✕</button>
@@ -3913,13 +3913,13 @@ ${contextConstraint}`;
   
   function renderConnectedDoc1() {
     const container = $('mainDoc1Container'); if (!container) return;
-    if (connectedDoc1) container.innerHTML = `<a href="https://docs.google.com/document/d/${connectedDoc1.id}/edit" target="_blank" class="text-blue-600 underline font-bold hover:text-blue-800">📄 ${connectedDoc1.title || connectedDoc1.name}</a> <button onclick="disconnectDoc('main1')" class="text-red-500 font-bold ml-1 text-[9px]">✕</button>`;
+    if (connectedDoc1) container.innerHTML = `<a href="https://docs.google.com/document/d/${connectedDoc1.id}/edit" target="_blank" class="text-blue-600 underline font-bold hover:text-blue-800">📄 ${escapeHtmlStar(connectedDoc1.title || connectedDoc1.name)}</a> <button onclick="disconnectDoc('main1')" class="text-red-500 font-bold ml-1 text-[9px]">✕</button>`;
     else container.innerHTML = `<span class="opacity-50">연결된 문서 없음</span>`;
   }
   
   function renderConnectedDoc2() {
     const container = $('mainDoc2Container'); if (!container) return;
-    if (connectedDoc2) container.innerHTML = `<a href="https://docs.google.com/document/d/${connectedDoc2.id}/edit" target="_blank" class="text-emerald-600 underline font-bold hover:text-emerald-800">📦 ${connectedDoc2.title || connectedDoc2.name}</a> <button onclick="disconnectDoc('main2')" class="text-red-500 font-bold ml-1 text-[9px]">✕</button>`;
+    if (connectedDoc2) container.innerHTML = `<a href="https://docs.google.com/document/d/${connectedDoc2.id}/edit" target="_blank" class="text-emerald-600 underline font-bold hover:text-emerald-800">📦 ${escapeHtmlStar(connectedDoc2.title || connectedDoc2.name)}</a> <button onclick="disconnectDoc('main2')" class="text-red-500 font-bold ml-1 text-[9px]">✕</button>`;
     else container.innerHTML = `<span class="opacity-50">연결된 문서 없음</span>`;
   }
   
@@ -3929,7 +3929,7 @@ ${contextConstraint}`;
     let html = '';
     extraDocs.forEach((doc, idx) => {
       html += `<div class="flex justify-between items-center p-1.5 rounded bg-[var(--card)] border text-[9.5px]" style="border-color:var(--line)">
-        <a href="https://docs.google.com/document/d/${doc.id}/edit" target="_blank" class="text-purple-600 underline font-bold truncate flex-1">📄 ${idx + 1}. ${doc.title || doc.name}</a>
+        <a href="https://docs.google.com/document/d/${doc.id}/edit" target="_blank" class="text-purple-600 underline font-bold truncate flex-1">📄 ${idx + 1}. ${escapeHtmlStar(doc.title || doc.name)}</a>
         <button onclick="removeExtraDoc(${idx})" class="text-red-500 font-bold ml-2 shrink-0">✕ 삭제</button>
       </div>`;
     });
@@ -4054,7 +4054,7 @@ ${contextConstraint}`;
               html += `<div class="drive-file flex items-center gap-2 p-2.5 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer border border-transparent hover:border-gray-200" onclick="selectDriveFile('${file.id}', '${safeTitle}')">
                   <div class="text-[18px]">📄</div>
                   <div class="flex-1 min-w-0">
-                      <div class="text-[12px] font-bold truncate">${file.name}</div>
+                      <div class="text-[12px] font-bold truncate">${escapeHtmlStar(file.name)}</div>
                       <div class="text-[9px] text-gray-500 flex gap-1"><span>${dateStr}</span><span class="opacity-70">${ownerMark}</span></div>
                   </div>
                   <div class="text-[10px] text-blue-500 font-bold">선택</div>
@@ -5800,7 +5800,7 @@ ${contextConstraint}`;
           
           for (const apiVer of versToTry) {
             try {
-                const url = `https://generativelanguage.googleapis.com/${apiVer}/models/${model}:generateContent?key=${geminiKey}`;
+                const url = `https://generativelanguage.googleapis.com/${apiVer}/models/${model}:generateContent`;
                 const controller = new AbortController();
                 const timeoutId = setTimeout(() => controller.abort(), TIMEOUT_MS);
                 const combinedSignal = abortSignal ? 
@@ -5827,7 +5827,7 @@ ${contextConstraint}`;
                   return parts;
                 };
                 res = await fetch(url, {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': geminiKey },
                     body: JSON.stringify({ 
                       contents: [{ parts: buildParts() }], 
                       generationConfig: { temperature: typeof temperature === 'number' ? temperature : 0.2, maxOutputTokens: 8000 } 
@@ -5852,7 +5852,7 @@ ${contextConstraint}`;
                     await new Promise(r => setTimeout(r, 65000));
                     // 재시도
                     try {
-                      const retryUrl = `https://generativelanguage.googleapis.com/${apiVer}/models/${model}:generateContent?key=${geminiKey}`;
+                      const retryUrl = `https://generativelanguage.googleapis.com/${apiVer}/models/${model}:generateContent`;
                       const buildPartsRetry = () => {
                         const parts = [{ text: prompt }];
                         if (imagesArray && Array.isArray(imagesArray) && imagesArray.length) {
@@ -5867,7 +5867,7 @@ ${contextConstraint}`;
                         return parts;
                       };
                       const retryRes = await fetch(retryUrl, {
-                        method: 'POST', headers: { 'Content-Type': 'application/json' },
+                        method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': geminiKey },
                         body: JSON.stringify({ 
                           contents: [{ parts: buildPartsRetry() }], 
                           generationConfig: { temperature: typeof temperature === 'number' ? temperature : 0.2, maxOutputTokens: 8000 } 
@@ -6175,7 +6175,7 @@ ${contextConstraint}`;
       return `<div class="p-3 border rounded-xl bg-white dark:bg-gray-800 shadow-sm relative">
           <button onclick="deleteInboxIdea(${idx})" class="absolute top-2 right-2 text-gray-300 hover:text-red-500 font-bold">✕</button>
           <div class="flex items-start gap-2 pr-6"><span class="text-[14px]">${icon}</span>
-            <div class="flex-1 min-w-0"><p class="text-[12.5px] font-bold">${idea.text || '(내용 없음)'}</p>${imgHtml}<span class="text-[9px] text-gray-400 mt-1 block">${idea.createdAt}</span></div>
+            <div class="flex-1 min-w-0"><p class="text-[12.5px] font-bold">${escapeHtmlStar(idea.text || '(내용 없음)')}</p>${imgHtml}<span class="text-[9px] text-gray-400 mt-1 block">${idea.createdAt}</span></div>
           </div>
         </div>`;
     }).join('');
@@ -6887,7 +6887,7 @@ if ('serviceWorker' in navigator) {
          console.log('AI 추천 결과:', res);
          if (res && res.names && res.names.length > 0) {
              // 레포 이름 배지
-             $('aiRepoNameBadges').innerHTML = res.names.map(n => `<span onclick="$('aiRepoNameInput').value='${n}'; window._lastSelectedRepoName='${n}'" class="badge cursor-pointer bg-purple-50 hover:bg-purple-100 border border-purple-200 p-1.5 px-2 rounded-full text-[11px]">${n}</span>`).join('');
+              $('aiRepoNameBadges').innerHTML = res.names.map(n => `<span data-n="${escapeHtmlStar(n)}" onclick="$('aiRepoNameInput').value=this.dataset.n; window._lastSelectedRepoName=this.dataset.n" class="badge cursor-pointer bg-purple-50 hover:bg-purple-100 border border-purple-200 p-1.5 px-2 rounded-full text-[11px]">${escapeHtmlStar(n)}</span>`).join('');
              $('aiRepoNameInput').value = res.names[0];
              window._lastSelectedRepoName = res.names[0];
              
