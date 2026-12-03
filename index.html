@@ -212,7 +212,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.1.27</title>
+  <title>Builder-a4u v9.1.28</title>
   
   <script src="https://cdn.tailwindcss.com">
   // v9.0.42: 대상 폴더 변경 시 실시간 경로 미리보기
@@ -260,9 +260,9 @@
   <!-- 미리보기 화면 캡처용 html2canvas 라이브러리 -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   
-  <link rel="manifest" href="./manifest.json?v=9.1.27">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.1.27">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.1.27">
+  <link rel="manifest" href="./manifest.json?v=9.1.28">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.1.28">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.1.28">
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=9.1.20">
   
   <style>
@@ -678,8 +678,7 @@ window.__perfToggle = function(){
   <h2 style="font-size:16px;font-weight:900;">승인 대기 중</h2>
   <p id="gateMsg" style="font-size:13px;margin:10px 0;">승인되지 않은 계정이야. 승인 후에 다시 확인을 눌러줘.</p>
   <div style="display:flex;flex-direction:column;gap:8px;max-width:480px;">
-    <label style="font-size:11px;font-weight:700;">Apps Script 웹 앱 URL</label>
-    <input id="gateUrlInput" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:8px;font-size:12px;" placeholder="https://script.google.com/macros/s/.../exec">
+    <input id="gateUrlInput" type="hidden" value="https://script.google.com/macros/s/AKfycbytV510VqjSklzPdrtGQeTs-fcGiRl3COctikpSz_gJj1vNIjpklLuZ1YNbbZXpFflO5Q/exec">
     <label style="font-size:11px;font-weight:700;">확인할 이메일</label>
     <input id="gateEmailInput" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:8px;font-size:12px;" placeholder="test@example.com">
     <button id="gateCheckBtn" style="padding:10px;border-radius:10px;background:#111;color:#fff;font-weight:800;">다시 확인</button>
@@ -693,7 +692,7 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.1.27</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.1.28</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
@@ -1739,7 +1738,7 @@ window.__perfToggle = function(){
 규칙:
 - 여러 곳 수정 시 블록 여러 개 출력
 - SEARCH는 원본에 100% 존재하는 코드만
-- 마지막에 [빌드 넘버: v9.1.27] [요약: ...] 형식 한 줄 추가
+- 마지막에 [빌드 넘버: v9.1.28] [요약: ...] 형식 한 줄 추가
 
 [아이디어 목록]
 ${ideaText}
@@ -7431,7 +7430,7 @@ function setupEventListeners() {
 
 
   // P0-3 / P1-7 게이트 - Apps Script check_test로 승인 확인, 연락처는 절대 안 받음
-  function getAppsScriptUrl(){ try{ return (localStorage.getItem('apps_script_url')||'').trim(); }catch(e){ return ''; } }
+  function getAppsScriptUrl(){ return 'https://script.google.com/macros/s/AKfycbytV510VqjSklzPdrtGQeTs-fcGiRl3COctikpSz_gJj1vNIjpklLuZ1YNbbZXpFflO5Q/exec'; }
   function getGateEmail(){ try{ return (localStorage.getItem('gate_email')||'').trim().toLowerCase(); }catch(e){ return ''; } }
   function initGateInputs(){
     try{
@@ -7446,7 +7445,7 @@ function setupEventListeners() {
     var overlay=$('gateOverlay');
     var url=getAppsScriptUrl();
     var email=getGateEmail();
-    if(!url || !email){ if(overlay) overlay.style.display='block'; var mm=$('gateMsg'); if(mm) mm.textContent='게이트 설정이 비어있어. 웹 앱 URL이랑 이메일 넣고 다시 확인을 눌러줘.'; return; }
+    if(!url || !email){ if(overlay) overlay.style.display='block'; var mm=$('gateMsg'); if(mm) mm.textContent='이메일 넣고 다시 확인을 눌러줘.'; return; }
     try{
       var res=await fetch(url, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:'check_test', email:email})});
       var data=await res.json();
