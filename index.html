@@ -212,7 +212,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.1.26</title>
+  <title>Builder-a4u v9.1.27</title>
   
   <script src="https://cdn.tailwindcss.com">
   // v9.0.42: 대상 폴더 변경 시 실시간 경로 미리보기
@@ -260,9 +260,9 @@
   <!-- 미리보기 화면 캡처용 html2canvas 라이브러리 -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   
-  <link rel="manifest" href="./manifest.json?v=9.1.26">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.1.26">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.1.26">
+  <link rel="manifest" href="./manifest.json?v=9.1.27">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.1.27">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.1.27">
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=9.1.20">
   
   <style>
@@ -688,12 +688,12 @@ window.__perfToggle = function(){
     <p style="font-size:11px;color:#666;">PAT 만들기: https://github.com/settings/tokens/new?scopes=repo&amp;description=builder-a4u — repo 스코프만 체크해.</p>
   </div>
 </div>
-<div id="gateBanner" style="display:none;font-size:11px;font-weight:800;padding:6px 10px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;margin:6px;"></div>
+<div id="gateBanner" style="display:none;font-size:11px;font-weight:800;padding:6px 10px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;margin:6px;"></div><button id="openGateBtn" style="margin:6px;padding:6px 10px;border-radius:8px;background:#eff6ff;border:1px solid #bfdbfe;font-size:11px;font-weight:800;">🔐 게이트 열기</button>
   
 <div class="sticky-header">
   <div class="flex justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.1.26</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.1.27</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
@@ -1739,7 +1739,7 @@ window.__perfToggle = function(){
 규칙:
 - 여러 곳 수정 시 블록 여러 개 출력
 - SEARCH는 원본에 100% 존재하는 코드만
-- 마지막에 [빌드 넘버: v9.1.26] [요약: ...] 형식 한 줄 추가
+- 마지막에 [빌드 넘버: v9.1.27] [요약: ...] 형식 한 줄 추가
 
 [아이디어 목록]
 ${ideaText}
@@ -7438,6 +7438,7 @@ function setupEventListeners() {
       var u=$('gateUrlInput'); if(u){ u.value=getAppsScriptUrl(); u.addEventListener('input',function(e){ localStorage.setItem('apps_script_url', e.target.value.trim()); }); }
       var em=$('gateEmailInput'); if(em){ em.value=getGateEmail(); em.addEventListener('input',function(e){ localStorage.setItem('gate_email', e.target.value.trim().toLowerCase()); }); }
       var cb=$('gateCheckBtn'); if(cb){ cb.addEventListener('click', function(){ checkGate(); }); }
+      var og=$('openGateBtn'); if(og){ og.addEventListener('click', function(){ var o=$('gateOverlay'); if(o) o.style.display='block'; }); }
       var cl=$('gateCloseBtn'); if(cl){ cl.addEventListener('click', function(){ var o=$('gateOverlay'); if(o) o.style.display='none'; }); }
     }catch(e){}
   }
@@ -7445,7 +7446,7 @@ function setupEventListeners() {
     var overlay=$('gateOverlay');
     var url=getAppsScriptUrl();
     var email=getGateEmail();
-    if(!url || !email){ if(overlay) overlay.style.display='none'; return; }
+    if(!url || !email){ if(overlay) overlay.style.display='block'; var mm=$('gateMsg'); if(mm) mm.textContent='게이트 설정이 비어있어. 웹 앱 URL이랑 이메일 넣고 다시 확인을 눌러줘.'; return; }
     try{
       var res=await fetch(url, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:'check_test', email:email})});
       var data=await res.json();
