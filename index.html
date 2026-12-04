@@ -233,7 +233,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.2.2</title>
+  <title>Builder-a4u v9.2.3</title>
   
   <script src="https://cdn.tailwindcss.com">
   // v9.0.42: 대상 폴더 변경 시 실시간 경로 미리보기
@@ -281,9 +281,9 @@
   <!-- 미리보기 화면 캡처용 html2canvas 라이브러리 -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   
-  <link rel="manifest" href="./manifest.json?v=9.2.2">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.2.2">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.2.2">
+  <link rel="manifest" href="./manifest.json?v=9.2.3">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.2.3">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.2.3">
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=9.1.20">
   
   <style>
@@ -726,7 +726,7 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.2.2</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.2.3</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
@@ -1458,14 +1458,14 @@ window.__perfToggle = function(){
   let GITHUB_USER = localStorage.getItem('github_user') || 'apoco211';
   const DEFAULT_GOOGLE_CLIENT_ID = '888946226553-slfvr63ei4trs1k9pibokscola24uhvl.apps.googleusercontent.com';
   
-  function getGoogleClientId() { return localStorage.getItem('google_client_id') || DEFAULT_GOOGLE_CLIENT_ID; }
+  function getGoogleClientId() { return getKey('google_client_id') || DEFAULT_GOOGLE_CLIENT_ID; }
   
   let currentRepo = localStorage.getItem('current_repo') || 'builder-a4u';
   let mainFile = localStorage.getItem('main_file_' + currentRepo) || 'index.html';
   let connectedDoc1 = null, connectedDoc2 = null, extraDocs = [];
   let tokenClient = null;
-  let accessToken = localStorage.getItem('google_access_token') || '';
-  let tokenExpiry = Number(localStorage.getItem('google_token_expiry') || 0);
+  let accessToken = getKey('google_access_token') || '';
+  let tokenExpiry = Number(getKey('google_token_expiry') || 0);
   let activeDriveTargetSlot = 'main1', activeDriveTab = 'recent';
   let currentIdeaImages = [];
   let currentOtherIdeaImages = [];
@@ -1546,7 +1546,7 @@ window.__perfToggle = function(){
         }
       }
       
-      const geminiKey = localStorage.getItem('gemini_api_key') || localStorage.getItem('GEMINI_API_KEY') || ($('geminiApiKeyInput') && $('geminiApiKeyInput').value) || '';
+      const geminiKey = getKey('gemini_api_key') || getKey('gemini_api_key') || ($('geminiApiKeyInput') && $('geminiApiKeyInput').value) || '';
       if (!geminiKey) {
         const lower = rawText.toLowerCase();
         // 한글 별칭으로도 fallback 체크
@@ -1807,7 +1807,7 @@ window.__perfToggle = function(){
 규칙:
 - 여러 곳 수정 시 블록 여러 개 출력
 - SEARCH는 원본에 100% 존재하는 코드만
-- 마지막에 [빌드 넘버: v9.2.2] [요약: ...] 형식 한 줄 추가
+- 마지막에 [빌드 넘버: v9.2.3] [요약: ...] 형식 한 줄 추가
 
 [아이디어 목록]
 ${ideaText}
@@ -1816,7 +1816,7 @@ ${ideaText}
 ${currentCode.substring(0, 8000)}
 `;
 
-      const geminiKey = localStorage.getItem('gemini_api_key')?.trim() || $('geminiApiKeyInput')?.value?.trim();
+      const geminiKey = getKey('gemini_api_key')?.trim() || $('geminiApiKeyInput')?.value?.trim();
       if (!geminiKey) {
         showToast('Gemini API 키가 없습니다. 설정 탭에서 입력하세요.', 'err');
         if (runBtn) { runBtn.disabled = false; runBtn.innerHTML = '⚡ 체크 항목 즉시 코드 반영 (10초 컷) - 외부 AI 방문 0회'; }
@@ -2180,7 +2180,7 @@ ${currentCode.substring(0,8000)}
 [사용자 요청/붙여넣은 코드]:
 ${rawPatch}
 `;
-        const geminiKey = localStorage.getItem('gemini_api_key')?.trim() || $('geminiApiKeyInput')?.value?.trim();
+        const geminiKey = getKey('gemini_api_key')?.trim() || $('geminiApiKeyInput')?.value?.trim();
         if (!geminiKey) {
           showToast('Gemini API 키가 없습니다. 설정에서 입력하거나 SEARCH/REPLACE 형식으로 직접 입력하세요.', 'err');
           throw new Error('Gemini API 키 없음');
@@ -2610,8 +2610,8 @@ ${rawPatch}
     if (!accessToken || Date.now() >= tokenExpiry) {
       if (accessToken) {
         accessToken = ''; tokenExpiry = 0;
-        localStorage.removeItem('google_access_token');
-        localStorage.removeItem('google_token_expiry');
+        removeKey('google_access_token');
+        removeKey('google_token_expiry');
       }
       return false;
     }
@@ -2790,7 +2790,7 @@ window.downloadCodeAsTextDoc = function(autoMode = false) {
     else console.log(`[${time}] ${msg}`);
   }
   
-  function getGitHubPat() { return localStorage.getItem('github_pat') || $('githubPatInput')?.value || ''; }
+  function getGitHubPat() { return getKey('github_pat') || $('githubPatInput')?.value || ''; }
 
   /* v9.0.56 NEW: Artifact 정리 - PWA 세팅 아래 버튼 + 팝업 (기존 코드 100% 유지, 이 블록만 추가) */
   let _artifactCleanupTargets = [];
@@ -4672,8 +4672,8 @@ ${contextConstraint}`;
       }
     } catch(e) {}
     accessToken = ''; tokenExpiry = 0;
-    localStorage.removeItem('google_access_token');
-    localStorage.removeItem('google_token_expiry');
+    removeKey('google_access_token');
+    removeKey('google_token_expiry');
     updateGisStatus('🔓 토큰 초기화됨 - 재로그인 필요');
     if(!silent) { showToast('🗑️ 구글 토큰 초기화 완료! 다시 로그인해주세요.', 'info'); }
   }
@@ -4718,8 +4718,8 @@ ${contextConstraint}`;
             accessToken = resp.access_token;
             const expiresInSec = Number(resp.expires_in) || 3600;
             tokenExpiry = Date.now() + (expiresInSec * 1000);
-            localStorage.setItem('google_access_token', accessToken);
-            localStorage.setItem('google_token_expiry', String(tokenExpiry));
+            setKey('google_access_token', accessToken);
+            setKey('google_token_expiry', String(tokenExpiry));
             updateGisStatus('✅ Google 로그인 성공 (1시간 유지)');
             loadRepoDocuments();
             autoRestoreDocsFromDrive(true);
@@ -4737,8 +4737,8 @@ ${contextConstraint}`;
               showToast('⚠️ 로그인 거절/팝업 차단: 상단 [토큰 꼬임 자동 풀기]를 눌러보세요. 팝업 차단을 해제하세요.', 'err');
             } else {
               accessToken = ''; tokenExpiry = 0;
-              localStorage.removeItem('google_access_token');
-              localStorage.removeItem('google_token_expiry');
+              removeKey('google_access_token');
+              removeKey('google_token_expiry');
               updateGisStatus('⚠️ 로그인 오류 - 토큰 꼬임 자동 풀기 사용');
             }
           }
@@ -5938,7 +5938,7 @@ ${contextConstraint}`;
         modelOverride = parseJSON;
         parseJSON = false;
       }
-      const geminiKey = localStorage.getItem('gemini_api_key')?.trim() || localStorage.getItem('gemini_api_key') || ($('geminiApiKeyInput') && $('geminiApiKeyInput').value.trim()) || '';
+      const geminiKey = getKey('gemini_api_key')?.trim() || getKey('gemini_api_key') || ($('geminiApiKeyInput') && $('geminiApiKeyInput').value.trim()) || '';
       if (!geminiKey) throw new Error("설정 탭에서 Gemini API 키를 먼저 입력해주세요.");
       const selectModel = $('geminiModelSelect') && $('geminiModelSelect').value;
       const savedModel = modelOverride || selectModel || localStorage.getItem('builder_gemini_model') || 'gemini-2.5-flash';
@@ -7150,19 +7150,19 @@ if ('serviceWorker' in navigator) {
       if (!value) continue;
 
       if (['GITHUB_PAT', 'GITHUB_TOKEN', 'GH_PAT', 'GH_TOKEN', 'GITHUB_PAT_TOKEN'].includes(key)) {
-        localStorage.setItem('github_pat', value);
+        setKey('github_pat', value);
         if ($('githubPatInput')) $('githubPatInput').value = value;
         applied.push('GitHub PAT');
         count++;
         try { loadRepos(); detectGithubUser(); } catch(e) {}
       } else if (['GOOGLE_CLIENT_ID', 'GOOGLE_OAUTH_CLIENT_ID', 'CLIENT_ID', 'GOOGLE_CLIENT', 'VITE_GOOGLE_CLIENT_ID'].includes(key)) {
-        localStorage.setItem('google_client_id', value);
+        setKey('google_client_id', value);
         if ($('googleClientIdInput')) $('googleClientIdInput').value = value;
         applied.push('Google Client ID');
         count++;
         try { initGis(); } catch(e) {}
       } else if (['GEMINI_API_KEY', 'GEMINI_KEY', 'GOOGLE_API_KEY', 'GOOGLE_GEMINI_KEY', 'VITE_GEMINI_API_KEY', 'API_KEY'].includes(key)) {
-        localStorage.setItem('gemini_api_key', value);
+        setKey('gemini_api_key', value);
         if ($('geminiApiKeyInput')) $('geminiApiKeyInput').value = value;
         applied.push('Gemini API Key');
         count++;
@@ -7181,9 +7181,9 @@ if ('serviceWorker' in navigator) {
   function exportKeysJson() {
     if (!confirm('키 JSON에는 PAT, Gemini 키가 그대로 들어있어. 카톡, 시트에 올리지 말고 폰에만 보관해. 그래도 내보낼까?')) return;
     const data = {
-      github_pat: localStorage.getItem('github_pat') || '',
-      google_client_id: localStorage.getItem('google_client_id') || '',
-      gemini_api_key: localStorage.getItem('gemini_api_key') || '',
+      github_pat: getKey('github_pat') || '',
+      google_client_id: getKey('google_client_id') || '',
+      gemini_api_key: getKey('gemini_api_key') || '',
       exported_at: new Date().toISOString(),
       version: 'v8.9.64'
     };
@@ -7209,24 +7209,24 @@ if ('serviceWorker' in navigator) {
         const data = JSON.parse(e.target.result);
         let count = 0;
         if (data.github_pat) {
-          localStorage.setItem('github_pat', data.github_pat);
+          setKey('github_pat', data.github_pat);
           if ($('githubPatInput')) $('githubPatInput').value = data.github_pat;
           count++;
         }
         if (data.google_client_id) {
-          localStorage.setItem('google_client_id', data.google_client_id);
+          setKey('google_client_id', data.google_client_id);
           if ($('googleClientIdInput')) $('googleClientIdInput').value = data.google_client_id;
           count++;
         }
         if (data.gemini_api_key) {
-          localStorage.setItem('gemini_api_key', data.gemini_api_key);
+          setKey('gemini_api_key', data.gemini_api_key);
           if ($('geminiApiKeyInput')) $('geminiApiKeyInput').value = data.gemini_api_key;
           count++;
         }
         // Also support direct keys
-        if (data.GITHUB_PAT) { localStorage.setItem('github_pat', data.GITHUB_PAT); if ($('githubPatInput')) $('githubPatInput').value = data.GITHUB_PAT; count++; }
-        if (data.GOOGLE_CLIENT_ID) { localStorage.setItem('google_client_id', data.GOOGLE_CLIENT_ID); if ($('googleClientIdInput')) $('googleClientIdInput').value = data.GOOGLE_CLIENT_ID; count++; }
-        if (data.GEMINI_API_KEY) { localStorage.setItem('gemini_api_key', data.GEMINI_API_KEY); if ($('geminiApiKeyInput')) $('geminiApiKeyInput').value = data.GEMINI_API_KEY; count++; }
+        if (data.GITHUB_PAT) { setKey('github_pat', data.GITHUB_PAT); if ($('githubPatInput')) $('githubPatInput').value = data.GITHUB_PAT; count++; }
+        if (data.GOOGLE_CLIENT_ID) { setKey('google_client_id', data.GOOGLE_CLIENT_ID); if ($('googleClientIdInput')) $('googleClientIdInput').value = data.GOOGLE_CLIENT_ID; count++; }
+        if (data.GEMINI_API_KEY) { setKey('gemini_api_key', data.GEMINI_API_KEY); if ($('geminiApiKeyInput')) $('geminiApiKeyInput').value = data.GEMINI_API_KEY; count++; }
 
         if (count > 0) {
           try { loadRepos(); detectGithubUser(); initGis(); } catch(err) {}
@@ -7248,11 +7248,11 @@ if ('serviceWorker' in navigator) {
 
     ['google_client_id', 'github_pat', 'gemini_api_key'].forEach(k => {
         const el = $(k.replace(/_([a-z])/g, g => g[1].toUpperCase()) + 'Input');
-        if (el && localStorage.getItem(k)) el.value = localStorage.getItem(k);
+        if (el){ var _v=getKey(k); if(_v) el.value=_v; }
     });
-    $('googleClientIdInput')?.addEventListener('input', e => { localStorage.setItem('google_client_id', e.target.value.trim()); initGis(); });
-    $('githubPatInput')?.addEventListener('input', e => { localStorage.setItem('github_pat', e.target.value.trim()); loadRepos(); detectGithubUser(); });
-    $('geminiApiKeyInput')?.addEventListener('input', e => localStorage.setItem('gemini_api_key', e.target.value.trim()));
+    $('googleClientIdInput')?.addEventListener('input', e => { setKey('google_client_id', e.target.value.trim()); initGis(); });
+    $('githubPatInput')?.addEventListener('input', e => { setKey('github_pat', e.target.value.trim()); loadRepos(); detectGithubUser(); });
+    $('geminiApiKeyInput')?.addEventListener('input', e => setKey('gemini_api_key', e.target.value.trim()));
     
     let savedModelRaw = localStorage.getItem('builder_gemini_model') || '';
     if (savedModelRaw.includes('1.5') || savedModelRaw.includes('2.0-flash-lite-001') || savedModelRaw.includes('2.0-flash-001') || savedModelRaw.includes('3.1-')) {
@@ -7577,10 +7577,19 @@ function setupEventListeners() {
   }
 
 
-  // P0-3 / P1-7 게이트 v9.2.2 - 구글 계정 바꾸기 추가 - 로그아웃 버튼 항상 표시 + 자동 로그인 글자 유지 - id_token tokeninfo 검증 + 검증된 이메일만 check_test로 전송, 연락처는 절대 안 받음
+  // P0-3 / P1-7 게이트 v9.2.3 - 구글 계정 바꾸기 추가 - 로그아웃 버튼 항상 표시 + 자동 로그인 글자 유지 - id_token tokeninfo 검증 + 검증된 이메일만 check_test로 전송, 연락처는 절대 안 받음
   // v9.1.36: 1시간 자동 로그인만 추가.
   // v9.1.36: 저장소 삭제(경고+이름 입력+두 번 확인) + Pretendard 폰트 적용. 그 외 기능/디자인은 건드리지 않음.
   function getAppsScriptUrl(){ return 'https://script.google.com/macros/s/AKfycbytV510VqjSklzPdrtGQeTs-fcGiRl3COctikpSz_gJj1vNIjpklLuZ1YNbbZXpFflO5Q/exec'; }
+  // P1-9 이메일별 키 분리 v9.2.3 - PAT / Gemini 키는 이메일마다 따로 저장, 전 사람 키가 다음 사람에게 보이지 않음
+  function getGateEmailForKeys(){ try{ return (window._gateVerifiedEmail||localStorage.getItem('gate_email')||'').trim().toLowerCase(); }catch(e){ return ''; } }
+  function keyFor(base){ var em=getGateEmailForKeys(); if(!em) return base; return base+'__'+em; }
+  function getKey(base){ try{ var emKey=keyFor(base); var v=localStorage.getItem(emKey); if(v) return v; var old=localStorage.getItem(base); if(old){ try{ if(getGateEmailForKeys()) localStorage.setItem(emKey, old); }catch(e){} return old; } if(base==='gemini_api_key'){ var alt=getKey('gemini_api_key'); if(alt){ try{ if(getGateEmailForKeys()) localStorage.setItem(emKey, alt); }catch(e){} return alt; } } return ''; }catch(e){ return ''; } }
+  function setKey(base,val){ try{ var emKey=keyFor(base); if(getGateEmailForKeys()){ localStorage.setItem(emKey, val||''); try{ if(localStorage.getItem(base)) localStorage.removeItem(base); }catch(e){} } else { localStorage.setItem(base, val||''); } }catch(e){} }
+  function removeKey(base){ try{ var emKey=keyFor(base); localStorage.removeItem(emKey); }catch(e){} }
+  function migrateKeysToEmail(){ try{ var em=getGateEmailForKeys(); if(!em) return; ['gemini_api_key','github_pat','google_client_id','google_access_token','google_token_expiry'].forEach(function(k){ var emKey=k+'__'+em; if(!localStorage.getItem(emKey)){ var old=localStorage.getItem(k); if(old) localStorage.setItem(emKey, old); } if(k==='gemini_api_key' && !localStorage.getItem(emKey)){ var alt=getKey('gemini_api_key'); if(alt) localStorage.setItem(emKey, alt); } }); ['gemini_api_key','github_pat','google_client_id','google_access_token','google_token_expiry'].forEach(function(k){ try{ if(localStorage.getItem(k)) localStorage.removeItem(k); }catch(e){} }); try{ if(getKey('gemini_api_key')) localStorage.removeItem('GEMINI_API_KEY'); }catch(e){} }catch(e){} }
+  function refreshKeyInputsForEmail(){ try{ var map={google_client_id:'googleClientIdInput', github_pat:'githubPatInput', gemini_api_key:'geminiApiKeyInput'}; Object.keys(map).forEach(function(k){ var el=$(map[k]); if(el){ var v=getKey(k); el.value=v||''; } }); }catch(e){} }
+  function clearKeyInputs(){ try{ ['googleClientIdInput','githubPatInput','geminiApiKeyInput'].forEach(function(id){ var el=$(id); if(el) el.value=''; }); }catch(e){} }
   function getGateEmail(){ try{ return (localStorage.getItem('gate_email')||'').trim().toLowerCase(); }catch(e){ return ''; } }
   function getGateLoginAt(){ try{ var v=parseInt(localStorage.getItem('gate_login_at')||'0',10); return isNaN(v)?0:v; }catch(e){ return 0; } }
   function isGateSessionValid(){ var em=getGateEmail(); if(!em) return false; var at=getGateLoginAt(); if(!at) return false; return (Date.now()-at) < 3600000; }
@@ -7593,10 +7602,10 @@ function setupEventListeners() {
   function saveGateIdToken(email,idToken,exp){ try{ sessionStorage.setItem('builder_gate_v1', JSON.stringify({email:email, id_token:idToken, exp:exp})); }catch(e){} }
   function clearGateIdToken(){ try{ sessionStorage.removeItem('builder_gate_v1'); }catch(e){} }
   async function verifyGateIdToken(idToken){ var _cid=''; try{ _cid=(typeof getGoogleClientId==='function'?getGoogleClientId():''); }catch(e){} var _r=await fetch('https://oauth2.googleapis.com/tokeninfo?id_token='+encodeURIComponent(idToken)); var _j=await _r.json(); if(_j.error) throw new Error('tokeninfo 실패: '+_j.error); if(_cid && _j.aud!==_cid) throw new Error('Client ID 불일치'); if(Number(_j.exp)*1000 < Date.now()) throw new Error('토큰 만료'); if(_j.email_verified!=='true' && _j.email_verified!==true) throw new Error('이메일 미인증'); if(!_j.email) throw new Error('이메일 없음'); return _j; }
-  async function handleGateIdToken(response){ var _idToken=response&&response.credential; if(!_idToken){ var _st0=$('gateStatus'); if(_st0){ _st0.style.display='block'; _st0.textContent='Google 로그인 실패. 다시 시도해 주세요.'; } return; } try{ var _info=await verifyGateIdToken(_idToken); window._gateVerifiedEmail=_info.email; window._gateVerified=true; window._gateWasAutoLogin=false; saveGateIdToken(_info.email,_idToken,Number(_info.exp)); await checkGate(false); }catch(e){ var _st1=$('gateStatus'); if(_st1){ _st1.style.display='block'; _st1.textContent='검증 실패: '+e.message; } } }
+  async function handleGateIdToken(response){ var _idToken=response&&response.credential; if(!_idToken){ var _st0=$('gateStatus'); if(_st0){ _st0.style.display='block'; _st0.textContent='Google 로그인 실패. 다시 시도해 주세요.'; } return; } try{ var _info=await verifyGateIdToken(_idToken); window._gateVerifiedEmail=_info.email; window._gateVerified=true; window._gateWasAutoLogin=false; saveGateIdToken(_info.email,_idToken,Number(_info.exp)); migrateKeysToEmail(); refreshKeyInputsForEmail(); await checkGate(false); }catch(e){ var _st1=$('gateStatus'); if(_st1){ _st1.style.display='block'; _st1.textContent='검증 실패: '+e.message; } } }
   function startGateGoogleLogin(){ if(!window.google||!google.accounts||!google.accounts.id){ var _st=$('gateStatus'); if(_st){ _st.style.display='block'; _st.textContent='Google 로그인 라이브러리가 아직 안 떴습니다. 1초 뒤 다시 눌러 주세요.'; } return; } var _cid=''; try{ _cid=getGoogleClientId(); }catch(e){} if(!_cid){ var _st2=$('gateStatus'); if(_st2){ _st2.style.display='block'; _st2.textContent='Google Client ID가 없습니다. 설정 탭에서 Client ID를 확인해 주세요.'; } return; } try{ google.accounts.id.initialize({client_id:_cid, callback:handleGateIdToken, auto_select:false}); }catch(e){} try{ google.accounts.id.prompt(); }catch(e){ var _st3=$('gateStatus'); if(_st3){ _st3.style.display='block'; _st3.textContent='로그인 창을 열 수 없습니다: '+e.message; } } }
   function switchGateGoogleAccount(){ try{ window.open('https://accounts.google.com/AccountChooser?continue='+encodeURIComponent(location.href), '_blank'); }catch(e){ location.href='https://accounts.google.com/AccountChooser?continue='+encodeURIComponent(location.href); } var _st=$('gateStatus'); if(_st){ _st.style.display='block'; _st.textContent='새 탭에서 구글 계정을 고른 뒤, 여기로 돌아와서 다시 로그인해 주세요.'; } }
-  function gateLogout(){ clearGateIdToken(); try{ if(window.google&&google.accounts&&google.accounts.id) google.accounts.id.disableAutoSelect(); }catch(e){} window._gateVerified=false; window._gateVerifiedEmail=''; window._gateWasAutoLogin=false; try{ localStorage.removeItem('gate_banner_text'); }catch(e){} var _bm=$('gateBanner'); if(_bm) _bm.style.display='none'; var _lm=$('gateLogoutMainBtn'); if(_lm) _lm.style.display='none'; var _swm=$('gateSwitchMainBtn'); if(_swm) _swm.style.display='none'; var _w=$('gateWaiting'); if(_w) _w.style.display='none'; var _lo=$('gateLogoutBtn'); if(_lo) _lo.style.display='none'; var _g=$('gateGoogleBtn'); if(_g) _g.style.display='block'; var _m=$('gateMsg'); if(_m) _m.textContent='Google 계정으로 로그인하면, 검증된 이메일로 입장 여부를 확인합니다.'; var _st=$('gateStatus'); if(_st){ _st.style.display='block'; _st.textContent='로그아웃됨. 다른 계정으로 로그인해 주세요.'; } var _o=$('gateOverlay'); if(_o) _o.style.display='block'; }
+  function gateLogout(){ clearGateIdToken(); clearKeyInputs(); try{ if(window.google&&google.accounts&&google.accounts.id) google.accounts.id.disableAutoSelect(); }catch(e){} window._gateVerified=false; window._gateVerifiedEmail=''; window._gateWasAutoLogin=false; try{ localStorage.removeItem('gate_banner_text'); }catch(e){} var _bm=$('gateBanner'); if(_bm) _bm.style.display='none'; var _lm=$('gateLogoutMainBtn'); if(_lm) _lm.style.display='none'; var _swm=$('gateSwitchMainBtn'); if(_swm) _swm.style.display='none'; var _w=$('gateWaiting'); if(_w) _w.style.display='none'; var _lo=$('gateLogoutBtn'); if(_lo) _lo.style.display='none'; var _g=$('gateGoogleBtn'); if(_g) _g.style.display='block'; var _m=$('gateMsg'); if(_m) _m.textContent='Google 계정으로 로그인하면, 검증된 이메일로 입장 여부를 확인합니다.'; var _st=$('gateStatus'); if(_st){ _st.style.display='block'; _st.textContent='로그아웃됨. 다른 계정으로 로그인해 주세요.'; } var _o=$('gateOverlay'); if(_o) _o.style.display='block'; }
   function initGateInputs(){
     try{
       var u=$('gateUrlInput'); if(u){ u.value=getAppsScriptUrl(); u.addEventListener('input',function(e){ localStorage.setItem('apps_script_url', e.target.value.trim()); }); }
@@ -7626,7 +7635,7 @@ function setupEventListeners() {
       var data=await res.json();
       var st=$('gateStatus'); if(st) st.textContent='check 결과: allowed='+data.allowed+' status='+data.status+' plan='+data.plan+' remaining='+data.remaining_days;
       if(data && data.allowed){
-        saveGateSession(email);
+        saveGateSession(email); migrateKeysToEmail(); refreshKeyInputsForEmail();
         if(overlay) overlay.style.display='none';
         var _base='✅ '+(data.plan||'')+' '+data.remaining_days+'일 남음 ('+data.email+')'; var bannerText=_base+((window._gateWasAutoLogin)?' (자동 로그인)':'');
         var b=$('gateBanner'); if(b){ b.style.display='block'; b.textContent=bannerText; }
@@ -7661,7 +7670,7 @@ function startApp() {
           var _info=await verifyGateIdToken(_tok);
           window._gateVerifiedEmail=_info.email; window._gateVerified=true;
           var _o=$('gateOverlay'); if(_o) _o.style.display='none';
-          window._gateWasAutoLogin=true; var _cached=getGateBannerText(); var _bb=$('gateBanner'); if(_bb && _cached){ _bb.style.display='block'; _bb.textContent=_cached+' (자동 로그인)'; } var _lmA=$('gateLogoutMainBtn'); if(_lmA) _lmA.style.display='block'; var _swA=$('gateSwitchMainBtn'); if(_swA) _swA.style.display='block';
+          window._gateWasAutoLogin=true; migrateKeysToEmail(); refreshKeyInputsForEmail();  var _cached=getGateBannerText(); var _bb=$('gateBanner'); if(_bb && _cached){ _bb.style.display='block'; _bb.textContent=_cached+' (자동 로그인)'; } var _lmA=$('gateLogoutMainBtn'); if(_lmA) _lmA.style.display='block'; var _swA=$('gateSwitchMainBtn'); if(_swA) _swA.style.display='block';
           checkGate(true);
           return;
         }catch(e){ clearGateIdToken(); window._gateVerified=false; }
