@@ -233,7 +233,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.1.36</title>
+  <title>Builder-a4u v9.1.37</title>
   
   <script src="https://cdn.tailwindcss.com">
   // v9.0.42: 대상 폴더 변경 시 실시간 경로 미리보기
@@ -281,9 +281,9 @@
   <!-- 미리보기 화면 캡처용 html2canvas 라이브러리 -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   
-  <link rel="manifest" href="./manifest.json?v=9.1.36">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.1.36">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.1.36">
+  <link rel="manifest" href="./manifest.json?v=9.1.37">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.1.37">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.1.37">
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=9.1.20">
   
   <style>
@@ -520,6 +520,9 @@ body.modal-open { overflow: hidden; position: fixed; width: 100%; height: 100%; 
     .btn-sm { font-size: 14px !important; min-height: 38px !important; padding: 8px 14px !important; }
     h1 { font-size: 22px !important; }
     h2 { font-size: 19px !important; }
+    /* v9.1.37 PC FIX: 막던지기 첨부 메뉴 - PC에서만 넓히고 줄바꿈 방지. 아이폰(max-width:767px)에는 닿지 않음 */
+    #inboxAttachMenu { width: 152px !important; }
+    #inboxAttachMenu > label, #inboxAttachMenu > button { width: 100% !important; height: auto !important; min-height: 34px !important; white-space: nowrap !important; justify-content: flex-start !important; padding-left: 10px !important; padding-right: 8px !important; line-height: 1.2 !important; }
   }
 
   /* ── ③ 큰 모니터 ( 1280px~ ) : 여백만 더 넓게 ── */
@@ -719,7 +722,7 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.1.36</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.1.37</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
@@ -914,8 +917,8 @@ window.__perfToggle = function(){
     <iframe id="livePreviewFrame" class="live-preview-iframe" sandbox="allow-scripts allow-forms allow-popups allow-modals"></iframe>
   </div>
   
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
-    <div class="card mb-0">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+    <div class="card mb-0 md:col-span-2">
       <h2 class="font-bold text-[11px] mb-2">⏰ 타임머신 - 과거 버전 롤백</h2>
       <div class="grid grid-cols-3 gap-1 mb-2">
         <button id="showGithubCommitHistoryBtn" class="btn btn-sm btn-primary text-[9px] sm:text-[10px] w-full py-1.5 px-1 min-h-[32px] leading-tight truncate">🐙 GitHub</button>
@@ -927,7 +930,7 @@ window.__perfToggle = function(){
         <div class="text-[10px] text-gray-400 p-3 text-center">버튼을 눌러 과거 기록을 조회하세요</div>
       </div>
     </div>
-    <div class="card mb-0 bg-gray-50 dark:bg-gray-900 border-gray-300 dark:border-gray-700">
+    <div class="card mb-0 md:col-span-1 bg-gray-50 dark:bg-gray-900 border-gray-300 dark:border-gray-700">
       <div class="flex justify-between items-center mb-1">
         <h2 class="font-bold text-[11.5px] text-blue-600 dark:text-blue-400 flex items-center gap-1"><span class="animate-pulse">📡</span> 실시간 빌드 로그</h2>
         <button id="clearLogBtn" class="btn text-[9px] py-0.5 px-2 border-gray-300">지우기</button>
@@ -1118,7 +1121,7 @@ window.__perfToggle = function(){
         <button type="button" onclick="removePendingInboxPhoto()" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-[10px] shadow border-2 border-white dark:border-gray-800">✕</button>
       </div>
       <div class="flex gap-1.5 items-start">
-        <div class="flex flex-col gap-1 shrink-0 mt-0.5 w-[76px]">
+        <div id="inboxAttachMenu" class="flex flex-col gap-1 shrink-0 mt-0.5 w-[76px]">
            <label class="cursor-pointer text-[12px] font-bold px-1 py-1 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 border border-gray-200 dark:border-gray-600 select-none flex justify-center items-center h-[26px]" title="사진 첨부" style="touch-action:manipulation">
               📸 첨부<input type="file" accept="image/*" class="hidden" id="inboxPhotoInput">
            </label>
@@ -1800,7 +1803,7 @@ window.__perfToggle = function(){
 규칙:
 - 여러 곳 수정 시 블록 여러 개 출력
 - SEARCH는 원본에 100% 존재하는 코드만
-- 마지막에 [빌드 넘버: v9.1.36] [요약: ...] 형식 한 줄 추가
+- 마지막에 [빌드 넘버: v9.1.37] [요약: ...] 형식 한 줄 추가
 
 [아이디어 목록]
 ${ideaText}
