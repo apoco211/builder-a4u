@@ -233,7 +233,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.2.8</title>
+  <title>Builder-a4u v9.2.9</title>
   
   <script src="https://cdn.tailwindcss.com">
   // v9.0.42: 대상 폴더 변경 시 실시간 경로 미리보기
@@ -281,9 +281,9 @@
   <!-- 미리보기 화면 캡처용 html2canvas 라이브러리 -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   
-  <link rel="manifest" href="./manifest.json?v=9.2.8">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.2.8">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.2.8">
+  <link rel="manifest" href="./manifest.json?v=9.2.9">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.2.9">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.2.9">
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=9.1.20">
   
   <style>
@@ -715,7 +715,7 @@ window.__perfToggle = function(){
     <button id="gateGoogleBtn" style="padding:10px;border-radius:10px;background:#111;color:#fff;font-weight:800;">Google 계정으로 로그인</button><div id="gateLogoutHint" style="font-size:11px;line-height:1.5;color:#666;">로그아웃하면 다시 로그인 화면이 떠요. 다른 계정으로 들어오려면 로그아웃한 뒤 그 계정으로 로그인하면 돼요. 아이폰은 카톡이나 인앱이 아니라 사파리에서 여는 게 제일 잘 돼요.</div>
     <button id="gateCheckBtn" style="display:none;padding:10px;border-radius:10px;background:#111;color:#fff;font-weight:800;">입장하기</button>
     <button id="gateLogoutBtn" style="display:none;padding:10px;border-radius:10px;background:#fff;color:#111;font-weight:800;border:1px solid #ccc;">로그아웃</button>
-    <div id="gateWaiting" style="display:none;font-size:12px;line-height:1.6;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;">승인 대기 중입니다. 관리자가 users 탭에 이 이메일을 승인하면 다시 로그인해 주세요.</div>
+    <div id="gateWaiting" style="display:none;font-size:12px;line-height:1.6;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;">관리자가 승인완료후 다시 로그인해 주세요.</div>
     
     <div id="gateStatus" style="display:none;font-size:11px;white-space:pre-wrap;"></div>
     
@@ -726,7 +726,7 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.2.8</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.2.9</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
@@ -1808,7 +1808,7 @@ window.__perfToggle = function(){
 규칙:
 - 여러 곳 수정 시 블록 여러 개 출력
 - SEARCH는 원본에 100% 존재하는 코드만
-- 마지막에 [빌드 넘버: v9.2.8] [요약: ...] 형식 한 줄 추가
+- 마지막에 [빌드 넘버: v9.2.9] [요약: ...] 형식 한 줄 추가
 
 [아이디어 목록]
 ${ideaText}
@@ -7654,7 +7654,7 @@ function setupEventListeners() {
         clearGateSession(); clearGateIdToken(); window._gateVerified=false;
         if(!isBackground){
           if(overlay) overlay.style.display='block';
-          var m=$('gateMsg'); if(m) m.textContent='이메일 '+email+'은(는) 승인되지 않았습니다. 관리자에게 승인을 요청하고, 승인 후 입장하기를 눌러주세요.';
+          var m=$('gateMsg'); if(m) m.textContent='관리자가 승인완료후 다시 로그인해 주세요.';
           var gb1=$('gateGoogleBtn'); if(gb1) gb1.style.display='none';
           var lo1=$('gateLogoutBtn'); if(lo1) lo1.style.display='block'; var _lm5=$('gateLogoutMainBtn'); if(_lm5) _lm5.style.display='none'; var _sw5=$('gateSwitchMainBtn'); if(_sw5) _sw5.style.display='none';
           var w1=$('gateWaiting'); if(w1) w1.style.display='block';
