@@ -233,7 +233,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.2.6</title>
+  <title>Builder-a4u v9.2.7</title>
   
   <script src="https://cdn.tailwindcss.com">
   // v9.0.42: 대상 폴더 변경 시 실시간 경로 미리보기
@@ -281,9 +281,9 @@
   <!-- 미리보기 화면 캡처용 html2canvas 라이브러리 -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   
-  <link rel="manifest" href="./manifest.json?v=9.2.6">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.2.6">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.2.6">
+  <link rel="manifest" href="./manifest.json?v=9.2.7">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.2.7">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.2.7">
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=9.1.20">
   
   <style>
@@ -726,7 +726,7 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.2.6</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.2.7</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
@@ -1807,7 +1807,7 @@ window.__perfToggle = function(){
 규칙:
 - 여러 곳 수정 시 블록 여러 개 출력
 - SEARCH는 원본에 100% 존재하는 코드만
-- 마지막에 [빌드 넘버: v9.2.6] [요약: ...] 형식 한 줄 추가
+- 마지막에 [빌드 넘버: v9.2.7] [요약: ...] 형식 한 줄 추가
 
 [아이디어 목록]
 ${ideaText}
@@ -7577,11 +7577,11 @@ function setupEventListeners() {
   }
 
 
-  // P0-3 / P1-7 게이트 v9.2.6 - 구글 계정 바꾸기 추가 - 로그아웃 버튼 항상 표시 + 자동 로그인 글자 유지 - id_token tokeninfo 검증 + 검증된 이메일만 check_test로 전송, 연락처는 절대 안 받음
+  // P0-3 / P1-7 게이트 v9.2.7 - 구글 계정 바꾸기 추가 - 로그아웃 버튼 항상 표시 + 자동 로그인 글자 유지 - id_token tokeninfo 검증 + 검증된 이메일만 check_test로 전송, 연락처는 절대 안 받음
   // v9.1.36: 1시간 자동 로그인만 추가.
   // v9.1.36: 저장소 삭제(경고+이름 입력+두 번 확인) + Pretendard 폰트 적용. 그 외 기능/디자인은 건드리지 않음.
   function getAppsScriptUrl(){ return 'https://script.google.com/macros/s/AKfycbytV510VqjSklzPdrtGQeTs-fcGiRl3COctikpSz_gJj1vNIjpklLuZ1YNbbZXpFflO5Q/exec'; }
-  // P1-9 이메일별 키 분리 v9.2.6 - PAT / Gemini 키는 이메일마다 따로 저장, 전 사람 키가 다음 사람에게 보이지 않음
+  // P1-9 이메일별 키 분리 v9.2.7 - PAT / Gemini 키는 이메일마다 따로 저장, 전 사람 키가 다음 사람에게 보이지 않음
   function getGateEmailForKeys(){ try{ return (window._gateVerifiedEmail||localStorage.getItem('gate_email')||'').trim().toLowerCase(); }catch(e){ return ''; } }
   function keyFor(base){ var em=getGateEmailForKeys(); if(!em) return base; return base+'__'+em; }
   function getKey(base){ try{ var emKey=keyFor(base); var v=localStorage.getItem(emKey); if(v) return v; var old=localStorage.getItem(base); if(old){ try{ if(getGateEmailForKeys()) localStorage.setItem(emKey, old); }catch(e){} return old; } if(base==='gemini_api_key'){ var alt=getKey('gemini_api_key'); if(alt){ try{ if(getGateEmailForKeys()) localStorage.setItem(emKey, alt); }catch(e){} return alt; } } return ''; }catch(e){ return ''; } }
@@ -7610,7 +7610,7 @@ function setupEventListeners() {
   function getGateAccessToken(){ try{ var _o=_readGateStore(); if(!_o||!_o.access_token) return ''; if(_isGateStoreExpired(_o)){ clearGateIdToken(); return ''; } return _o.access_token; }catch(e){ return ''; } }
   function saveGateAccessToken(email, accessToken, exp){ try{ var _cur=_readGateStore()||{}; _cur.email=email; _cur.access_token=accessToken; _cur.exp=exp; _cur.until=Date.now()+3600*1000; var _j=JSON.stringify(_cur); localStorage.setItem('builder_gate_v1', _j); try{ sessionStorage.setItem('builder_gate_v1', _j); }catch(e){} }catch(e){} }
   async function verifyGateAccessToken(accessToken){ var _cid=''; try{ _cid=(typeof getGoogleClientId==='function'?getGoogleClientId():''); }catch(e){} var _r=await fetch('https://oauth2.googleapis.com/tokeninfo?access_token='+encodeURIComponent(accessToken)); var _j=await _r.json(); if(_j.error) throw new Error('tokeninfo 실패: '+_j.error); if(_cid && _j.aud && _j.aud!==_cid) throw new Error('Client ID 불일치'); if(!_j.email) throw new Error('이메일 없음'); return _j; }
-  async function handleGateAccessToken(accessToken){ try{ var _info=await verifyGateAccessToken(accessToken); window._gateVerifiedEmail=_info.email; window._gateVerified=true; window._gateWasAutoLogin=false; window._gateAccessToken=accessToken; var _exp2=Math.floor(Date.now()/1000)+3600; if(_info.exp) _exp2=Number(_info.exp); else if(_info.expires_in) _exp2=Math.floor(Date.now()/1000)+Number(_info.expires_in); saveGateAccessToken(_info.email, accessToken, _exp2); migrateKeysToEmail(); refreshKeyInputsForEmail(); await checkGate(false); }catch(e){ var _st=$('gateStatus'); if(_st){ _st.style.display='block'; _st.textContent='검증 실패: '+e.message; } } } }
+  async function handleGateAccessToken(accessToken){ try{ var _info=await verifyGateAccessToken(accessToken); window._gateVerifiedEmail=_info.email; window._gateVerified=true; window._gateWasAutoLogin=false; window._gateAccessToken=accessToken; var _exp2=Math.floor(Date.now()/1000)+3600; if(_info.exp) _exp2=Number(_info.exp); else if(_info.expires_in) _exp2=Math.floor(Date.now()/1000)+Number(_info.expires_in); saveGateAccessToken(_info.email, accessToken, _exp2); migrateKeysToEmail(); refreshKeyInputsForEmail(); await checkGate(false); }catch(e){ var _st=$('gateStatus'); if(_st){ _st.style.display='block'; _st.textContent='검증 실패: '+e.message; } } }
   function startGateGoogleLoginPopup(){ var _st0=$('gateStatus'); if(_st0){ _st0.style.display='block'; _st0.textContent='구글 계정 고르는 화면을 여는 중...'; } if(!window.google||!google.accounts||!google.accounts.oauth2){ var _st=$('gateStatus'); if(_st){ _st.style.display='block'; _st.textContent='Google 로그인 라이브러리가 아직 안 떴습니다. 1초 뒤 다시 눌러 주세요.'; } return; } var _cid=''; try{ _cid=getGoogleClientId(); }catch(e){} if(!_cid){ var _st2=$('gateStatus'); if(_st2){ _st2.style.display='block'; _st2.textContent='Google Client ID가 없습니다. 설정 탭에서 Client ID를 확인해 주세요.'; } return; } try{ var _tc=google.accounts.oauth2.initTokenClient({client_id:_cid, scope:'openid email profile', prompt:'select_account', callback:function(resp){ if(resp&&resp.access_token){ handleGateAccessToken(resp.access_token); } else { var _st3=$('gateStatus'); if(_st3){ _st3.style.display='block'; _st3.textContent='Google 로그인 실패. 다시 시도해 주세요.'; } } }}); _tc.requestAccessToken(); }catch(e){ var _st4=$('gateStatus'); if(_st4){ _st4.style.display='block'; _st4.textContent='로그인 창을 열 수 없습니다: '+e.message; } } }
   function switchGateGoogleAccount(){ try{ window.open('https://accounts.google.com/AccountChooser?continue='+encodeURIComponent(location.href), '_blank'); }catch(e){ location.href='https://accounts.google.com/AccountChooser?continue='+encodeURIComponent(location.href); } var _st=$('gateStatus'); if(_st){ _st.style.display='block'; _st.textContent='새 탭에서 구글 계정을 고른 뒤, 여기로 돌아와서 다시 로그인해 주세요.'; } }
   function gateLogout(){ clearGateIdToken(); window._gateAccessToken=''; clearKeyInputs(); try{ if(window.google&&google.accounts&&google.accounts.id) google.accounts.id.disableAutoSelect(); }catch(e){} window._gateVerified=false; window._gateVerifiedEmail=''; window._gateWasAutoLogin=false; try{ localStorage.removeItem('gate_banner_text'); }catch(e){} var _bm=$('gateBanner'); if(_bm) _bm.style.display='none'; var _lm=$('gateLogoutMainBtn'); if(_lm) _lm.style.display='none'; var _swm=$('gateSwitchMainBtn'); if(_swm) _swm.style.display='none'; var _w=$('gateWaiting'); if(_w) _w.style.display='none'; var _lo=$('gateLogoutBtn'); if(_lo) _lo.style.display='none'; var _g=$('gateGoogleBtn'); if(_g) _g.style.display='block'; var _m=$('gateMsg'); if(_m) _m.textContent='Google 계정으로 로그인하면, 검증된 이메일로 입장 여부를 확인합니다.'; var _st=$('gateStatus'); if(_st){ _st.style.display='block'; _st.textContent='로그아웃됨. 다른 계정으로 로그인해 주세요.'; } var _o=$('gateOverlay'); if(_o) _o.style.display='block'; }
