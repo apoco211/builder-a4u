@@ -233,7 +233,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.3.0</title>
+  <title>Builder-a4u v9.3.2</title>
   
   <script src="https://cdn.tailwindcss.com">
   // v9.0.42: 대상 폴더 변경 시 실시간 경로 미리보기
@@ -281,9 +281,9 @@
   <!-- 미리보기 화면 캡처용 html2canvas 라이브러리 -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   
-  <link rel="manifest" href="./manifest.json?v=9.3.0">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.3.0">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.3.0">
+  <link rel="manifest" href="./manifest.json?v=9.3.2">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.3.2">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.3.2">
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=9.1.20">
   
   <style>
@@ -707,7 +707,9 @@ window.__perfToggle = function(){
 </head>
 <body class="" style="">
 <div id="gateOverlay" style="display: block; position: fixed; inset: 0px; z-index: 9999; background: rgb(255, 255, 255); color: rgb(17, 17, 17); color-scheme: light; padding: 20px; overflow: auto;">
-  <h2 style="font-size:16px;font-weight:900;">빌더 입장</h2>
+  <!-- BUILD_VERSION: 첫로그인 버전라벨. <title>의 버전에서 자동 동기화됨. 앞으로 버전 올릴 땐 title + 아래 h1만 바꾸면 라벨도 따라감 -->
+  <h2 style="font-size:16px;font-weight:900;">빌더 입장 <span id="gateVersionLabel" style="font-size:11px;font-weight:600;color:#888;">(v9.3.2)</span></h2>
+  <script>(function(){try{var m=(document.title||"").match(/v\d+\.\d+\.\d+/);var el=document.getElementById("gateVersionLabel");if(m&&el)el.textContent="("+m[0]+")";}catch(e){}})();</script>
   <p id="gateMsg" style="font-size:13px;margin:10px 0;">Google 계정으로 로그인하면, 검증된 이메일로 입장 여부를 확인합니다.</p>
   <div style="display:flex;flex-direction:column;gap:8px;max-width:480px;">
     <input id="gateUrlInput" type="hidden" value="https://script.google.com/macros/s/AKfycbytV510VqjSklzPdrtGQeTs-fcGiRl3COctikpSz_gJj1vNIjpklLuZ1YNbbZXpFflO5Q/exec">
@@ -726,7 +728,7 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.3.0</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.3.2</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
@@ -1379,7 +1381,7 @@ window.__perfToggle = function(){
       <button onclick="closeFirstCommandModal()" class="btn text-[12px] py-1">✕</button>
     </div>
     <div class="p-3 flex flex-col gap-2 drive-modal-body">
-      <div class="text-[10.5px] opacity-70 leading-relaxed">새 프로젝트 AI에서 적은 생각을 가져와서, 아래 4개만 고르면 AI에 바로 붙여넣을 프롬프트가 만들어져요.</div>
+      <div class="text-[10.5px] opacity-70 leading-relaxed">생각 + 4개 답을 AI가 다듬어서 첫명령 프롬프트로 만들어줘요. Q3를 비워두면 AI가 생각에서 추측해서 채워줘요.</div>
       <div>
         <label class="text-[10px] font-bold block mb-1">만들고 싶은 앱 생각</label>
         <textarea id="firstCmdIdeaInput" class="textarea h-[60px] text-[12px]" placeholder="예: 택시 기사님들을 위한 콜 알림 앱"></textarea>
@@ -1398,7 +1400,7 @@ window.__perfToggle = function(){
           <select id="firstCmdQ2" class="input text-[12px]"><option value="로그인 없음, localStorage 저장">로그인 없음, localStorage 저장</option><option value="로그인 없음, 저장 없음">로그인 없음, 저장 없음</option><option value="구글 Drive 저장">구글 Drive 저장</option><option value="로그인 필요">로그인 필요</option></select>
         </div>
         <div>
-          <label class="text-[10px] font-bold block mb-1">Q3. 첫 화면에 꼭 있어야 할 것 1개</label>
+          <label class="text-[10px] font-bold block mb-1">Q3. 첫 화면에 꼭 있어야 할 것 1개 <span class="opacity-60 font-normal">(비워두면 AI가 추측해요)</span></label>
           <input id="firstCmdQ3" class="input text-[12px] py-2" placeholder="예: 큰 콜 알림 버튼">
         </div>
         <div>
@@ -1406,7 +1408,7 @@ window.__perfToggle = function(){
           <select id="firstCmdQ4" class="input text-[12px]"><option value="심플하고 크게">심플하고 크게</option><option value="화려하고 눈에 띄게">화려하고 눈에 띄게</option><option value="차분하고 정돈되게">차분하고 정돈되게</option></select>
         </div>
       </div>
-      <button onclick="buildFirstCommandPrompt()" class="btn btn-sm w-full" style="background:#fef9c3;color:#854d0e;border-color:#fde047">✨ 프롬프트 만들기</button>
+      <button id="firstCmdBuildBtn" onclick="buildFirstCommandPrompt()" class="btn btn-sm w-full" style="background:#fef9c3;color:#854d0e;border-color:#fde047">✨ AI로 프롬프트 다듬기</button>
       <div>
         <label class="text-[10px] font-bold block mb-1">복사박스 - 이걸 AI창에 그대로 붙여넣으세요</label>
         <textarea id="firstCmdOutput" class="textarea h-[180px] text-[11px]" readonly placeholder="위에서 [프롬프트 만들기]를 누르면 여기에 나와요."></textarea>
@@ -1865,7 +1867,7 @@ window.__perfToggle = function(){
 규칙:
 - 여러 곳 수정 시 블록 여러 개 출력
 - SEARCH는 원본에 100% 존재하는 코드만
-- 마지막에 [빌드 넘버: v9.3.0] [요약: ...] 형식 한 줄 추가
+- 마지막에 [빌드 넘버: v9.3.2] [요약: ...] 형식 한 줄 추가
 
 [아이디어 목록]
 ${ideaText}
@@ -7262,17 +7264,42 @@ if ('serviceWorker' in navigator) {
     m.style.display='flex'; document.body.classList.add('modal-open');
   };
   window.closeFirstCommandModal = function(){ const m=$('firstCommandModal'); if(m) m.style.display='none'; document.body.classList.remove('modal-open'); };
-  window.buildFirstCommandPrompt = function(){
+  window.buildFirstCommandPrompt = async function(){
     const idea = ($('firstCmdIdeaInput')?.value || '').trim();
     if(!idea){ const st=$('firstCmdStatus'); if(st) st.textContent='먼저 아이디어 적어주세요. 새 프로젝트 AI에서 적은 생각이 있으면 자동으로 들어와요.'; showToast('먼저 아이디어 적어주세요.', 'err'); return; }
     const repo = ($('firstCmdRepoInput')?.value || currentRepo || 'my-new-app').trim();
     const q1 = $('firstCmdQ1')?.value || 'iPhone 중심';
     const q2 = $('firstCmdQ2')?.value || '로그인 없음, localStorage 저장';
-    const q3 = ($('firstCmdQ3')?.value || '').trim() || '첫 화면 핵심 기능 1개';
+    const q3Raw = ($('firstCmdQ3')?.value || '').trim();
     const q4 = $('firstCmdQ4')?.value || '심플하고 크게';
-    const out = '[새 앱 첫명령 v1.0 - 단일 HTML 한 번에]\n\n앱 생각: ' + idea + '\n레포: ' + repo + '\nQ1 주로 어디서 쓸까: ' + q1 + '\nQ2 저장/로그인: ' + q2 + '\nQ3 첫 화면에 꼭 있어야 할 것: ' + q3 + '\nQ4 디자인 느낌: ' + q4 + '\n\n이걸로 ' + repo + ' 앱을 단일 HTML 파일 하나로 한 번에 만들어줘.\n규칙:\n- 단일 HTML 한 번에, 외부 파일 나누지 마.\n- 채팅탭/채팅 FAB/대화하면서 빌드 기능 절대 포함 금지.\n- 기존 UI 디자인과 기존 기능은 임의로 바꾸지 마.\n- 긴 전체 코드를 채팅창에 직접 타이핑해서 출력하지 마.\n- 마지막에 빌드번호와 빌드요약 복사박스를 꼭 넣어줘.\n  빌드번호 형식: v1.0\n  빌드요약: 바뀐 거 3줄 이내로.';
-    const ta=$('firstCmdOutput'); if(ta) ta.value=out;
-    const st=$('firstCmdStatus'); if(st) st.textContent='만들어졌어요. [프롬프트 복사] 누르면 AI창에 바로 붙여넣을 수 있어요.';
+    const q3Empty = !q3Raw;
+    // v9.3.1 FIX: 이어붙이기만 하던 걸 AI 다듬기로 바꿈. fallback도 placeholder 없이, 빌더용 규칙 2줄 빼고 고친 버전으로.
+    const buildFallback = function(q3ForFallback){
+      return '[새 앱 첫명령 v1.0 - 단일 HTML 한 번에]\n\n앱 생각: ' + idea + '\n레포: ' + repo + '\nQ1 주로 어디서 쓸까: ' + q1 + '\nQ2 저장/로그인: ' + q2 + '\nQ3 첫 화면에 꼭 있어야 할 것: ' + q3ForFallback + '\nQ4 디자인 느낌: ' + q4 + '\n\n이걸로 ' + repo + ' 앱을 단일 HTML 파일 하나로 한 번에 만들어줘.\n규칙:\n- 단일 HTML 한 번에, 외부 파일 나누지 마.\n- 채팅탭/채팅 FAB/대화하면서 빌드 기능 절대 포함 금지.\n- 전체 코드는 복사박스에 한 번에 줘.\n- 마지막에 빌드번호와 빌드요약 복사박스를 꼭 넣어줘.\n  빌드번호 형식: v1.0\n  빌드요약: 바뀐 거 3줄 이내로.';
+    };
+    const btn = $('firstCmdBuildBtn'); const btnOrig = btn ? btn.textContent : '';
+    const st = $('firstCmdStatus'); const ta = $('firstCmdOutput');
+    if(btn){ btn.disabled=true; btn.textContent='🤖 AI가 다듬는 중...'; }
+    if(st) st.textContent='🤖 AI가 생각 + 답변을 다듬는 중...';
+    try{
+      const aiPrompt = '너는 새 앱 첫명령 프롬프트 작성자다. 아래 재료로 AI에 바로 붙여넣을 수 있는 첫명령 프롬프트 하나만 만들어줘. 설명이나 해설은 절대 붙이지 마. 프롬프트 본문만 출력해.\n\n[재료]\n앱 생각: ' + idea + '\n레포: ' + repo + '\nQ1 주로 어디서 쓸까: ' + q1 + '\nQ2 저장/로그인: ' + q2 + '\nQ3 첫 화면에 꼭 있어야 할 것: ' + (q3Empty ? '(비워둠 - 앱 생각에서 가장 중요한 첫 화면 기능 1개를 네가 구체적으로 추측해서 채워줘. 절대 "첫 화면 핵심 기능 1개" 같은 placeholder 문구를 그대로 쓰지 마.)' : q3Raw) + '\nQ4 디자인 느낌: ' + q4 + '\n\n[만들 프롬프트 형식]\n[새 앱 첫명령 v1.0 - 단일 HTML 한 번에] 로 시작\n앱 생각 / 레포 / Q1~Q4를 다듬어서 넣고, Q3가 비어있었으면 추측한 구체적인 기능을 넣었음을 티내지 말고 자연스럽게 적어\n그 다음 "이걸로 ' + repo + ' 앱을 단일 HTML 파일 하나로 한 번에 만들어줘." 흐름 3~4단계로 적어 (예: 경험 쓰기 -> 힌트 보기 -> 컨셉 고르기 -> 저장)\n규칙은 딱 이 4개만:\n- 단일 HTML 한 번에, 외부 파일 나누지 마.\n- 채팅탭/채팅 FAB/대화하면서 빌드 기능 절대 포함 금지.\n- 전체 코드는 복사박스에 한 번에 줘.\n- 마지막에 빌드번호와 빌드요약 복사박스를 꼭 넣어줘. 빌드번호 형식 v1.0, 빌드요약 3줄 이내.\n주의: "기존 UI를 바꾸지 마" 같은 기존 앱 수정용 규칙은 새 앱이라서 절대 넣지 마. "긴 코드를 채팅창에 타이핑하지 마" 같은 문장도 넣지 마. 대신 복사박스로 달라고 해.\n외부 API가 필요한지 재료에서 판단해서, 필요 없으면 "API 없이 로컬로" 라고 한 줄 넣어.';
+      const res = await callGeminiAPI(aiPrompt, 0.3, false);
+      let text = (typeof res === 'string') ? res : (res && res.text ? res.text : '');
+      text = String(text || '').replace(/```[a-z]*\n?/gi, '').replace(/```/g, '').trim();
+      if(!text || text.length < 100) throw new Error('AI 응답이 너무 짧아요');
+      if(ta) ta.value = text;
+      if(st) st.textContent = 'AI가 다듬었어요.' + (q3Empty ? ' Q3는 생각에서 추측해서 채웠어요.' : '') + ' [프롬프트 복사] 누르면 AI창에 바로 붙여넣을 수 있어요.';
+      showToast('🤖 AI가 프롬프트 다듬었어요!', 'ok');
+    }catch(e){
+      // fallback: 이어붙이기지만 placeholder 없이, 빌더용 규칙 빼고 고친 버전
+      const fallbackQ3 = q3Raw || '(비워둠 - 생각에서 추측해서 정해줘)';
+      if(ta) ta.value = buildFallback(fallbackQ3);
+      if(st) st.textContent = 'AI 연결이 안 돼서 이어붙이기로 만들었어요. Q3 placeholder는 안 넣었어요. (' + (e && e.message ? String(e.message).slice(0,100) : '연결 실패') + ')';
+      try{ log('⚠️ 첫명령 AI 다듬기 실패, fallback 사용: ' + (e && e.message ? e.message : e), 'warn'); }catch(_e){}
+      showToast('AI 연결 실패, 이어붙이기로 만들었어요.', 'info');
+    } finally {
+      if(btn){ btn.disabled=false; btn.textContent=btnOrig || '✨ AI로 프롬프트 다듬기'; }
+    }
   };
   window.copyFirstCommandPrompt = async function(){
     const ta=$('firstCmdOutput'); if(!ta || !ta.value.trim()){ showToast('먼저 [프롬프트 만들기]를 눌러주세요.', 'err'); return; }
