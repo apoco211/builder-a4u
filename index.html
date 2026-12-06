@@ -233,7 +233,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.3.6</title>
+  <title>Builder-a4u v9.3.7</title>
   
   <script src="https://cdn.tailwindcss.com">
   // v9.0.42: 대상 폴더 변경 시 실시간 경로 미리보기
@@ -281,9 +281,9 @@
   <!-- 미리보기 화면 캡처용 html2canvas 라이브러리 -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   
-  <link rel="manifest" href="./manifest.json?v=9.3.6">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.3.6">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.3.6">
+  <link rel="manifest" href="./manifest.json?v=9.3.7">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.3.7">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.3.7">
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=9.1.20">
   
   <style>
@@ -708,7 +708,7 @@ window.__perfToggle = function(){
 <body class="" style="">
 <div id="gateOverlay" style="display: block; position: fixed; inset: 0px; z-index: 9999; background: rgb(255, 255, 255); color: rgb(17, 17, 17); color-scheme: light; padding: 20px; overflow: auto;">
   <!-- BUILD_VERSION: 첫로그인 버전라벨. <title>의 버전에서 자동 동기화됨. 앞으로 버전 올릴 땐 title + 아래 h1만 바꾸면 라벨도 따라감 -->
-  <h2 style="font-size:16px;font-weight:900;">빌더 입장 <span id="gateVersionLabel" style="font-size:11px;font-weight:600;color:#888;">(v9.3.6)</span></h2>
+  <h2 style="font-size:16px;font-weight:900;">빌더 입장 <span id="gateVersionLabel" style="font-size:11px;font-weight:600;color:#888;">(v9.3.7)</span></h2>
   <script>(function(){try{var m=(document.title||"").match(/v\d+\.\d+\.\d+/);var el=document.getElementById("gateVersionLabel");if(m&&el)el.textContent="("+m[0]+")";}catch(e){}})();</script>
   <p id="gateMsg" style="font-size:13px;margin:10px 0;">Google 계정으로 로그인하면, 검증된 이메일로 입장 여부를 확인합니다.</p>
   <div style="display:flex;flex-direction:column;gap:8px;max-width:480px;">
@@ -728,7 +728,7 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.3.6</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.3.7</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
@@ -767,6 +767,7 @@ window.__perfToggle = function(){
         <button onclick="openArtifactCleanupModal()" class="btn btn-sm text-[10px] py-1 px-2 w-full sm:w-auto" style="background:#fee2e2;color:#991b1b;border-color:#fecaca">🧹 Artifact 정리</button>
         <button onclick="openDeleteRepoModal()" class="btn btn-sm text-[10px] py-1 px-2 w-full sm:w-auto" style="background:#fee2e2;color:#991b1b;border-color:#fecaca">🗑️ 레포 삭제</button>
         <button id="refreshRepoBtn" class="btn btn-sm text-[10px] py-1 px-2 w-full sm:w-auto col-span-2 sm:col-span-1">🔄 새로고침</button>
+        <button id="forceGithubSyncBtn" onclick="forceFetchFromGithub()" class="btn btn-sm text-[10px] py-1 px-2 w-full sm:w-auto" style="background:#e0f2fe;color:#075985;border-color:#bae6fd">📥 GitHub에서 새로 가져오기</button>
       </div>
     </div>
     
@@ -1869,7 +1870,7 @@ window.__perfToggle = function(){
 규칙:
 - 여러 곳 수정 시 블록 여러 개 출력
 - SEARCH는 원본에 100% 존재하는 코드만
-- 마지막에 [빌드 넘버: v9.3.6] [요약: ...] 형식 한 줄 추가
+- 마지막에 [빌드 넘버: v9.3.7] [요약: ...] 형식 한 줄 추가
 
 [아이디어 목록]
 ${ideaText}
@@ -4546,6 +4547,8 @@ ${contextConstraint}`;
 
   window.openLiveSite = function() {
       if (!currentRepo) return;
+      // v9.3.7 FIX: 폴링이 안 돌고 있는데 배포중으로만 남아있으면 스턱. 자동 해제하고 열기.
+      if (window._liveDeploying && window._liveDeployRepo === currentRepo && !window._livePollTimer) { try{ if(typeof setLiveOpenDeploying==='function') setLiveOpenDeploying(currentRepo, false); }catch(e){} }
       if (window._liveDeploying && window._liveDeployRepo === currentRepo) { showToast('⏳ 배포 중... 잠시만 기다려주세요. 준비 중 페이지가 뜰 때까지 기다려요.', 'info'); return; }
       window.open(`https://${GITHUB_USER}.github.io/${currentRepo}/`, '_blank');
   };
@@ -6009,7 +6012,7 @@ ${contextConstraint}`;
       const FREE_TIER_HIGH_QUOTA = ['gemini-2.0-flash', 'gemini-2.5-flash-lite']; // v8.9.64: 무료 높은 할당량만 - 3.5는 RPM 낮아 제외
       const PAID_TIER = ['gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite'];
       // 자동 폴백은 무료 높은 할당량 모델만, 3.1은 수동 선택 시에만 시도
-      const STABLE_MODELS = [...FREE_TIER_HIGH_QUOTA]; // v9.3.6: AQ키 403 방지 - 3.5/3.1은 자동폴백에서 제외, 사용자가 직접 고른 모델만 먼저 시도
+      const STABLE_MODELS = [...FREE_TIER_HIGH_QUOTA]; // v9.3.7: AQ키 403 방지 - 3.5/3.1은 자동폴백에서 제외, 사용자가 직접 고른 모델만 먼저 시도
       let MODEL_CANDIDATES = [savedModel, ...STABLE_MODELS].filter((v,i,a)=>a.indexOf(v)===i && v).filter(m => !m.includes('1.5') && !m.includes('flash-latest') && !m.includes('2.0-flash-lite-001') && !m.includes('2.0-flash-001'));
       // 만약 저장된 모델이 3.1인데 실패하면, 자동으로 무료 모델로 폴백 (3.1은 목록에서 제외되어 자동 재시도)
       if (savedModel && (savedModel.includes('3.1') || savedModel.includes('3.5'))) {
@@ -6030,7 +6033,7 @@ ${contextConstraint}`;
           
           for (const apiVer of versToTry) {
             try {
-                const url = `https://generativelanguage.googleapis.com/${apiVer}/models/${model}:generateContent?key=${encodeURIComponent(geminiKey)}`; // v9.3.6 AQ키: 헤더 대신 ?key= 로 전송
+                const url = `https://generativelanguage.googleapis.com/${apiVer}/models/${model}:generateContent?key=${encodeURIComponent(geminiKey)}`; // v9.3.7 AQ키: 헤더 대신 ?key= 로 전송
                 const controller = new AbortController();
                 const timeoutId = setTimeout(() => controller.abort(), TIMEOUT_MS);
                 const combinedSignal = abortSignal ? 
@@ -6057,7 +6060,7 @@ ${contextConstraint}`;
                   return parts;
                 };
                 res = await fetch(url, {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' /* v9.3.6 AQ키는 ?key=로만 보냄 */ },
+                    method: 'POST', headers: { 'Content-Type': 'application/json' /* v9.3.7 AQ키는 ?key=로만 보냄 */ },
                     body: JSON.stringify({ 
                       contents: [{ parts: buildParts() }], 
                       generationConfig: { temperature: typeof temperature === 'number' ? temperature : 0.2, maxOutputTokens: 8000 } 
@@ -6097,7 +6100,7 @@ ${contextConstraint}`;
                         return parts;
                       };
                       const retryRes = await fetch(retryUrl, {
-                        method: 'POST', headers: { 'Content-Type': 'application/json' /* v9.3.6 AQ키는 ?key=로만 보냄 */ },
+                        method: 'POST', headers: { 'Content-Type': 'application/json' /* v9.3.7 AQ키는 ?key=로만 보냄 */ },
                         body: JSON.stringify({ 
                           contents: [{ parts: buildPartsRetry() }], 
                           generationConfig: { temperature: typeof temperature === 'number' ? temperature : 0.2, maxOutputTokens: 8000 } 
@@ -6767,9 +6770,10 @@ ${contextConstraint}`;
     // v9.1.1 FIX: 더블탭/중복 클릭으로 같은 푸시가 2번 나가면 HEAD가 어긋나서 not a fast forward가 뜸
     if (window._pwaPushing) return showToast('이미 PWA 푸시 중이에요. 잠시 기다려 주세요.', 'info');
     window._pwaPushing = true;
-    try{ if(typeof setLiveOpenDeploying==='function') setLiveOpenDeploying(targetPwaRepo, true); }catch(e){}
-    if (!presetRepoName && !window._skipPwaConfirmOnce && !confirm(`[${targetPwaRepo}] PWA 세팅하시겠습니까?\n아이콘 3종 + manifest.json + sw.js가 생성/업데이트 됩니다.`)) { window._pwaPushing = false; return; }
+    // v9.3.7 FIX: 배포중 잠금은 확인창 통과 후에만 걸어야 취소해도 안 걸림. 취소 시 잠금 해제.
+    if (!presetRepoName && !window._skipPwaConfirmOnce && !confirm(`[${targetPwaRepo}] PWA 세팅하시겠습니까?\n아이콘 3종 + manifest.json + sw.js가 생성/업데이트 됩니다.`)) { window._pwaPushing = false; try{ if(typeof setLiveOpenDeploying==='function') setLiveOpenDeploying(targetPwaRepo, false); }catch(e){} return; }
     window._skipPwaConfirmOnce = false;
+    try{ if(typeof setLiveOpenDeploying==='function') setLiveOpenDeploying(targetPwaRepo, true); }catch(e){}
     
     showToast(`✨ PWA 세팅 시작... ${targetPwaRepo}`, 'info');
     log(`🔧 PWA 세팅 시작: ${targetPwaRepo}`, 'info');
@@ -7053,6 +7057,8 @@ if ('serviceWorker' in navigator) {
             throw new Error(`ref 업데이트 실패: ${tt.slice(0,200)}`);
           }
           bulkOk = true;
+          // v9.3.7 FIX: 기존 레포 PWA도 폴링 시작해서 배포중 잠금 자동 해제. 안 하면 무한 배포중.
+          try{ if(typeof startLiveOpenPoll==='function') startLiveOpenPoll(targetPwaRepo); }catch(e){ try{ if(typeof setLiveOpenDeploying==='function') setLiveOpenDeploying(targetPwaRepo, false); }catch(e2){} }
           showToast(`🎉 PWA 세팅 완료! ${centerEmoji} ${fileMap.size}개 파일`, 'ok');
           log(`🎉 PWA 세팅 완료: ${targetPwaRepo} / ${themeColor} ${centerEmoji} / ${fileMap.size} files → ${branch}`, 'ok');
           log(`🌐 https://${GITHUB_USER}.github.io/${targetPwaRepo}/`, 'info');
@@ -7095,8 +7101,10 @@ if ('serviceWorker' in navigator) {
           await new Promise(r=>setTimeout(r, 500));
         }
         showToast('🎉 PWA 개별 푸시로 완료', 'ok');
+        try{ if(typeof startLiveOpenPoll==='function') startLiveOpenPoll(targetPwaRepo); }catch(e){ try{ if(typeof setLiveOpenDeploying==='function') setLiveOpenDeploying(targetPwaRepo, false); }catch(e2){} }
       } catch(e2) {
         showToast('PWA 완전 실패: ' + e2.message, 'err');
+        try{ if(typeof setLiveOpenDeploying==='function') setLiveOpenDeploying(targetPwaRepo, false); }catch(e){ }
       }
       window._pwaPushing = false;
     }
@@ -7275,7 +7283,7 @@ if ('serviceWorker' in navigator) {
     const btn = $('aiSvgBtn'); if(btn){ btn.disabled=true; btn.textContent='🎨 AI가 3개 그리는 중...'; }
     const st = $('aiIconCandidateStatus'); if(st) st.textContent='AI가 색도 내용도 다른 3개를 한 번에 그리는 중... 잠깐만요.';
     try{
-      // v9.3.6: 한 번에 1개 + 같은 색 반복이 문제였음. 한 번 호출로 3개를 색/내용 다르게 받음. JSON이 깨져도 파싱되게 구분자 포맷 사용.
+      // v9.3.7: 한 번에 1개 + 같은 색 반복이 문제였음. 한 번 호출로 3개를 색/내용 다르게 받음. JSON이 깨져도 파싱되게 구분자 포맷 사용.
       const prompt = '너는 앱 아이콘 디자이너다. 아래 기획을 보고 SVG 아이콘 3개를 한 번에 만들어줘.\n앱 기획: ' + desc + '\n\n[무조건 지켜야 할 다름 규칙]\n- 색 3개는 모두 달라야 해. 1개는 파란 계열(#2563eb 같은), 1개는 주황/노랑 계열(#f97316 같은), 1개는 보라/청록 계열(#7c3aed 또는 #0891b2 같은). 같은 초록/같은 색 2번 반복 절대 금지.\n- 내용 3개도 모두 달라야 해. 관점 3개로 나눠: (1) 대상 물건, (2) 혜택/행동, (3) 데이터/알림. 같은 집 모양 3번, 같은 열쇠 3번 반복 절대 금지. 예: rent-radar면 1) 집+레이더파, 2) 열쇠+위치핀, 3) 건물+종. 기획에 맞게 바꿔.\n- 각 SVG: viewBox 0 0 512 512, 배경은 둥근 사각형(반경 100) + 위에서 정한 그 아이콘만의 색, 중앙에 플랫 아이콘 1개만, 텍스트/글자 절대 금지, 선 굵고 단순하게.\n\n[출력 형식 - 이 형식만, 설명 절대 붙이지 마]\nCOLOR: #2563eb\nCONCEPT: 집+레이더\n<svg ...>...</svg>\n===NEXT===\nCOLOR: #f97316\nCONCEPT: 열쇠+핀\n<svg ...>...</svg>\n===NEXT===\nCOLOR: #7c3aed\nCONCEPT: 건물+종\n<svg ...>...</svg>';
       const res = await callGeminiAPI(prompt, 0.9, false);
       let text = (typeof res === 'string') ? res : (res && res.text ? res.text : '');
@@ -7401,6 +7409,31 @@ if ('serviceWorker' in navigator) {
   window.copyFirstCommandPrompt = async function(){
     const ta=$('firstCmdOutput'); if(!ta || !ta.value.trim()){ showToast('먼저 [프롬프트 만들기]를 눌러주세요.', 'err'); return; }
     try{ await navigator.clipboard.writeText(ta.value); showToast('📋 첫명령 프롬프트 복사됐어요!', 'ok'); }catch(e){ try{ ta.select(); document.execCommand('copy'); showToast('📋 복사됐어요!', 'ok'); }catch(e2){ showToast('복사 실패: '+e2.message, 'err'); } }
+  };
+  // v9.3.7 NEW: 다른 레포 갔다 오지 않고 GitHub 최신 코드 강제 가져오기. 레포 이동과 같은 동작.
+  window.forceFetchFromGithub = async function(){
+    if (!currentRepo) return showToast('대상 레포가 없습니다', 'err');
+    const btn = $('forceGithubSyncBtn');
+    const prevText = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ 가져오는 중...'; }
+    try{
+      if (!confirm(`[${currentRepo}] GitHub 최신 코드를 가져올까요?\n에디터에 저장 안 한 코드가 있으면 덮어씌워져요.`)) return;
+      showToast(`📥 GitHub에서 새로 가져오는 중... ${currentRepo}`, 'info');
+      log(`📥 GitHub 강제 가져오기: ${currentRepo}`, 'info');
+      const code = await syncLatestSourceFromGithub(true);
+      if (code && code.trim().length > 50) {
+        showToast(`✅ GitHub 최신 가져오기 완료 (${code.length.toLocaleString()}자)`, 'ok');
+        log(`✅ GitHub 강제 가져오기 완료: ${currentRepo} (${code.length.toLocaleString()}자)`, 'ok');
+      } else {
+        showToast('❌ GitHub에서 코드를 못 가져왔어요. PAT/레포 확인해 주세요.', 'err');
+        log(`❌ GitHub 강제 가져오기 실패: 빈 응답 [${currentRepo}]`, 'err');
+      }
+    }catch(e){
+      showToast('가져오기 실패: ' + e.message, 'err');
+      log(`❌ GitHub 강제 가져오기 오류: ${e.message}`, 'err');
+    }finally{
+      if (btn) { btn.disabled = false; btn.textContent = prevText || '📥 GitHub에서 새로 가져오기'; }
+    }
   };
   window.setLiveOpenDeploying = function(repo, on){
     window._liveDeployRepo = repo || currentRepo; window._liveDeploying = !!on;
@@ -7670,7 +7703,7 @@ function setupEventListeners() {
     });
     $('capturePreviewBtn')?.addEventListener('click', capturePreviewScreen);
     $('previewCloseBtn')?.addEventListener('click', hideLivePreviewBox);
-    $('refreshRepoBtn')?.addEventListener('click', () => { loadRepos(); scanRepoFileTree(); });
+    $('refreshRepoBtn')?.addEventListener('click', () => { loadRepos(); scanRepoFileTree(); /* v9.3.7 FIX: 새로고침 눌러도 배포중이 안 풀리던 문제 - 폴링이 안 돌면 자동 해제 */ if (window._liveDeploying && !window._livePollTimer) { try{ if(typeof startLiveOpenPoll==='function') startLiveOpenPoll(currentRepo); else if(typeof setLiveOpenDeploying==='function') setLiveOpenDeploying(currentRepo, false); }catch(e){} } });
     $('clearLogBtn')?.addEventListener('click', () => { $('logArea').innerHTML = ''; });
     $('buildBtn')?.addEventListener('click', async () => { 
         const c = $('codeEditor')?.value || ''; 
