@@ -233,7 +233,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.2.9</title>
+  <title>Builder-a4u v9.3.0</title>
   
   <script src="https://cdn.tailwindcss.com">
   // v9.0.42: 대상 폴더 변경 시 실시간 경로 미리보기
@@ -281,9 +281,9 @@
   <!-- 미리보기 화면 캡처용 html2canvas 라이브러리 -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   
-  <link rel="manifest" href="./manifest.json?v=9.2.9">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.2.9">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.2.9">
+  <link rel="manifest" href="./manifest.json?v=9.3.0">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.3.0">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.3.0">
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=9.1.20">
   
   <style>
@@ -726,7 +726,7 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.2.9</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.3.0</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
@@ -760,6 +760,7 @@ window.__perfToggle = function(){
         <button onclick="copyLiveSiteUrl()" class="btn btn-sm text-[10px] py-1 px-2 w-full sm:w-auto" style="background:#f3e8ff;color:#6b21a8;border-color:#e9d5ff">🔗 주소 복사</button>
         <button onclick="setupPWA()" class="btn btn-sm text-[10px] py-1 px-2 w-full sm:w-auto" style="background:#fef3c7;color:#92400e;border-color:#fde68a">✨ PWA 세팅</button>
         <button onclick="openHomeIconCheckModal()" class="btn btn-sm text-[10px] py-1 px-2 w-full sm:w-auto" style="background:#dbeafe;color:#1e40af;border-color:#bfdbfe">🏠 홈아이콘 확인</button>
+        <button id="firstCommandBtn" onclick="openFirstCommandModal()" class="btn btn-sm text-[10px] py-1 px-2 w-full sm:w-auto" style="background:#fef9c3;color:#854d0e;border-color:#fde047">📝 첫명령 프롬프트</button>
         <button onclick="downloadCodeAsTextDoc()" class="btn btn-sm text-[10px] py-1 px-2 w-full sm:w-auto" style="background:#f0fdf4;color:#166534;border-color:#bbf7d0">💾 코드 다운</button>
         <button onclick="openArtifactCleanupModal()" class="btn btn-sm text-[10px] py-1 px-2 w-full sm:w-auto" style="background:#fee2e2;color:#991b1b;border-color:#fecaca">🧹 Artifact 정리</button>
         <button onclick="openDeleteRepoModal()" class="btn btn-sm text-[10px] py-1 px-2 w-full sm:w-auto" style="background:#fee2e2;color:#991b1b;border-color:#fecaca">🗑️ 레포 삭제</button>
@@ -1262,6 +1263,7 @@ window.__perfToggle = function(){
     </div>
     <div id="homeIconCheckBody" class="p-3 flex flex-col gap-2 drive-modal-body">
       <div class="text-[11px] leading-relaxed opacity-80">대상 레포: <b id="homeIconRepoName">-</b><br>실제 배포된 GitHub Pages 파일을 직접 불러와서 확인해요. iOS는 이미 홈에 추가된 아이콘을 자동으로 안 바꿔줘요.</div>
+      <div class="text-[10.5px] leading-relaxed p-2 rounded-lg border" style="border-color:#fde68a;background:#fffbeb">📱 설치는 코드 넣고 나서 해주세요. 코드 넣기 전에 설치하면 아이콘이 깨져 보일 수 있어요.<br>이미 깨진 아이콘은 새로고침으로 안 고쳐져요. 홈화면에서 지우고 다시 추가해야 해요.</div>
       <div class="flex gap-3 items-start p-3 rounded-xl border" style="border-color:var(--line);background:var(--bg)">
         <div class="text-center shrink-0">
           <div style="width:72px;height:72px;border-radius:16px;overflow:hidden;background:#e2e8f0;display:flex;align-items:center;justify-content:center;"><img id="homeIconIosImg" style="width:100%;height:100%;object-fit:cover;display:none;" alt="home icon"></div>
@@ -1351,12 +1353,66 @@ window.__perfToggle = function(){
             <div class="flex items-center gap-3">
                <div id="aiIconPreviewBox" class="w-16 h-16 rounded-xl flex items-center justify-center shadow-sm" style="background:#10b981; font-size:28px;">✨</div>
                <div class="text-[10px] text-gray-500 flex-1">
-                 AI가 기획 의도를 분석해 디자인했습니다.<br>아래 버튼을 누르면 즉시 앱이 생성되고 배포됩니다!
+                 AI가 기획 의도를 분석해 디자인했습니다.<br>마음에 드는 아이콘을 고르고 나서 생성하세요. 최대 3개까지 쌓아둘 수 있어요.
                </div>
             </div>
+            <div id="aiIconCandidates" class="flex gap-1.5 mt-2"></div>
+            <div class="grid grid-cols-3 gap-1.5 mt-2">
+              <button type="button" id="aiIconRemakeBtn" onclick="remakeAIIcon()" class="btn btn-sm text-[11px] w-full" style="background:#f3e8ff;color:#6b21a8;border-color:#e9d5ff">🔄 아이콘 다시 만들기</button>
+              <button type="button" onclick="confirmAIIcon()" class="btn btn-sm text-[11px] w-full btn-emerald">✅ 이 아이콘으로 하기</button>
+              <button type="button" onclick="document.getElementById('aiIconPhotoInput').click()" class="btn btn-sm text-[11px] w-full" style="background:#e0f2fe;color:#0c4a6e;border-color:#bae6fd">🖼️ 내 사진으로 하기</button>
+            </div>
+            <input id="aiIconPhotoInput" type="file" accept="image/*" style="display:none" onchange="useAIIconPhoto(this)">
+            <div id="aiIconCandidateStatus" class="text-[10px] opacity-70 mt-1.5 leading-relaxed"></div>
          </div>
       </div>
       <button id="aiFinalCreateBtn" onclick="createNewProjectWithAI()" class="btn btn-emerald w-full mt-2 py-3 text-[13px] font-black shadow-md opacity-50 cursor-not-allowed">🚀 이 설정으로 프로젝트 생성 &amp; 자동 배포</button>
+    </div>
+  </div>
+</div>
+
+<!-- G1 P3 초반: 첫명령 프롬프트 모달 -->
+<div id="firstCommandModal" class="drive-modal" style="display:none;">
+  <div class="drive-modal-content" style="max-width:520px;">
+    <div class="drive-modal-header border-b border-gray-200 dark:border-gray-700">
+      <div class="font-bold">📝 첫명령 프롬프트</div>
+      <button onclick="closeFirstCommandModal()" class="btn text-[12px] py-1">✕</button>
+    </div>
+    <div class="p-3 flex flex-col gap-2 drive-modal-body">
+      <div class="text-[10.5px] opacity-70 leading-relaxed">새 프로젝트 AI에서 적은 생각을 가져와서, 아래 4개만 고르면 AI에 바로 붙여넣을 프롬프트가 만들어져요.</div>
+      <div>
+        <label class="text-[10px] font-bold block mb-1">만들고 싶은 앱 생각</label>
+        <textarea id="firstCmdIdeaInput" class="textarea h-[60px] text-[12px]" placeholder="예: 택시 기사님들을 위한 콜 알림 앱"></textarea>
+      </div>
+      <div>
+        <label class="text-[10px] font-bold block mb-1">레포 이름 (영문)</label>
+        <input id="firstCmdRepoInput" class="input text-[12px] py-2" placeholder="예: taxi-call-pro">
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="text-[10px] font-bold block mb-1">Q1. 주로 어디서 쓸까?</label>
+          <select id="firstCmdQ1" class="input text-[12px]"><option value="iPhone 중심">iPhone 중심</option><option value="Android 중심">Android 중심</option><option value="PC도 같이">PC도 같이</option><option value="모두">모두</option></select>
+        </div>
+        <div>
+          <label class="text-[10px] font-bold block mb-1">Q2. 저장 / 로그인 필요해?</label>
+          <select id="firstCmdQ2" class="input text-[12px]"><option value="로그인 없음, localStorage 저장">로그인 없음, localStorage 저장</option><option value="로그인 없음, 저장 없음">로그인 없음, 저장 없음</option><option value="구글 Drive 저장">구글 Drive 저장</option><option value="로그인 필요">로그인 필요</option></select>
+        </div>
+        <div>
+          <label class="text-[10px] font-bold block mb-1">Q3. 첫 화면에 꼭 있어야 할 것 1개</label>
+          <input id="firstCmdQ3" class="input text-[12px] py-2" placeholder="예: 큰 콜 알림 버튼">
+        </div>
+        <div>
+          <label class="text-[10px] font-bold block mb-1">Q4. 디자인 느낌</label>
+          <select id="firstCmdQ4" class="input text-[12px]"><option value="심플하고 크게">심플하고 크게</option><option value="화려하고 눈에 띄게">화려하고 눈에 띄게</option><option value="차분하고 정돈되게">차분하고 정돈되게</option></select>
+        </div>
+      </div>
+      <button onclick="buildFirstCommandPrompt()" class="btn btn-sm w-full" style="background:#fef9c3;color:#854d0e;border-color:#fde047">✨ 프롬프트 만들기</button>
+      <div>
+        <label class="text-[10px] font-bold block mb-1">복사박스 - 이걸 AI창에 그대로 붙여넣으세요</label>
+        <textarea id="firstCmdOutput" class="textarea h-[180px] text-[11px]" readonly placeholder="위에서 [프롬프트 만들기]를 누르면 여기에 나와요."></textarea>
+      </div>
+      <button onclick="copyFirstCommandPrompt()" class="btn btn-sm w-full btn-emerald">📋 프롬프트 복사</button>
+      <div id="firstCmdStatus" class="text-[10px] opacity-70 leading-relaxed"></div>
     </div>
   </div>
 </div>
@@ -1417,6 +1473,7 @@ window.__perfToggle = function(){
   window.openAIRepoModal = function() {
     const modal = $('aiRepoModal');
     if (modal) {
+      try{ window.aiIconCandidates = []; window.aiIconCustomPhoto = null; if(typeof renderAIIconCandidates==='function') renderAIIconCandidates(); }catch(e){}
       modal.style.display = 'flex';
       document.body.classList.add('modal-open');
       // iOS Safari: prevent background scroll
@@ -1808,7 +1865,7 @@ window.__perfToggle = function(){
 규칙:
 - 여러 곳 수정 시 블록 여러 개 출력
 - SEARCH는 원본에 100% 존재하는 코드만
-- 마지막에 [빌드 넘버: v9.2.9] [요약: ...] 형식 한 줄 추가
+- 마지막에 [빌드 넘버: v9.3.0] [요약: ...] 형식 한 줄 추가
 
 [아이디어 목록]
 ${ideaText}
@@ -4485,6 +4542,7 @@ ${contextConstraint}`;
 
   window.openLiveSite = function() {
       if (!currentRepo) return;
+      if (window._liveDeploying && window._liveDeployRepo === currentRepo) { showToast('⏳ 배포 중... 잠시만 기다려주세요. 준비 중 페이지가 뜰 때까지 기다려요.', 'info'); return; }
       window.open(`https://${GITHUB_USER}.github.io/${currentRepo}/`, '_blank');
   };
 
@@ -6705,6 +6763,7 @@ ${contextConstraint}`;
     // v9.1.1 FIX: 더블탭/중복 클릭으로 같은 푸시가 2번 나가면 HEAD가 어긋나서 not a fast forward가 뜸
     if (window._pwaPushing) return showToast('이미 PWA 푸시 중이에요. 잠시 기다려 주세요.', 'info');
     window._pwaPushing = true;
+    try{ if(typeof setLiveOpenDeploying==='function') setLiveOpenDeploying(targetPwaRepo, true); }catch(e){}
     if (!presetRepoName && !window._skipPwaConfirmOnce && !confirm(`[${targetPwaRepo}] PWA 세팅하시겠습니까?\n아이콘 3종 + manifest.json + sw.js가 생성/업데이트 됩니다.`)) { window._pwaPushing = false; return; }
     window._skipPwaConfirmOnce = false;
     
@@ -6772,9 +6831,10 @@ ${contextConstraint}`;
     };
     
     // 아이콘 미리 생성 및 검증
-    const icon192_b64 = createIconBase64(192);
-    const icon512_b64 = createIconBase64(512);
-    const icon180_b64 = createIconBase64(180);
+    let icon192_b64 = createIconBase64(192);
+    let icon512_b64 = createIconBase64(512);
+    let icon180_b64 = createIconBase64(180);
+    try{ const _photo = (presetIconOptions && presetIconOptions.photo) || window.aiIconCustomPhoto || null; if(_photo){ const _pb = String(_photo).split(',')[1] || String(_photo); if(_pb && _pb.length>100){ icon192_b64=_pb; icon512_b64=_pb; icon180_b64=_pb; log('🖼️ 내 사진 아이콘 사용', 'info'); } } }catch(e){}
     
     if (!icon192_b64 || !icon512_b64) {
       showToast('아이콘 생성 실패 - 캔버스 지원 확인', 'err');
@@ -6818,7 +6878,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
 });`;
-    fileMap.set('sw.js', { content: swContent, isBinary: false });
+    // G1: 순서 고정 - 아이콘 -> manifest -> index.html -> sw.js, 같은 커밋으로 같이 올림. sw.js는 index.html 뒤에서 넣음.
     
     // index.html 처리
     let cleanIndexHtml = null;
@@ -6851,7 +6911,7 @@ self.addEventListener('fetch', e => {
 <body>
 <div class="icon">${centerEmoji}</div>
 <h1>${effectiveAppName}</h1>
-<p>AI가 생성한 PWA 앱 - ${finalVersion}</p>
+<p>준비 중입니다. 곧 코드가 들어갑니다.</p>\n<p>첫명령 프롬프트로 코드를 받고, 코드 다운으로 넣어주세요.</p>
 <div class="badge">${themeColor} ${centerEmoji}</div>
 <script>
 if ('serviceWorker' in navigator) {
@@ -6861,6 +6921,7 @@ if ('serviceWorker' in navigator) {
 </body>
 </html>`;
       fileMap.set('index.html', { content: cleanIndexHtml, isBinary: false });
+      fileMap.set('sw.js', { content: swContent, isBinary: false });
       log(`📝 신규 프로젝트용 index.html 포함`, 'info');
     } else {
       // 기존 프로젝트: 에디터 코드에 PWA 태그 주입 시도
@@ -7063,6 +7124,7 @@ if ('serviceWorker' in navigator) {
              const emoji = res.emoji || '✨';
              const color = res.color || '#10b981';
              window.aiIconOptions = { color: color, emoji: emoji };
+              try{ if(!Array.isArray(window.aiIconCandidates)) window.aiIconCandidates=[]; if(window.aiIconCandidates.length>=3) window.aiIconCandidates.shift(); window.aiIconCandidates.push({color: color, emoji: emoji}); if(typeof renderAIIconCandidates==='function') renderAIIconCandidates(); }catch(e){}
              const iconBox = $('aiIconPreviewBox');
              if (iconBox) {
                iconBox.style.background = color;
@@ -7095,6 +7157,7 @@ if ('serviceWorker' in navigator) {
       const pat = getGitHubPat();
       if (!pat) return showToast('PAT 필요 - 설정 탭에서 입력', 'err');
       const iconOpts = window.aiIconOptions || { color: '#10b981', emoji: '✨' };
+      if (window.aiIconCustomPhoto) iconOpts.photo = window.aiIconCustomPhoto;
       log(`🚀 AI 프로젝트 생성: ${repoName} / 아이콘 ${iconOpts.emoji} ${iconOpts.color}`, 'info');
       $('aiRepoModal').style.display = 'none';
       try {
@@ -7111,6 +7174,7 @@ if ('serviceWorker' in navigator) {
           log(`✅ 레포 생성 성공: ${repoName}`, 'ok');
           // v9.0.50 FIX: 아이콘 옵션 전달 (기존 버그: 전달 안 함)
           await setupPWA(repoName, iconOpts, true);
+          try{ if(typeof startLiveOpenPoll==='function') startLiveOpenPoll(repoName); }catch(e){}
           showToast(`🎉 ${repoName} 생성 & PWA 세팅 완료!`, 'ok');
           loadRepos(repoName);
           // 에디터에 아이콘 정보 표시
@@ -7124,6 +7188,116 @@ if ('serviceWorker' in navigator) {
         log(`❌ AI 프로젝트 생성 실패: ${e.message}`, 'err');
         $('aiRepoModal').style.display = 'flex';
       }
+  };
+
+
+  /* G1 P3 초반 - 첫명령 프롬프트 + 아이콘 다시 만들기 + 라이브 배포 잠금 */
+  window.selectAIIconCandidate = function(idx){
+    try{
+      const c = (window.aiIconCandidates||[])[idx]; if(!c) return;
+      window.aiIconOptions = { color: c.color, emoji: c.emoji };
+      const b=$('aiIconPreviewBox'); if(b){ if(c.emoji==='🖼️' && window.aiIconCustomPhoto){ b.style.background='transparent'; b.innerHTML='<img src="'+window.aiIconCustomPhoto+'" style="width:100%;height:100%;object-fit:cover;border-radius:12px">'; } else { b.innerHTML=''; b.style.background=c.color; b.textContent=c.emoji; } }
+      renderAIIconCandidates();
+    }catch(e){}
+  };
+  window.renderAIIconCandidates = function(){
+    const box = $('aiIconCandidates'); if(!box) return;
+    const list = Array.isArray(window.aiIconCandidates) ? window.aiIconCandidates : [];
+    const cur = window.aiIconOptions || null;
+    if(!list.length){ box.innerHTML=''; const st=$('aiIconCandidateStatus'); if(st) st.textContent=''; return; }
+    box.innerHTML = list.map((c, idx)=>{
+      const isCur = cur && cur.color===c.color && cur.emoji===c.emoji;
+      const label = c.emoji==='🖼️' ? '내 사진' : c.emoji;
+      return '<button type="button" onclick="selectAIIconCandidate('+idx+')" class="flex-1 p-2 rounded-xl border text-center" style="border-color:'+(isCur?'#10b981':'var(--line)')+';background:'+c.color+'"><span style="font-size:24px">'+label+'</span><div class="text-[9px] opacity-70 mt-1">'+(isCur?'선택됨':'후보 '+(idx+1))+'</div></button>';
+    }).join('');
+    const st=$('aiIconCandidateStatus'); if(st) st.textContent = '후보 '+list.length+'/3 - 원하는 걸 터치해서 고르고 [이 아이콘으로 하기]를 눌러주세요.';
+  };
+  window.remakeAIIcon = async function(){
+    const desc = ($('aiRepoDescInput')?.value || '').trim();
+    if(!desc) return showToast('기획을 적어주세요!', 'err');
+    const btn = $('aiIconRemakeBtn'); if(btn){ btn.disabled=true; btn.textContent='🤖 다시 만드는 중...'; }
+    try{
+      const prompt = '당신은 앱 아이콘 디자이너다. 아래 기획을 보고 JSON만 응답해.\n앱 기획: ' + desc + '\n규칙: emoji는 기획에 가장 어울리는 이모지 1개, color는 어울리는 HEX 컬러 1개 (예: #f59e0b)\n응답 형식 순수 JSON: {"emoji": "🚕", "color": "#f59e0b"}';
+      const res = await callGeminiAPI(prompt, 0.3);
+      const emoji = (res && res.emoji) || '✨'; const color = (res && res.color) || '#10b981';
+      window.aiIconOptions = { color: color, emoji: emoji }; window.aiIconCustomPhoto = null;
+      if(!Array.isArray(window.aiIconCandidates)) window.aiIconCandidates=[];
+      if(window.aiIconCandidates.length>=3) window.aiIconCandidates.shift();
+      window.aiIconCandidates.push({color: color, emoji: emoji});
+      const iconBox = $('aiIconPreviewBox'); if(iconBox){ iconBox.innerHTML=''; iconBox.style.background=color; iconBox.textContent=emoji; }
+      renderAIIconCandidates(); showToast('🎨 아이콘 후보 추가됐어요!', 'ok');
+    }catch(e){ showToast('다시 만들기 실패: '+e.message, 'err'); }
+    finally{ if(btn){ btn.disabled=false; btn.textContent='🔄 아이콘 다시 만들기'; } }
+  };
+  window.confirmAIIcon = function(){
+    if(!window.aiIconOptions) return showToast('아이콘을 먼저 추천받아주세요.', 'err');
+    window.aiIconCustomPhoto = null;
+    const b=$('aiIconPreviewBox'); if(b){ b.innerHTML=''; b.style.background=window.aiIconOptions.color; b.textContent=window.aiIconOptions.emoji; }
+    renderAIIconCandidates(); showToast('✅ 이 아이콘으로 할게요!', 'ok');
+  };
+  window.useAIIconPhoto = function(input){
+    const f = input && input.files && input.files[0]; if(!f) return;
+    const rd = new FileReader();
+    rd.onload = function(){
+      try{
+        window.aiIconCustomPhoto = String(rd.result || '');
+        window.aiIconOptions = window.aiIconOptions || { color:'#10b981', emoji:'✨' };
+        const b=$('aiIconPreviewBox'); if(b){ b.style.background='transparent'; b.innerHTML='<img src="'+window.aiIconCustomPhoto+'" style="width:100%;height:100%;object-fit:cover;border-radius:12px">'; }
+        if(!Array.isArray(window.aiIconCandidates)) window.aiIconCandidates=[];
+        if(window.aiIconCandidates.length>=3) window.aiIconCandidates.shift();
+        window.aiIconCandidates.push({color: (window.aiIconOptions.color||'#10b981'), emoji: '🖼️'});
+        renderAIIconCandidates(); showToast('🖼️ 내 사진으로 할게요!', 'ok');
+      }catch(e){ showToast('사진 읽기 실패: '+e.message, 'err'); }
+    };
+    rd.readAsDataURL(f);
+  };
+  window.openFirstCommandModal = function(){
+    const m=$('firstCommandModal'); if(!m) return;
+    try{
+      const idea = ($('aiRepoDescInput')?.value || '').trim();
+      if(idea && $('firstCmdIdeaInput') && !$('firstCmdIdeaInput').value) $('firstCmdIdeaInput').value = idea;
+      const rn = ($('aiRepoNameInput')?.value || window._lastSelectedRepoName || currentRepo || '').trim();
+      if(rn && $('firstCmdRepoInput') && !$('firstCmdRepoInput').value) $('firstCmdRepoInput').value = rn;
+    }catch(e){}
+    m.style.display='flex'; document.body.classList.add('modal-open');
+  };
+  window.closeFirstCommandModal = function(){ const m=$('firstCommandModal'); if(m) m.style.display='none'; document.body.classList.remove('modal-open'); };
+  window.buildFirstCommandPrompt = function(){
+    const idea = ($('firstCmdIdeaInput')?.value || '').trim();
+    if(!idea){ const st=$('firstCmdStatus'); if(st) st.textContent='먼저 아이디어 적어주세요. 새 프로젝트 AI에서 적은 생각이 있으면 자동으로 들어와요.'; showToast('먼저 아이디어 적어주세요.', 'err'); return; }
+    const repo = ($('firstCmdRepoInput')?.value || currentRepo || 'my-new-app').trim();
+    const q1 = $('firstCmdQ1')?.value || 'iPhone 중심';
+    const q2 = $('firstCmdQ2')?.value || '로그인 없음, localStorage 저장';
+    const q3 = ($('firstCmdQ3')?.value || '').trim() || '첫 화면 핵심 기능 1개';
+    const q4 = $('firstCmdQ4')?.value || '심플하고 크게';
+    const out = '[새 앱 첫명령 v1.0 - 단일 HTML 한 번에]\n\n앱 생각: ' + idea + '\n레포: ' + repo + '\nQ1 주로 어디서 쓸까: ' + q1 + '\nQ2 저장/로그인: ' + q2 + '\nQ3 첫 화면에 꼭 있어야 할 것: ' + q3 + '\nQ4 디자인 느낌: ' + q4 + '\n\n이걸로 ' + repo + ' 앱을 단일 HTML 파일 하나로 한 번에 만들어줘.\n규칙:\n- 단일 HTML 한 번에, 외부 파일 나누지 마.\n- 채팅탭/채팅 FAB/대화하면서 빌드 기능 절대 포함 금지.\n- 기존 UI 디자인과 기존 기능은 임의로 바꾸지 마.\n- 긴 전체 코드를 채팅창에 직접 타이핑해서 출력하지 마.\n- 마지막에 빌드번호와 빌드요약 복사박스를 꼭 넣어줘.\n  빌드번호 형식: v1.0\n  빌드요약: 바뀐 거 3줄 이내로.';
+    const ta=$('firstCmdOutput'); if(ta) ta.value=out;
+    const st=$('firstCmdStatus'); if(st) st.textContent='만들어졌어요. [프롬프트 복사] 누르면 AI창에 바로 붙여넣을 수 있어요.';
+  };
+  window.copyFirstCommandPrompt = async function(){
+    const ta=$('firstCmdOutput'); if(!ta || !ta.value.trim()){ showToast('먼저 [프롬프트 만들기]를 눌러주세요.', 'err'); return; }
+    try{ await navigator.clipboard.writeText(ta.value); showToast('📋 첫명령 프롬프트 복사됐어요!', 'ok'); }catch(e){ try{ ta.select(); document.execCommand('copy'); showToast('📋 복사됐어요!', 'ok'); }catch(e2){ showToast('복사 실패: '+e2.message, 'err'); } }
+  };
+  window.setLiveOpenDeploying = function(repo, on){
+    window._liveDeployRepo = repo || currentRepo; window._liveDeploying = !!on;
+    const btn = $('openLiveSiteBtn'); if(!btn) return;
+    if(on){ btn.disabled=true; btn.textContent='⏳ 배포 중...'; btn.style.opacity='0.6'; }
+    else{ btn.disabled=false; btn.textContent='🌐 라이브 오픈'; btn.style.opacity=''; }
+  };
+  window.startLiveOpenPoll = function(repo){
+    const target = repo || currentRepo; if(!target) return;
+    try{ if(window._livePollTimer) clearInterval(window._livePollTimer); }catch(e){}
+    setLiveOpenDeploying(target, true);
+    let tries=0;
+    window._livePollTimer = setInterval(async ()=>{
+      tries++;
+      const url = 'https://' + GITHUB_USER + '.github.io/' + target + '/';
+      try{
+        const res = await fetch(url, { cache:'no-store' });
+        if(res && res.ok){ clearInterval(window._livePollTimer); window._livePollTimer=null; setLiveOpenDeploying(target, false); showToast('🌐 라이브 열렸어요!', 'ok'); return; }
+      }catch(e){}
+      if(tries>=12){ clearInterval(window._livePollTimer); window._livePollTimer=null; setLiveOpenDeploying(target, false); showToast('배포 확인이 안 돼도 라이브 오픈을 열게 둘게요.', 'info'); }
+    }, 10000);
   };
 
   function parseBulkEnvAndApply() {
