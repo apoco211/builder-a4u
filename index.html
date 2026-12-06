@@ -233,7 +233,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.3.5</title>
+  <title>Builder-a4u v9.3.6</title>
   
   <script src="https://cdn.tailwindcss.com">
   // v9.0.42: 대상 폴더 변경 시 실시간 경로 미리보기
@@ -281,9 +281,9 @@
   <!-- 미리보기 화면 캡처용 html2canvas 라이브러리 -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   
-  <link rel="manifest" href="./manifest.json?v=9.3.5">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.3.5">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.3.5">
+  <link rel="manifest" href="./manifest.json?v=9.3.6">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.3.6">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.3.6">
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=9.1.20">
   
   <style>
@@ -708,7 +708,7 @@ window.__perfToggle = function(){
 <body class="" style="">
 <div id="gateOverlay" style="display: block; position: fixed; inset: 0px; z-index: 9999; background: rgb(255, 255, 255); color: rgb(17, 17, 17); color-scheme: light; padding: 20px; overflow: auto;">
   <!-- BUILD_VERSION: 첫로그인 버전라벨. <title>의 버전에서 자동 동기화됨. 앞으로 버전 올릴 땐 title + 아래 h1만 바꾸면 라벨도 따라감 -->
-  <h2 style="font-size:16px;font-weight:900;">빌더 입장 <span id="gateVersionLabel" style="font-size:11px;font-weight:600;color:#888;">(v9.3.5)</span></h2>
+  <h2 style="font-size:16px;font-weight:900;">빌더 입장 <span id="gateVersionLabel" style="font-size:11px;font-weight:600;color:#888;">(v9.3.6)</span></h2>
   <script>(function(){try{var m=(document.title||"").match(/v\d+\.\d+\.\d+/);var el=document.getElementById("gateVersionLabel");if(m&&el)el.textContent="("+m[0]+")";}catch(e){}})();</script>
   <p id="gateMsg" style="font-size:13px;margin:10px 0;">Google 계정으로 로그인하면, 검증된 이메일로 입장 여부를 확인합니다.</p>
   <div style="display:flex;flex-direction:column;gap:8px;max-width:480px;">
@@ -728,7 +728,7 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.3.5</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.3.6</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
@@ -1869,7 +1869,7 @@ window.__perfToggle = function(){
 규칙:
 - 여러 곳 수정 시 블록 여러 개 출력
 - SEARCH는 원본에 100% 존재하는 코드만
-- 마지막에 [빌드 넘버: v9.3.5] [요약: ...] 형식 한 줄 추가
+- 마지막에 [빌드 넘버: v9.3.6] [요약: ...] 형식 한 줄 추가
 
 [아이디어 목록]
 ${ideaText}
@@ -6009,7 +6009,7 @@ ${contextConstraint}`;
       const FREE_TIER_HIGH_QUOTA = ['gemini-2.0-flash', 'gemini-2.5-flash-lite']; // v8.9.64: 무료 높은 할당량만 - 3.5는 RPM 낮아 제외
       const PAID_TIER = ['gemini-2.5-pro', 'gemini-2.5-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite'];
       // 자동 폴백은 무료 높은 할당량 모델만, 3.1은 수동 선택 시에만 시도
-      const STABLE_MODELS = [...FREE_TIER_HIGH_QUOTA, ...PAID_TIER];
+      const STABLE_MODELS = [...FREE_TIER_HIGH_QUOTA]; // v9.3.6: AQ키 403 방지 - 3.5/3.1은 자동폴백에서 제외, 사용자가 직접 고른 모델만 먼저 시도
       let MODEL_CANDIDATES = [savedModel, ...STABLE_MODELS].filter((v,i,a)=>a.indexOf(v)===i && v).filter(m => !m.includes('1.5') && !m.includes('flash-latest') && !m.includes('2.0-flash-lite-001') && !m.includes('2.0-flash-001'));
       // 만약 저장된 모델이 3.1인데 실패하면, 자동으로 무료 모델로 폴백 (3.1은 목록에서 제외되어 자동 재시도)
       if (savedModel && (savedModel.includes('3.1') || savedModel.includes('3.5'))) {
@@ -6030,7 +6030,7 @@ ${contextConstraint}`;
           
           for (const apiVer of versToTry) {
             try {
-                const url = `https://generativelanguage.googleapis.com/${apiVer}/models/${model}:generateContent`;
+                const url = `https://generativelanguage.googleapis.com/${apiVer}/models/${model}:generateContent?key=${encodeURIComponent(geminiKey)}`; // v9.3.6 AQ키: 헤더 대신 ?key= 로 전송
                 const controller = new AbortController();
                 const timeoutId = setTimeout(() => controller.abort(), TIMEOUT_MS);
                 const combinedSignal = abortSignal ? 
@@ -6057,7 +6057,7 @@ ${contextConstraint}`;
                   return parts;
                 };
                 res = await fetch(url, {
-                    method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': geminiKey },
+                    method: 'POST', headers: { 'Content-Type': 'application/json' /* v9.3.6 AQ키는 ?key=로만 보냄 */ },
                     body: JSON.stringify({ 
                       contents: [{ parts: buildParts() }], 
                       generationConfig: { temperature: typeof temperature === 'number' ? temperature : 0.2, maxOutputTokens: 8000 } 
@@ -6082,7 +6082,7 @@ ${contextConstraint}`;
                     await new Promise(r => setTimeout(r, 65000));
                     // 재시도
                     try {
-                      const retryUrl = `https://generativelanguage.googleapis.com/${apiVer}/models/${model}:generateContent`;
+                      const retryUrl = `https://generativelanguage.googleapis.com/${apiVer}/models/${model}:generateContent?key=${encodeURIComponent(geminiKey)}`;
                       const buildPartsRetry = () => {
                         const parts = [{ text: prompt }];
                         if (imagesArray && Array.isArray(imagesArray) && imagesArray.length) {
@@ -6097,7 +6097,7 @@ ${contextConstraint}`;
                         return parts;
                       };
                       const retryRes = await fetch(retryUrl, {
-                        method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': geminiKey },
+                        method: 'POST', headers: { 'Content-Type': 'application/json' /* v9.3.6 AQ키는 ?key=로만 보냄 */ },
                         body: JSON.stringify({ 
                           contents: [{ parts: buildPartsRetry() }], 
                           generationConfig: { temperature: typeof temperature === 'number' ? temperature : 0.2, maxOutputTokens: 8000 } 
@@ -7272,29 +7272,59 @@ if ('serviceWorker' in navigator) {
   window.generateAISVGIcon = async function(){
     const desc = ($('aiRepoDescInput')?.value || '').trim();
     if(!desc) return showToast('기획을 적어주세요!', 'err');
-    const btn = $('aiSvgBtn'); if(btn){ btn.disabled=true; btn.textContent='🎨 AI가 그리는 중...'; }
+    const btn = $('aiSvgBtn'); if(btn){ btn.disabled=true; btn.textContent='🎨 AI가 3개 그리는 중...'; }
+    const st = $('aiIconCandidateStatus'); if(st) st.textContent='AI가 색도 내용도 다른 3개를 한 번에 그리는 중... 잠깐만요.';
     try{
-      // v9.3.5: 이모지 말고 AI가 SVG 그림으로 그려줌. 실패하면 이모지로 돌아가면 됨.
-      const color = (window.aiIconOptions && window.aiIconOptions.color) || '#f59e0b';
-      const prompt = '너는 앱 아이콘 디자이너다. 아래 기획을 보고 SVG 코드만 줘. 설명 절대 붙이지 마.\n앱 기획: ' + desc + '\n규칙: viewBox 0 0 512 512, 배경은 둥근 사각형(반경 100) 색 ' + color + ', 중앙에 기획과 직접 관련 있는 간단한 플랫 아이콘 1개만 그려. 텍스트/글자 절대 넣지 마. 망원경/로켓/우주선 같은 관련 없는 건 절대 넣지 마. 선은 굵고 단순하게.\n출력: <svg ...>...</svg> 코드만.';
-      const res = await callGeminiAPI(prompt, 0.7, false);
+      // v9.3.6: 한 번에 1개 + 같은 색 반복이 문제였음. 한 번 호출로 3개를 색/내용 다르게 받음. JSON이 깨져도 파싱되게 구분자 포맷 사용.
+      const prompt = '너는 앱 아이콘 디자이너다. 아래 기획을 보고 SVG 아이콘 3개를 한 번에 만들어줘.\n앱 기획: ' + desc + '\n\n[무조건 지켜야 할 다름 규칙]\n- 색 3개는 모두 달라야 해. 1개는 파란 계열(#2563eb 같은), 1개는 주황/노랑 계열(#f97316 같은), 1개는 보라/청록 계열(#7c3aed 또는 #0891b2 같은). 같은 초록/같은 색 2번 반복 절대 금지.\n- 내용 3개도 모두 달라야 해. 관점 3개로 나눠: (1) 대상 물건, (2) 혜택/행동, (3) 데이터/알림. 같은 집 모양 3번, 같은 열쇠 3번 반복 절대 금지. 예: rent-radar면 1) 집+레이더파, 2) 열쇠+위치핀, 3) 건물+종. 기획에 맞게 바꿔.\n- 각 SVG: viewBox 0 0 512 512, 배경은 둥근 사각형(반경 100) + 위에서 정한 그 아이콘만의 색, 중앙에 플랫 아이콘 1개만, 텍스트/글자 절대 금지, 선 굵고 단순하게.\n\n[출력 형식 - 이 형식만, 설명 절대 붙이지 마]\nCOLOR: #2563eb\nCONCEPT: 집+레이더\n<svg ...>...</svg>\n===NEXT===\nCOLOR: #f97316\nCONCEPT: 열쇠+핀\n<svg ...>...</svg>\n===NEXT===\nCOLOR: #7c3aed\nCONCEPT: 건물+종\n<svg ...>...</svg>';
+      const res = await callGeminiAPI(prompt, 0.9, false);
       let text = (typeof res === 'string') ? res : (res && res.text ? res.text : '');
-      text = String(text||'');
-      const m = text.match(/<svg[\s\S]*?<\/svg>/i);
-      if(!m) throw new Error('SVG가 안 왔어요');
-      let svg = m[0].replace(/<script[\s\S]*?<\/script>/gi, '').trim();
-      // 미리보기 박스에 맞게 크기 강제
-      if(svg.indexOf('width=')===-1) svg = svg.replace('<svg', '<svg width="100%" height="100%"');
-      window.aiIconSVG = svg;
-      window.aiIconOptions = { color: color, emoji: '🎨', svg: svg };
-      if(!Array.isArray(window.aiIconCandidates)) window.aiIconCandidates=[];
-      if(window.aiIconCandidates.length>=3) window.aiIconCandidates.shift();
-      window.aiIconCandidates.push({color: color, emoji: '🎨', svg: svg});
-      window.aiIconSelectedIdx = window.aiIconCandidates.length - 1;
-      const b=$('aiIconPreviewBox'); if(b){ b.style.background=color; b.innerHTML='<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center">'+svg+'</div>'; }
+      text = String(text||'').replace(/```[a-z]*\n?/gi, '').replace(/```/g, '').trim();
+      // 구분자로 3개 나누기
+      let chunks = text.split(/===NEXT===/i).map(s=>s.trim()).filter(Boolean);
+      // 구분자가 없으면 <svg> 블록으로 나누기
+      if(chunks.length < 3){
+        const svgs = text.match(/<svg[\s\S]*?<\/svg>/gi) || [];
+        if(svgs.length >= 1){
+          chunks = svgs.map((s,i)=>{
+            const cm = text.match(/COLOR:\s*(#[0-9a-fA-F]{6})/gi) || [];
+            const col = cm[i] ? (cm[i].match(/#[0-9a-fA-F]{6}/)[0]) : '';
+            return (col ? 'COLOR: '+col+'\n' : '') + s;
+          });
+        }
+      }
+      if(chunks.length === 0) throw new Error('SVG가 안 왔어요');
+      const palette = ['#2563eb','#f97316','#7c3aed'];
+      const parsed = [];
+      const usedColors = new Set();
+      for(let i=0;i<Math.min(3, chunks.length);i++){
+        const ch = chunks[i];
+        const svgM = ch.match(/<svg[\s\S]*?<\/svg>/i);
+        if(!svgM) continue;
+        let svg = svgM[0].replace(/<script[\s\S]*?<\/script>/gi, '').trim();
+        if(svg.indexOf('width=')===-1) svg = svg.replace('<svg', '<svg width="100%" height="100%"');
+        let colM = ch.match(/COLOR:\s*(#[0-9a-fA-F]{6})/i);
+        let color = colM ? colM[1] : palette[i];
+        // 색 중복이면 팔레트에서 안 쓴 색으로 강제 교체
+        if(usedColors.has(color.toLowerCase())){
+          const alt = palette.find(c=>!usedColors.has(c.toLowerCase())) || palette[(i+1)%3];
+          color = alt;
+        }
+        usedColors.add(color.toLowerCase());
+        parsed.push({color: color, emoji: '🎨', svg: svg});
+      }
+      // 3개가 안 왔으면 팔레트 색으로 부족분 채우지 않고, 온 것만으로 표시 (1개만 또 만드는 문제 방지 위해 최소 2개는 확보 시도)
+      if(parsed.length < 2) throw new Error('3개 중 '+parsed.length+'개만 왔어요. 다시 눌러주세요.');
+      // 후보를 통째로 교체 - 한 개씩 아래로 쌓이는 문제 해결
+      window.aiIconCandidates = parsed;
+      window.aiIconSelectedIdx = 0;
+      window.aiIconOptions = { color: parsed[0].color, emoji: '🎨', svg: parsed[0].svg };
+      window.aiIconSVG = parsed[0].svg;
+      const b=$('aiIconPreviewBox'); if(b){ b.style.background=parsed[0].color; b.innerHTML='<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center">'+parsed[0].svg+'</div>'; }
       if(typeof renderAIIconCandidates==='function') renderAIIconCandidates();
-      showToast('🎨 AI가 SVG 아이콘 그렸어요!', 'ok');
-    }catch(e){ showToast('SVG 그리기 실패: '+e.message+' - 이모지로 해주세요.', 'err'); }
+      if(st) st.textContent='3개 다 왔어요! 색도 내용도 다르게 그렸어요. 원하는 걸 터치해서 고르세요.';
+      showToast('🎨 3개 다르게 그렸어요!', 'ok');
+    }catch(e){ if(st) st.textContent=''; showToast('SVG 그리기 실패: '+e.message+' - 이모지로 해주세요.', 'err'); }
     finally{ if(btn){ btn.disabled=false; btn.textContent='✨ AI가 그려주기 (SVG 이미지 아이콘)'; } }
   };
   window.confirmAIIcon = function(){
