@@ -1,4 +1,72 @@
-<html lang="ko" class="is-ios is-touch is-mobile dark" data-device="iphone-safari"><head><style>
+<html lang="ko" class="is-ios is-touch is-mobile" data-device="iphone-safari"><head></head><body class="" style="">[builder-a4u (v9.3.7) 작업 맥락 (via Builder-a4u v8.2.7)]
+  📌 프로젝트(Repo): builder-a4u
+📁 작업 대상 파일: index.html
+  
+[이중 메인 구글 문서 정보]
+- 메인1(히스토리): https://docs.google.com/document/d/1zZ8S_D2EOytW6Spt0C5rBwsEqHNv9TZ2hcj2vpAsI2c/edit ([builder-a4u] 업데이트 히스토리 기록)
+- 메인2(소스코드): https://docs.google.com/document/d/1FVNUOaC09of8od5hkvQmeWONDd2KN9le-28fQuXdTAQ/edit ([builder-a4u] 최신 소스코드 백업)
+
+[추가 참조 구글 문서 (N개)]
+1. https://docs.google.com/document/d/1Q7TOSBgo6dT15VyvyiAt9eJ7DkqJZW5byHoLtT43Qa8/edit ([builder-a4u] 고객 요청 자동 수정 및 2단계 조율 에이전트 아키텍처 설계서)
+2. https://docs.google.com/document/d/165NZRrevoZ-SYU4vWHOM8ZOnnPmzzvC7uH-ThCLpBF8/edit (패치 vs 개편 논의 정리 - Builder-a4u 수다택시 맥락 유지 시스템)
+3. https://docs.google.com/document/d/1zhw5vw0RuylzKToYhMA_9uSxm1CK-TauLVxT7hj1aFo/edit (빌더 사업화 - 나만의 경험을 만드는 생태계)
+4. https://docs.google.com/document/d/1VV9pFDfr8o1xlRgSl-1KlDjKlup2qxzXiT_W2WqeXC4/edit (Builder-a4u - 레포 삭제부터 첫사용자 설정 마법사까지 전체 정리)
+
+[프로젝트 주요 링크]
+1. repo: https://github.com/apoco211/builder-a4u
+2. pages: https://apoco211.github.io/builder-a4u/
+
+[핵심 작업 원칙]
+⚠️ 브라우저 메모리 부족(앱 멈춤) 방지를 위해, 채팅창 화면에 긴 전체 코드를 절대 직접 텍스트로 타이핑해서 출력하지 마.
+⚠️ 특별한 요청이 없는 한 기존의 UI 디자인과 기존 기능은 절대 임의로 변경하거나 누락시키지 마.
+⚠️ [v9.0.33 중요] 새 프로젝트 생성 시 채팅탭/채팅 FAB/대화하면서 빌드 기능 절대 포함 금지 - builder-a4u에서 해당 기능 삭제됨. 새 앱에는 채팅 관련 UI 넣지 마.
+
+[업데이트 아이디어]
+- 막던지기에서 사진을 올리면 저장공간이 부족하다고 나오는 문제 해결하기-아이폰
+- 빌더앱에 아이폰과 안드로이이드 폰에 pwa설치법을 자동 카피 할 수 있는 기능.. 버튼 누르면 카피해서 바로 사용자에게 보낼 수 있는 기능
+- 아티펙터 정리기능에서 기준일이 아무리 바꿔도 30일에서 잘 안바뀜
+- 깃허브 레포선택할때 하트표시를 해서 위쪽에 보이도록하고 나머지는 abc순서로 볼 수 있도록 정렬/막던지기에 있는 레포선택도 동일
+
+=========================
+🤖 [AI 전용 지시사항: 즉시 코딩 금지 &amp; 부분 패치 우선 모드]
+방금 첨부한 현재 버전의 소스코드와 위의 [작업 맥락], [업데이트 아이디어]를 확인해줘. (사진이 첨부되었다면 함께 참고해줘.)
+
+⚠️ 주의: 지금 당장 코드를 작성하거나 수정하지 마! 반드시 아래 순서대로 진행해줘.
+1. [방향성 제시]: 내가 제시한 업데이트 아이디어를 어떻게 구현할지 방향성과 개선 제안을 먼저 설명해줘.
+2. [AI 자율 판단 - 부분 패치 vs 전체 코드 제안]:
+   - 기본적으로 이 작업은 수정이 필요한 특정 함수나 구간만 교체하는 '부분 수정(패치) 모드'야.
+   - 하지만 네가 분석했을 때 수정 범위가 너무 넓거나 코드 구조/복잡성 측면에서 부분 패치로 진행하면 코드가 꼬이거나 누락될 위험이 크다고 판단되면, 방향성 설명 끝에 "⚠️ 이번 작업은 코드 양과 복잡도를 고려할 때 [전체 코드 파일]로 한 번에 받는 것이 훨씬 안전하고 유리합니다. 전체 완성 코드로 빌드해 드릴까요?"라고 먼저 제안해줘.
+3. [코드 제공 방식]:
+   - (부분 패치 진행 시): 내가 "코드 수정해줘"라고 하면, 기존 코드의 어느 부분을 바꿀지 명확한 SEARCH/REPLACE 블록 형태로만 제공해줘. 블록이 여러 개일 경우 내가 한 번에 복사할 수 있도록 마지막에 '단 하나의 코드 복사 박스' 안에 모든 블록을 모아서 넣어줘.
+   - (전체 코드 전환 합의 시): 내가 전체 코드로 달라고 동의하거나 요청하면, 채팅창에 직접 코드를 타이핑하지 말고 수정 사항이 모두 반영된 전체 완성 코드를 단일 파일(예: updated_code.txt 또는 실제 확장자)로 생성해서 바로 다운로드할 수 있는 링크로 제공해줘.
+4. [버전 및 빌드 요약]: 코드를 제공할 때는 버전 넘버를 올리고, 내가 바로 복사해서 쓸 수 있도록 [빌드 넘버 + 업데이트 내용 요약]을 별도의 카피박스(코드 블록) 형태로 함께 올려줘.
+=========================
+
+==================================================
+📁 [현재 버전 전체 소스코드: index.html]
+==================================================
+<style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style><style>
 @font-face {
   font-family: "Optimistic";
   font-style: normal;
@@ -233,7 +301,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.3.7</title>
+  <title>Builder-a4u v9.3.9</title>
   
   <script src="https://cdn.tailwindcss.com">
   // v9.0.42: 대상 폴더 변경 시 실시간 경로 미리보기
@@ -281,9 +349,9 @@
   <!-- 미리보기 화면 캡처용 html2canvas 라이브러리 -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   
-  <link rel="manifest" href="./manifest.json?v=9.3.7">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.3.7">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.3.7">
+  <link rel="manifest" href="./manifest.json?v=9.3.9">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.3.9">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.3.9">
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=9.1.20">
   
   <style>
@@ -704,17 +772,17 @@ window.__perfToggle = function(){
     html, body, button, input, select, textarea, .btn, .input, .card, .sticky-header { font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
     code, pre, kbd, samp, .font-mono, #codeEditor, #fullContextBox { font-family: ui-monospace, 'SF Mono', Menlo, monospace !important; }
   </style>
-</head>
-<body class="" style="">
+
+
 <div id="gateOverlay" style="display: block; position: fixed; inset: 0px; z-index: 9999; background: rgb(255, 255, 255); color: rgb(17, 17, 17); color-scheme: light; padding: 20px; overflow: auto;">
   <!-- BUILD_VERSION: 첫로그인 버전라벨. <title>의 버전에서 자동 동기화됨. 앞으로 버전 올릴 땐 title + 아래 h1만 바꾸면 라벨도 따라감 -->
-  <h2 style="font-size:16px;font-weight:900;">빌더 입장 <span id="gateVersionLabel" style="font-size:11px;font-weight:600;color:#888;">(v9.3.7)</span></h2>
+  <h2 style="font-size:16px;font-weight:900;">빌더 입장 <span id="gateVersionLabel" style="font-size:11px;font-weight:600;color:#888;">(v9.3.9)</span></h2>
   <script>(function(){try{var m=(document.title||"").match(/v\d+\.\d+\.\d+/);var el=document.getElementById("gateVersionLabel");if(m&&el)el.textContent="("+m[0]+")";}catch(e){}})();</script>
   <p id="gateMsg" style="font-size:13px;margin:10px 0;">Google 계정으로 로그인하면, 검증된 이메일로 입장 여부를 확인합니다.</p>
   <div style="display:flex;flex-direction:column;gap:8px;max-width:480px;">
     <input id="gateUrlInput" type="hidden" value="https://script.google.com/macros/s/AKfycbytV510VqjSklzPdrtGQeTs-fcGiRl3COctikpSz_gJj1vNIjpklLuZ1YNbbZXpFflO5Q/exec">
     <input id="gateEmailInput" type="hidden" value="">
-    <button id="gateGoogleBtn" style="padding:10px;border-radius:10px;background:#111;color:#fff;font-weight:800;">Google 계정으로 로그인</button><div id="gateLogoutHint" style="font-size:11px;line-height:1.5;color:#666;">로그아웃하면 다시 로그인 화면이 떠요. 다른 계정으로 들어오려면 로그아웃한 뒤 그 계정으로 로그인하면 돼요. 아이폰은 카톡이나 인앱이 아니라 사파리에서 여는 게 제일 잘 돼요.</div>
+    <button id="gateGoogleBtn" style="padding: 10px; border-radius: 10px; background: rgb(17, 17, 17); color: rgb(255, 255, 255); font-weight: 800; display: block;">Google 계정으로 로그인</button><div id="gateLogoutHint" style="font-size:11px;line-height:1.5;color:#666;">로그아웃하면 다시 로그인 화면이 떠요. 다른 계정으로 들어오려면 로그아웃한 뒤 그 계정으로 로그인하면 돼요. 아이폰은 카톡이나 인앱이 아니라 사파리에서 여는 게 제일 잘 돼요.</div>
     <button id="gateCheckBtn" style="display:none;padding:10px;border-radius:10px;background:#111;color:#fff;font-weight:800;">입장하기</button>
     <button id="gateLogoutBtn" style="display:none;padding:10px;border-radius:10px;background:#fff;color:#111;font-weight:800;border:1px solid #ccc;">로그아웃</button>
     <div id="gateWaiting" style="display:none;font-size:12px;line-height:1.6;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;">관리자가 승인완료후 다시 로그인해 주세요.</div>
@@ -728,7 +796,7 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.3.7</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.3.9</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
@@ -736,7 +804,7 @@ window.__perfToggle = function(){
       </div>
     </div>
     <div class="flex gap-1 items-stretch shrink-0">
-      <button id="themeToggle" class="btn w-[32px] h-auto !min-h-[32px] p-0 flex items-center justify-center text-[15px] rounded-lg shrink-0" title="주야간 전환">☀️</button>
+      <button id="themeToggle" class="btn w-[32px] h-auto !min-h-[32px] p-0 flex items-center justify-center text-[15px] rounded-lg shrink-0" title="주야간 전환">🌙</button>
       <div id="topGoogleStatusBadge" onclick="handleTopBadgeClick()" class="inline-flex flex-col items-center justify-center px-2 py-0.5 rounded-lg text-[8.5px] font-bold leading-tight cursor-pointer transition-all duration-200 shadow-sm shrink-0 min-w-[64px] min-h-[32px]" style="background:#64748b;color:#fff" title="클릭 시 Google 로그인 실행 / 설정">
         <span class="badge-main">⚪ 로그인 필요</span>
         <span class="badge-sub text-[7.5px] opacity-80 leading-none"></span>
@@ -761,6 +829,7 @@ window.__perfToggle = function(){
         <button id="openLiveSiteBtn" onclick="openLiveSite()" class="btn btn-sm text-[10px] py-1 px-2 w-full sm:w-auto" style="background:#e0f2fe;color:#0369a1;border-color:#bae6fd">🌐 라이브 오픈</button>
         <button onclick="copyLiveSiteUrl()" class="btn btn-sm text-[10px] py-1 px-2 w-full sm:w-auto" style="background:#f3e8ff;color:#6b21a8;border-color:#e9d5ff">🔗 주소 복사</button>
         <button onclick="setupPWA()" class="btn btn-sm text-[10px] py-1 px-2 w-full sm:w-auto" style="background:#fef3c7;color:#92400e;border-color:#fde68a">✨ PWA 세팅</button>
+        <div class="col-span-2 w-full flex gap-1.5" style="margin-top:1px"><button onclick="copyPWAInstallGuide('ios')" class="btn btn-sm text-[10px] py-1 px-2 flex-1" style="background:#e0f2fe;color:#0369a1;border-color:#bae6fd">📱 아이폰 설치법 복사</button><button onclick="copyPWAInstallGuide('android')" class="btn btn-sm text-[10px] py-1 px-2 flex-1" style="background:#e0f2fe;color:#075985;border-color:#bae6fd">🤖 안드로이드 설치법 복사</button><button onclick="copyPWAInstallGuide('both')" class="btn btn-sm text-[10px] py-1 px-2 flex-1" style="background:#fef3c7;color:#92400e;border-color:#fde68a">📋 둘 다 복사</button></div>
         <button onclick="openHomeIconCheckModal()" class="btn btn-sm text-[10px] py-1 px-2 w-full sm:w-auto" style="background:#dbeafe;color:#1e40af;border-color:#bfdbfe">🏠 홈아이콘 확인</button>
         <button id="firstCommandBtn" onclick="openFirstCommandModal()" class="btn btn-sm text-[10px] py-1 px-2 w-full sm:w-auto" style="background:#fef9c3;color:#854d0e;border-color:#fde047">📝 첫명령 프롬프트</button>
         <button onclick="downloadCodeAsTextDoc()" class="btn btn-sm text-[10px] py-1 px-2 w-full sm:w-auto" style="background:#f0fdf4;color:#166534;border-color:#bbf7d0">💾 코드 다운</button>
@@ -775,6 +844,7 @@ window.__perfToggle = function(){
       <div>
         <label class="text-[10px] font-bold block mb-1">GitHub 저장소 (Repo)</label>
         <select id="repoSelect" class="input text-[12px]"><option value="builder-a4u">builder-a4u</option></select>
+        <div class="flex gap-1.5 mt-1 items-center"><button onclick="openFavRepoManager()" class="btn btn-sm text-[10px] py-1 px-2" style="background:#fef3c7;color:#92400e;border-color:#fde68a">♥ 즐겨찾기 관리</button><span id="favRepoHint" class="text-[9.5px] text-gray-500 dark:text-gray-400">♥ 먼저, 나머지는 ABC 순으로 정렬돼요</span></div>
       </div>
       <div>
         <label class="text-[10px] font-bold block mb-1">📁 레포 파일 자동 감지</label>
@@ -943,7 +1013,7 @@ window.__perfToggle = function(){
         <h2 class="font-bold text-[11.5px] text-blue-600 dark:text-blue-400 flex items-center gap-1"><span class="animate-pulse">📡</span> 실시간 빌드 로그</h2>
         <button id="clearLogBtn" class="btn text-[9px] py-0.5 px-2 border-gray-300">지우기</button>
       </div>
-      <div id="logArea" class="log h-[210px] bg-white dark:bg-[#0a0c10] shadow-inner text-[11px]"><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 2:08:44] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 2:08:44] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 2:08:46] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 4:26:31] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 4:26:31] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 4:26:33] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:31:57] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:31:57] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:31:59] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:58:35] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:58:35] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:58:37] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:49:26] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:49:26] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:49:28] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 6:12:21] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 6:12:21] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 6:12:22] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:44:18] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:44:18] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:44:20] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오전 11:00:02] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오전 11:00:02] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 11:36:09] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 11:36:09] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 11:36:11] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:52:09] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:52:09] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:52:11] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:03:10] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:03:10] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:03:12] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 9:43:38] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 9:43:38] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div></div>
+      <div id="logArea" class="log h-[210px] bg-white dark:bg-[#0a0c10] shadow-inner text-[11px]"><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 2:08:44] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 2:08:44] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 2:08:46] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 4:26:31] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 4:26:31] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 4:26:33] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:31:57] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:31:57] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:31:59] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:58:35] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:58:35] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:58:37] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:49:26] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:49:26] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:49:28] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 6:12:21] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 6:12:21] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 6:12:22] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:44:18] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:44:18] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:44:20] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오전 11:00:02] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오전 11:00:02] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 11:36:09] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 11:36:09] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 11:36:11] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:52:09] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:52:09] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:52:11] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:03:10] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:03:10] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:03:12] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 9:43:38] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 9:43:38] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 12:36:31] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 12:36:31] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div></div>
     </div>
   </div>
 </div>
@@ -1195,6 +1265,7 @@ window.__perfToggle = function(){
     </div>
     <div class="p-3 flex flex-col gap-2">
       <div class="text-[11px] leading-relaxed opacity-80">대상 레포: <b id="artifactModalRepoName">-</b><br>이 기준은 수정하기 전까지 계속 저장돼 있어. 캐시(별도 10GB/레포)는 여기서 안 지워져.</div>
+      <div id="artifactSavedHint" class="text-[10px] font-bold px-2 py-1 rounded-lg" style="background:#ecfdf5;color:#047857">현재 저장된 기준: 30일 이전, 최신 3개 유지</div>
       <div class="grid grid-cols-2 gap-2">
         <div>
           <label class="text-[10px] font-bold block mb-1">며칠 이전 것 지우기</label>
@@ -1241,7 +1312,7 @@ window.__perfToggle = function(){
       </div>
       <div id="deleteRepoStep1">
         <div class="grid grid-cols-2 gap-1.5">
-          <button id="deleteRepoCheckBtn" onclick="checkDeleteRepo()" class="btn btn-sm text-[11px] w-full" style="background:#fee2e2;color:#991b1b;border-color:#fecaca" disabled>🗑️ 삭제하기</button>
+          <button id="deleteRepoCheckBtn" onclick="checkDeleteRepo()" class="btn btn-sm text-[11px] w-full" style="background:#fee2e2;color:#991b1b;border-color:#fecaca" disabled="">🗑️ 삭제하기</button>
           <button onclick="closeDeleteRepoModal()" class="btn btn-sm text-[11px] w-full">닫기</button>
         </div>
       </div>
@@ -1414,7 +1485,7 @@ window.__perfToggle = function(){
       <button id="firstCmdBuildBtn" onclick="buildFirstCommandPrompt()" class="btn btn-sm w-full" style="background:#fef9c3;color:#854d0e;border-color:#fde047">✨ AI로 프롬프트 다듬기</button>
       <div>
         <label class="text-[10px] font-bold block mb-1">복사박스 - 이걸 AI창에 그대로 붙여넣으세요</label>
-        <textarea id="firstCmdOutput" class="textarea h-[180px] text-[11px]" readonly placeholder="위에서 [프롬프트 만들기]를 누르면 여기에 나와요."></textarea>
+        <textarea id="firstCmdOutput" class="textarea h-[180px] text-[11px]" readonly="" placeholder="위에서 [프롬프트 만들기]를 누르면 여기에 나와요."></textarea>
       </div>
       <button onclick="copyFirstCommandPrompt()" class="btn btn-sm w-full btn-emerald">📋 프롬프트 복사</button>
       <div id="firstCmdStatus" class="text-[10px] opacity-70 leading-relaxed"></div>
@@ -1870,7 +1941,7 @@ window.__perfToggle = function(){
 규칙:
 - 여러 곳 수정 시 블록 여러 개 출력
 - SEARCH는 원본에 100% 존재하는 코드만
-- 마지막에 [빌드 넘버: v9.3.7] [요약: ...] 형식 한 줄 추가
+- 마지막에 [빌드 넘버: v9.3.9] [요약: ...] 형식 한 줄 추가
 
 [아이디어 목록]
 ${ideaText}
@@ -2865,15 +2936,35 @@ window.downloadCodeAsTextDoc = function(autoMode = false) {
     days = Math.max(1, Math.min(90, days)); keep = Math.max(0, Math.min(20, keep));
     return { days, keep };
   }
+  function updateArtifactSavedHint(days, keep){
+    const el = $('artifactSavedHint');
+    if (el) el.textContent = '현재 저장된 기준: ' + days + '일 이전, 최신 ' + keep + '개 유지';
+  }
   function saveArtifactCleanupCriteria(){
-    const days = Number($('artifactModalDays')?.value || 30);
-    const keep = Number($('artifactModalKeep')?.value || 3);
-    try{ localStorage.setItem('artifact_cleanup_days', String(days)); localStorage.setItem('artifact_cleanup_keep', String(keep)); }catch(e){}
+    // v9.3.8 즉시 저장: 입력 바꾸자마자 저장, 실패하면 조용히 넘기지 않고 알려줌. 닫기/삭제 때만 저장하던 기존 버그 수정.
+    let days = Number($('artifactModalDays')?.value || 30);
+    let keep = Number($('artifactModalKeep')?.value || 3);
+    if (isNaN(days)) days = 30; if (isNaN(keep)) keep = 3;
+    days = Math.max(1, Math.min(90, days)); keep = Math.max(0, Math.min(20, keep));
+    if ($('artifactModalDays')) $('artifactModalDays').value = days;
+    if ($('artifactModalKeep')) $('artifactModalKeep').value = keep;
+    try{ localStorage.setItem('artifact_cleanup_days', String(days)); localStorage.setItem('artifact_cleanup_keep', String(keep)); updateArtifactSavedHint(days, keep); return true; }catch(e){ if (typeof showToast === 'function') showToast('⚠️ 기준 저장 실패 - 저장공간이 꽉 찼을 수 있어요. 막던지기 사진을 정리해 주세요.', 'err'); return false; }
+  }
+  function bindArtifactCleanupInputs(){
+    ['artifactModalDays','artifactModalKeep'].forEach(function(id){
+      const el = $(id);
+      if (el && !el.dataset.v938Bound) {
+        el.dataset.v938Bound = '1';
+        el.addEventListener('change', function(){ const ok = saveArtifactCleanupCriteria(); if (ok) showToast('✅ 기준 저장됨', 'ok'); });
+      }
+    });
   }
   function openArtifactCleanupModal(){
     const { days, keep } = loadArtifactCleanupCriteria();
     if($('artifactModalDays')) $('artifactModalDays').value = days;
     if($('artifactModalKeep')) $('artifactModalKeep').value = keep;
+    updateArtifactSavedHint(days, keep);
+    bindArtifactCleanupInputs();
     if($('artifactModalRepoName')) $('artifactModalRepoName').textContent = currentRepo || '-';
     if($('artifactModalConfirm')) $('artifactModalConfirm').classList.add('hidden');
     if($('artifactModalResult')) { $('artifactModalResult').classList.add('hidden'); $('artifactModalResult').innerHTML=''; }
@@ -2908,7 +2999,7 @@ window.downloadCodeAsTextDoc = function(autoMode = false) {
     const { days, keep } = loadArtifactCleanupCriteria();
     const owner = GITHUB_USER, repo = currentRepo;
     const resultBox = $('artifactModalResult');
-    if(resultBox){ resultBox.classList.remove('hidden'); resultBox.innerHTML = '<div>🔍 계산 중... (' + repo + ')</div>'; }
+    if(resultBox){ resultBox.classList.remove('hidden'); resultBox.innerHTML = '<div>🔍 계산 중... (' + repo + ') - 기준: ' + days + '일 이전, 최신 ' + keep + '개 유지</div>'; }
     try{
       const all = await fetchArtifactsForCleanup(owner, repo, pat);
       const sorted = [...all].sort((a,b)=> new Date(b.created_at) - new Date(a.created_at));
@@ -3155,8 +3246,10 @@ window.downloadCodeAsTextDoc = function(autoMode = false) {
   window.saveOtherIdea = async function(btnEvent, triggerDrive = true) {
     if (typeof btnEvent === 'boolean') { triggerDrive = btnEvent; btnEvent = null; }
     const val = stringifyIdeasData(currentOtherIdeas);
-    const ok1 = safeSetLocalStorage('repo_idea_기타', val);
+    let ok1 = safeSetLocalStorage('repo_idea_기타', val);
     const ok2 = safeSetLocalStorage('repo_idea_images_기타', JSON.stringify(currentOtherIdeaImages));
+    // v9.3.8: 로컬 꽉 차면 글만 로컬에 남기고 사진은 Drive로 (메모리 사진은 유지, 삭제 아님)
+    if (!ok1) { try { const stripped938 = stringifyIdeasData(currentOtherIdeas.map(it => ({...it, images: []}))); ok1 = safeSetLocalStorage('repo_idea_기타', stripped938); if (ok1) showToast('💡 글은 로컬에 저장됨, 사진은 Drive 백업으로 저장돼요 (저장공간 부족)', 'info'); } catch(e) {} }
     try { safeSetLocalStorage('repo_idea_기타_lastSavedAt', String(Date.now())); } catch(e) {}
     if (!ok1 || !ok2) showToast('⚠️ 저장 공간 부족으로 일부 사진이 저장 안 됐을 수 있어요.', 'err');
     if (triggerDrive) {
@@ -3386,8 +3479,10 @@ window.downloadCodeAsTextDoc = function(autoMode = false) {
   
   window.saveRepoIdea = async function(btnEvent, triggerDrive = true) {
     const textVal = stringifyIdeasData(currentRepoIdeas);
-    const ok1 = safeSetLocalStorage(getIdeaKey(), textVal);
+    let ok1 = safeSetLocalStorage(getIdeaKey(), textVal);
     const ok2 = safeSetLocalStorage(getIdeaImagesKey(), JSON.stringify(currentIdeaImages));
+    // v9.3.8: 로컬 꽉 차면 글만 로컬에 남기고 사진은 Drive로 (메모리 사진은 유지, 삭제 아님)
+    if (!ok1) { try { const stripped938 = stringifyIdeasData(currentRepoIdeas.map(it => ({...it, images: []}))); ok1 = safeSetLocalStorage(getIdeaKey(), stripped938); if (ok1) showToast('💡 글은 로컬에 저장됨, 사진은 Drive 백업으로 저장돼요 (저장공간 부족)', 'info'); } catch(e) {} }
     try { safeSetLocalStorage(getIdeaKey() + '_lastSavedAt', String(Date.now())); } catch(e) {}
     if (!ok1 || !ok2) showToast('⚠️ 저장 공간 부족으로 일부 사진이 저장 안 됐을 수 있어요. 오래된 드래프트를 정리해 주세요.', 'err');
     updateFullContextBox(); updateSmartPackageModeBadge();
@@ -3460,6 +3555,7 @@ window.downloadCodeAsTextDoc = function(autoMode = false) {
   };
   
   function processImageFileToBase64(file) {
+    // v9.3.8 막던지기 사진 저장공간 부족 대응: 800px/0.75 -> 640px/0.6, 그래도 크면 480px/0.55로 2차 압축. 원본 base64 그대로 저장하지 않음.
     return new Promise((resolve, reject) => {
       if (!file) return reject('No file');
       const name = (file.name || '').toLowerCase();
@@ -3471,12 +3567,17 @@ window.downloadCodeAsTextDoc = function(autoMode = false) {
         const img = new Image();
         img.onload = function() {
           try {
-            const canvas = document.createElement('canvas');
-            const MAX_WIDTH = 800; const scale = img.width > MAX_WIDTH ? MAX_WIDTH / img.width : 1;
-            canvas.width = Math.max(1, Math.round(img.width * scale)); canvas.height = Math.max(1, Math.round(img.height * scale));
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/webp', 0.75));
+            const compress = function(maxW, quality) {
+              const canvas = document.createElement('canvas');
+              const scale = img.width > maxW ? maxW / img.width : 1;
+              canvas.width = Math.max(1, Math.round(img.width * scale)); canvas.height = Math.max(1, Math.round(img.height * scale));
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              return canvas.toDataURL('image/webp', quality);
+            };
+            let out = compress(640, 0.6);
+            if (out.length > 180000) { try { out = compress(480, 0.55); } catch(err2) {} }
+            resolve(out);
           } catch(err) { resolve(orig); }
         };
         img.onerror = function() { resolve(orig); };
@@ -4414,12 +4515,149 @@ ${contextConstraint}`;
     return currentDraft || '';
   }
   
+  // v9.3.9 레포 즐겨찾기 + ABC + 폰/PC 양방향 동기화 (Drive builder_fav_repos.json)
+  // 원리: 로컬은 builder_fav_repos(목록) 그대로, 동기화용으로 added/removed 시각 메타를 따로 저장.
+  // 하트 추가/삭제마다 added/removed 중 최신 시각만 남기고, 양쪽 메타를 합칠 때 이름별로 최신 시각이 이김.
+  // 그래서 폰에서 A 추가 + PC에서 B 추가를 동시에 해도 둘 다 살아남고, 삭제도 최신 삭제가 이김. 단순 덮어쓰기가 아님.
+  function getFavRepos(){ try{ const v = JSON.parse(localStorage.getItem('builder_fav_repos') || '[]'); return Array.isArray(v) ? v.filter(x=>typeof x==='string') : []; }catch(e){ return []; } }
+  function saveFavRepos(list){ try{ safeSetLocalStorage('builder_fav_repos', JSON.stringify(list)); }catch(e){} }
+  function getFavReposMeta(){
+    try{
+      const raw = localStorage.getItem('builder_fav_repos_meta');
+      if (raw) { const m = JSON.parse(raw); if (m && typeof m === 'object') return { added: (m.added||{}), removed: (m.removed||{}) }; }
+    }catch(e){}
+    // 마이그레이션: 메타가 없는데 하트가 있으면, 지금 시각을 추가 시각으로 잡음
+    try{ const favs = getFavRepos(); if (favs.length) { const added={}; const now=Date.now(); favs.forEach(n=>added[n]=now); return { added, removed:{} }; } }catch(e){}
+    return { added:{}, removed:{} };
+  }
+  function saveFavReposMeta(meta){ try{ safeSetLocalStorage('builder_fav_repos_meta', JSON.stringify(meta||{added:{},removed:{}})); }catch(e){} }
+  function buildFavListFromMeta(meta){
+    const out=[]; const names=new Set([...Object.keys(meta.added||{}), ...Object.keys(meta.removed||{})]);
+    names.forEach(n=>{ const a=(meta.added||{})[n]||0; const r=(meta.removed||{})[n]||0; if (a>r) out.push(n); });
+    return out.sort((a,b)=>String(a).localeCompare(String(b),'ko',{sensitivity:'base'}));
+  }
+  function mergeFavMeta(localMeta, driveMeta){
+    const added={}; const removed={};
+    const all=new Set([...Object.keys(localMeta.added||{}), ...Object.keys(driveMeta.added||{}), ...Object.keys(localMeta.removed||{}), ...Object.keys(driveMeta.removed||{})]);
+    all.forEach(n=>{
+      const a=Math.max((localMeta.added||{})[n]||0, (driveMeta.added||{})[n]||0);
+      const r=Math.max((localMeta.removed||{})[n]||0, (driveMeta.removed||{})[n]||0);
+      if (a) added[n]=a; if (r) removed[n]=r;
+    });
+    return { added, removed };
+  }
+  let _favPushQueue = Promise.resolve();
+  async function pushFavReposToDrive(){
+    // 연타해도 Drive 덮어쓰기 순서가 뒤집히지 않게 직렬화 - 마지막 상태가 마지막에 저장됨
+    const job = _favPushQueue.then(async ()=>{
+      if (!isGoogleLoggedIn()) return false;
+      try{
+        const favs=getFavRepos(); const meta=getFavReposMeta(); const now=Date.now();
+        const ok=await saveDataToDrive('builder_fav_repos.json', { favs, meta, lastSavedAt: now });
+        if (ok) { try{ localStorage.setItem('builder_fav_repos_lastSyncAt', String(now)); }catch(e){} }
+        return ok;
+      }catch(e){ return false; }
+    });
+    _favPushQueue = job.catch(()=>{});
+    return job;
+  }
+  async function applyFavDriveData(data){
+    try{
+      let driveMeta=null; let driveFavs=[];
+      if (Array.isArray(data)) { driveFavs=data; driveMeta={added:{},removed:{}}; data.forEach(n=>driveMeta.added[n]=0); }
+      else if (data && Array.isArray(data.favs)) {
+        driveFavs=data.favs;
+        if (data.meta && typeof data.meta==='object') driveMeta={ added:(data.meta.added||{}), removed:(data.meta.removed||{}) };
+        else { driveMeta={added:{},removed:{}}; driveFavs.forEach(n=>driveMeta.added[n]=(data.lastSavedAt||0)); }
+      } else { return false; }
+      driveFavs = driveFavs.filter(x=>typeof x==='string');
+      const localMeta=getFavReposMeta(); const localFavs=getFavRepos();
+      const mergedMeta=mergeFavMeta(localMeta, driveMeta);
+      const mergedList=buildFavListFromMeta(mergedMeta);
+      const localChanged = JSON.stringify([...localFavs].sort()) !== JSON.stringify([...mergedList].sort());
+      const driveChanged = JSON.stringify([...driveFavs].sort()) !== JSON.stringify([...mergedList].sort());
+      if (localChanged) {
+        saveFavRepos(mergedList); saveFavReposMeta(mergedMeta);
+        try{ localStorage.setItem('builder_fav_repos_lastSyncAt', String(Date.now())); }catch(e){}
+        try{ loadRepos(); }catch(e){}
+        try{ renderFavRepoManagerList(); }catch(e){}
+      } else {
+        // 로컬이 안 바뀌어도 메타는 최신으로 맞춰둠 (다음 동기화 때 삭제 부활 방지)
+        saveFavReposMeta(mergedMeta);
+      }
+      if (driveChanged) { await pushFavReposToDrive(); }
+      else { try{ localStorage.setItem('builder_fav_repos_lastSyncAt', String(Date.now())); }catch(e){} }
+      return true;
+    }catch(e){ return false; }
+  }
+  async function restoreFavReposFromDriveFile(fileObj){
+    try{
+      const res=await fetch(`https://www.googleapis.com/drive/v3/files/${fileObj.id}?alt=media&supportsAllDrives=true`, { headers: { Authorization: "Bearer " + accessToken } });
+      if (!res.ok) return false;
+      const data=await res.json();
+      return await applyFavDriveData(data);
+    }catch(e){ return false; }
+  }
+  async function syncFavReposFromDrive(showToastFlag){
+    if (typeof showToastFlag === 'undefined') showToastFlag = true;
+    if (!isGoogleLoggedIn()) { if (showToastFlag) showToast('Google 로그인하면 폰/PC 동기화가 돼요', 'info'); return false; }
+    if (showToastFlag) showToast('♥ 즐겨찾기 동기화 중...', 'info');
+    try{
+      const q=`trashed=false and name='builder_fav_repos.json'`;
+      const res=await fetch(`https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id,driveId)&pageSize=5&supportsAllDrives=true&includeItemsFromAllDrives=true&corpora=allDrives`, { headers: { Authorization: "Bearer " + accessToken }, cache: 'no-cache' });
+      const data=await res.json();
+      const file=data.files && data.files[0];
+      if (!file) {
+        const ok=await pushFavReposToDrive();
+        if (showToastFlag) showToast(ok ? '☁️ Drive에 즐겨찾기 저장됨 - 이제 다른 기기에서도 가져올 수 있어요' : '⚠️ Drive 저장 실패', ok ? 'ok' : 'err');
+        return ok;
+      }
+      const ok2=await restoreFavReposFromDriveFile(file);
+      if (showToastFlag) showToast(ok2 ? '✅ 즐겨찾기 동기화 완료 - 다른 기기 하트도 반영됐어요' : '⚠️ 동기화 실패', ok2 ? 'ok' : 'err');
+      return ok2;
+    }catch(e){ if (showToastFlag) showToast('⚠️ 동기화 실패: ' + e.message, 'err'); return false; }
+  }
+  window.syncFavReposFromDrive = syncFavReposFromDrive;
+  window.pushFavReposToDrive = pushFavReposToDrive;
+  window.applyFavDriveData = applyFavDriveData;
+  function sortRepoNames(names){ const favs = getFavRepos(); const favSet = new Set(favs); const favPart = favs.filter(n=>names.includes(n)); const rest = names.filter(n=>!favSet.has(n)).slice().sort((a,b)=>String(a).localeCompare(String(b),'ko',{sensitivity:'base'})); const favSorted = favPart.slice().sort((a,b)=>String(a).localeCompare(String(b),'ko',{sensitivity:'base'})); return favSorted.concat(rest); }
+  window.toggleFavRepo = async function(name){
+    const favs = getFavRepos(); const meta = getFavReposMeta(); const now = Date.now();
+    const i = favs.indexOf(name);
+    if (i>=0) { favs.splice(i,1); meta.removed[name]=now; delete meta.added[name]; }
+    else { favs.push(name); meta.added[name]=now; delete meta.removed[name]; }
+    saveFavRepos(favs); saveFavReposMeta(meta);
+    try{ localStorage.setItem('builder_fav_repos_updatedAt', String(now)); }catch(e){}
+    try{ loadRepos(); }catch(e){}
+    renderFavRepoManagerList();
+    showToast(favs.includes(name) ? '♥ ' + name + ' 즐겨찾기 추가됨 - Drive에 저장 중...' : '♡ ' + name + ' 즐겨찾기 해제됨 - Drive에 저장 중...', 'ok');
+    if (isGoogleLoggedIn()) { try{ const ok = await pushFavReposToDrive(); if (ok) showToast('☁️ Drive 저장됨 - PC/폰 다른 기기에서도 보여요', 'ok'); }catch(e){} }
+    else showToast('💡 로그인하면 다른 기기에도 동기화돼요 - 지금은 이 기기에만 저장됨', 'info');
+  };
+  window.renderFavRepoManagerList = function(){
+    const box = $('favRepoManagerList'); if(!box) return;
+    let names=[]; try{ names = JSON.parse(localStorage.getItem('cached_repo_names')||'[]'); }catch(e){} if(!names || !names.length) names=[currentRepo||'builder-a4u'];
+    const favs=getFavRepos(); const sorted=sortRepoNames(names);
+    box.innerHTML = sorted.map(n=>{ const isFav=favs.includes(n); return '<div class="flex items-center gap-2 p-2 rounded-lg border" style="border-color:var(--line)"><button onclick="toggleFavRepo(\''+n.replace(/'/g,"\\'")+'\')" class="btn btn-sm text-[12px] py-1 px-2 shrink-0" style="background:'+(isFav?'#fef3c7;color:#92400e;border-color:#fde68a':'var(--bg);color:var(--muted);border-color:var(--line)')+'">'+(isFav?'♥':'♡')+'</button><span class="text-[12px] font-bold truncate">'+n+'</span>'+(isFav?'<span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full" style="background:#fef3c7;color:#92400e">즐겨찾기</span>':'')+'</div>'; }).join('');
+    let syncTxt='아직 동기화 안 됨 (로그인하면 자동 동기화돼요)';
+    try{ const ts=Number(localStorage.getItem('builder_fav_repos_lastSyncAt')||0); if (ts) { const d=new Date(ts); syncTxt='마지막 동기화: ' + d.getHours() + ':' + String(d.getMinutes()).padStart(2,'0') + ' - 같은 구글 계정 폰/PC에서 똑같이 보여요'; } }catch(e){}
+    const hint=$('favRepoManagerHint'); if(hint) hint.textContent = '♥ ' + favs.length + '개 - ♥ 먼저, 나머지는 ABC 순으로 3곳 모두 정렬돼요';
+    const syncEl=$('favSyncStatus'); if(syncEl) syncEl.textContent = '☁️ ' + syncTxt;
+  };
+  window.openFavRepoManager = function(){
+    let m=$('favRepoManagerModal'); if(m){ m.style.display='flex'; renderFavRepoManagerList(); return; }
+    const div=document.createElement('div'); div.id='favRepoManagerModal'; div.className='drive-modal'; div.style.display='flex';
+    div.innerHTML = '<div class="drive-modal-content" style="max-width:440px"><div class="drive-modal-header border-b border-gray-200 dark:border-gray-700"><div class="font-bold">♥ 레포 즐겨찾기 관리</div><button onclick="closeFavRepoManager()" class="btn text-[12px] py-1">✕</button></div><div class="p-3 flex flex-col gap-2"><div id="favRepoManagerHint" class="text-[10.5px] opacity-80"></div><div id="favSyncStatus" class="text-[10px] font-bold px-2 py-1 rounded-lg" style="background:#ecfdf5;color:#047857"></div><div class="text-[10.5px] leading-relaxed opacity-80">같은 구글 계정으로 로그인한 폰/PC에서 자동 동기화돼요. 하트 바꾸면 바로 Drive에 저장되고, 앱을 열거나 리로드하면 다른 기기 하트를 가져와요.</div><div class="grid grid-cols-2 gap-1.5"><button onclick="syncFavReposFromDrive()" class="btn btn-sm text-[11px] w-full" style="background:#e0f2fe;color:#0369a1;border-color:#bae6fd">🔄 다른 기기에서 가져오기</button><button onclick="pushFavReposToDrive().then(function(ok){ showToast(ok ? \'☁️ Drive 저장됨\' : \'⚠️ Drive 저장 실패\', ok ? \'ok\' : \'err\'); renderFavRepoManagerList(); })" class="btn btn-sm text-[11px] w-full" style="background:#fef3c7;color:#92400e;border-color:#fde68a">☁️ 지금 Drive에 저장</button></div><div id="favRepoManagerList" class="flex flex-col gap-1.5 max-h-[320px] overflow-y-auto pr-1"></div><button onclick="closeFavRepoManager()" class="btn btn-sm w-full text-[11px]">닫기</button></div></div>';
+    document.body.appendChild(div); try{ document.body.classList.add('modal-open'); }catch(e){} renderFavRepoManagerList();
+  };
+  window.closeFavRepoManager = function(){ const m=$('favRepoManagerModal'); if(m) m.style.display='none'; try{ document.body.classList.remove('modal-open'); }catch(e){} };
   function syncSecondaryRepoSelects(repoList) {
     const inboxSel = $('inboxProjectSelect');
     const otherMoveSel = $('otherIdeaMoveSelect');
-    const names = (repoList && repoList.length > 0)
+    let names = (repoList && repoList.length > 0)
       ? repoList.map(r => typeof r === 'string' ? r : r.name)
       : JSON.parse(localStorage.getItem('cached_repo_names') || `["${currentRepo}"]`);
+    names = sortRepoNames(names);
 
     if (repoList && repoList.length > 0) {
       safeSetLocalStorage('cached_repo_names', JSON.stringify(names));
@@ -4431,7 +4669,7 @@ ${contextConstraint}`;
       names.forEach(name => {
         const opt = document.createElement('option');
         opt.value = name;
-        opt.textContent = name;
+        opt.textContent = (getFavRepos().includes(name) ? '♥ ' : '') + name;
         if (name === prevInboxVal) opt.selected = true;
         inboxSel.appendChild(opt);
       });
@@ -4444,7 +4682,7 @@ ${contextConstraint}`;
       names.forEach(name => {
         const opt = document.createElement('option');
         opt.value = name;
-        opt.textContent = name;
+        opt.textContent = (getFavRepos().includes(name) ? '♥ ' : '') + name;
         if (name === prevMoveVal) opt.selected = true;
         otherMoveSel.appendChild(opt);
       });
@@ -4481,9 +4719,9 @@ ${contextConstraint}`;
     if (!pat) {
       const cachedNames = getCachedNames();
       select.innerHTML = '';
-      cachedNames.forEach(name => {
+      sortRepoNames(cachedNames).forEach(name => {
         const opt = document.createElement('option');
-        opt.value = name; opt.textContent = name;
+        opt.value = name; opt.textContent = (getFavRepos().includes(name) ? '♥ ' : '') + name;
         if (name === currentRepo) opt.selected = true;
         select.appendChild(opt);
       });
@@ -4502,22 +4740,24 @@ ${contextConstraint}`;
         const repos = await res.json();
         if (repos.length > 0) {
           select.innerHTML = '';
-          repos.forEach(r => {
-            const opt = document.createElement('option'); opt.value = r.name; opt.textContent = r.name + (r.private ? ' 🔒' : '');
-            if (newRepoSelect && r.name === newRepoSelect) { opt.selected = true; currentRepo = newRepoSelect; } 
+          const sortedRepoNames938 = sortRepoNames(repos.map(r=>r.name));
+          sortedRepoNames938.forEach(nm => {
+            const r = repos.find(x=>x.name===nm) || { name: nm };
+            const opt = document.createElement('option'); opt.value = r.name; opt.textContent = (getFavRepos().includes(r.name) ? '♥ ' : '') + r.name + (r.private ? ' 🔒' : '');
+            if (newRepoSelect && r.name === newRepoSelect) { opt.selected = true; currentRepo = newRepoSelect; }
             else if (!newRepoSelect && r.name === currentRepo) opt.selected = true;
             select.appendChild(opt);
           });
-          if (!newRepoSelect && !repos.some(r => r.name === currentRepo)) { currentRepo = repos[0].name; select.value = currentRepo; }
+          if (!newRepoSelect && !repos.some(r => r.name === currentRepo)) { currentRepo = sortedRepoNames938[0] || repos[0].name; select.value = currentRepo; }
           localStorage.setItem('current_repo', currentRepo); updateActiveRepoDisplay();
           syncSecondaryRepoSelects(repos);
         }
       } else {
         const cachedNames = getCachedNames ? getCachedNames() : [currentRepo];
         select.innerHTML = '';
-        cachedNames.forEach(name => {
+        sortRepoNames(cachedNames).forEach(name => {
           const opt = document.createElement('option');
-          opt.value = name; opt.textContent = name;
+          opt.value = name; opt.textContent = (getFavRepos().includes(name) ? '♥ ' : '') + name;
           if (name === currentRepo) opt.selected = true;
           select.appendChild(opt);
         });
@@ -4528,9 +4768,9 @@ ${contextConstraint}`;
       const cachedNames = (typeof getCachedNames === 'function' ? getCachedNames() : [currentRepo]);
       try {
         select.innerHTML = '';
-        cachedNames.forEach(name => {
+        sortRepoNames(cachedNames).forEach(name => {
           const opt = document.createElement('option');
-          opt.value = name; opt.textContent = name;
+          opt.value = name; opt.textContent = (getFavRepos().includes(name) ? '♥ ' : '') + name;
           if (name === currentRepo) opt.selected = true;
           select.appendChild(opt);
         });
@@ -4620,7 +4860,7 @@ ${contextConstraint}`;
       const data = await res.json();
       if (!data.files) return;
   
-      let restoredCount = 0; let ideaFileToRestore = null; let extraBackupFile = null;
+      let restoredCount = 0; let ideaFileToRestore = null; let extraBackupFile = null; let favFileToRestore = null;
       let ignored = JSON.parse(localStorage.getItem('ignored_docs_' + currentRepo) || '[]');
   
       data.files.forEach(file => {
@@ -4628,6 +4868,7 @@ ${contextConstraint}`;
         if (file.mimeType === 'application/json' && file.name === '[기타]_idea_backup.json') restoreBackupJSON(file, 'repo_idea_기타', false, 'repo_idea_images_기타');
         if (file.mimeType === 'application/json' && file.name === '[inbox]_idea_backup.json') restoreBackupJSON(file, 'idea_inbox_global', true);
         if (file.mimeType === 'application/json' && file.name === getExtraDocsBackupFileName()) { extraBackupFile = file; }
+        if (file.mimeType === 'application/json' && file.name === 'builder_fav_repos.json' && !favFileToRestore) favFileToRestore = file;
 
         if (file.mimeType === 'application/vnd.google-apps.document' && file.name.includes(`[${currentRepo}]`)) {
           if (file.name.includes('히스토리') || file.name.includes('메인1')) {
@@ -4641,6 +4882,7 @@ ${contextConstraint}`;
         }
       });
       if (extraBackupFile) { try { restoredCount += await restoreExtraDocsFromDriveBackup(extraBackupFile); } catch(e) {} }
+      if (favFileToRestore) { try { await restoreFavReposFromDriveFile(favFileToRestore); } catch(e) {} }
       if (extraDocs && extraDocs.length > 0) { localStorage.setItem('extra_docs_' + currentRepo, JSON.stringify(extraDocs)); if (restoredCount > 0) { try { await saveExtraDocsToDrive(); } catch(e) {} } }
       if (restoredCount > 0) { renderConnectedDoc1(); renderConnectedDoc2(); renderExtraDocs(); updateFullContextBox(); }
       if (ideaFileToRestore) {
@@ -6359,34 +6601,52 @@ ${contextConstraint}`;
       const targetRepo = (inboxSel && inboxSel.value) ? inboxSel.value : '미분류';
       let text = textData || $('inboxTextInput')?.value?.trim();
       if (!text && !pendingInboxPhoto) return showToast('내용을 입력해주세요.', 'info');
-
       const bundledImages = pendingInboxPhoto ? [pendingInboxPhoto] : [];
       let finalText = text || (pendingInboxPhoto ? '(사진 메모)' : '');
-
+      let photoFailed = false;
+      const photoToKeep = pendingInboxPhoto;
       if (targetRepo === '미분류' || targetRepo === '') {
           if (finalText || bundledImages.length) {
             currentOtherIdeas.push({ id: Date.now(), text: finalText, checked: false, images: bundledImages, status: null, buildAt: null });
           }
+          // v9.3.8: 글 먼저, 사진 나중에 - 로컬 꽉 차면 글만 남기고 사진은 대기 유지
+          let okOther = safeSetLocalStorage('repo_idea_기타', stringifyIdeasData(currentOtherIdeas));
+          if (!okOther && bundledImages.length) {
+            const last = currentOtherIdeas[currentOtherIdeas.length - 1];
+            if (last) last.images = [];
+            okOther = safeSetLocalStorage('repo_idea_기타', stringifyIdeasData(currentOtherIdeas));
+            if (okOther) photoFailed = true;
+          }
           renderOtherIdeas(); saveOtherIdea(true);
-          showToast(bundledImages.length ? '✅ 사진+할일이 묶여서 미분류로 전송!' : '✅ 미분류 보관소로 전송 완료!', 'ok');
+          if (photoFailed) showToast('💡 글은 미분류에 저장됨, 사진만 저장 실패 (저장공간 부족) - 사진은 대기 상태로 남겨둘게요', 'err');
+          else showToast(bundledImages.length ? '✅ 사진+할일이 묶여서 미분류로 전송!' : '✅ 미분류 보관소로 전송 완료!', 'ok');
       } else {
           const key = 'repo_idea_' + targetRepo;
           const existingArr = parseIdeasData(localStorage.getItem(key) || '');
           if (finalText || bundledImages.length) {
             existingArr.push({ id: Date.now(), text: finalText, checked: false, images: bundledImages, status: null, buildAt: null });
           }
-          const updatedText = stringifyIdeasData(existingArr);
-          safeSetLocalStorage(key, updatedText);
+          let updatedText = stringifyIdeasData(existingArr);
+          let okRepo = safeSetLocalStorage(key, updatedText);
+          if (!okRepo && bundledImages.length) {
+            const last = existingArr[existingArr.length - 1];
+            if (last) last.images = [];
+            updatedText = stringifyIdeasData(existingArr);
+            okRepo = safeSetLocalStorage(key, updatedText);
+            if (okRepo) photoFailed = true;
+          }
           if (isGoogleLoggedIn()) {
             let imgs = [];
             try { imgs = JSON.parse(localStorage.getItem('repo_idea_images_' + targetRepo)||'[]'); } catch(e){}
             saveDataToDrive(`[${targetRepo}]_idea_backup.json`, { text: updatedText, images: imgs, perIdeaImages: existingArr.flatMap(x => x.images || []), lastSavedAt: Date.now() });
           }
-          showToast(bundledImages.length ? `✅ [${targetRepo}] 사진+할일 묶음 전송!` : `✅ [${targetRepo}] 전송 완료!`, 'ok');
+          if (photoFailed) showToast(`💡 [${targetRepo}] 글은 저장됨, 사진만 저장 실패 (저장공간 부족) - 사진은 대기 상태로 남겨둘게요`, 'err');
+          else showToast(bundledImages.length ? `✅ [${targetRepo}] 사진+할일 묶음 전송!` : `✅ [${targetRepo}] 전송 완료!`, 'ok');
           if (currentRepo === targetRepo) loadRepoIdea();
       }
       if($('inboxTextInput')) $('inboxTextInput').value = '';
-      removePendingInboxPhoto();
+      if (photoFailed && photoToKeep) { pendingInboxPhoto = photoToKeep; if ($('inboxPhotoPreviewImg')) $('inboxPhotoPreviewImg').src = photoToKeep; if ($('inboxPhotoPreviewContainer')) $('inboxPhotoPreviewContainer').classList.remove('hidden'); }
+      else removePendingInboxPhoto();
   };
 
   window.reloadInboxProjectsAndIdeas = async function() {
@@ -6557,6 +6817,24 @@ ${contextConstraint}`;
     const txt = '[' + repo + '] iOS 홈 아이콘 재설정 순서\n1. 홈화면의 기존 아이콘을 길게 눌러 삭제\n2. Safari에서 앱 주소 열고 공유 - 홈 화면에 추가 다시 하기\n3. Pages 반영까지 최대 1분 대기 후 확인\n4. 그래도 예전 아이콘이면 Safari 방문 기록/데이터 지우기 후 다시 추가';
     if (typeof copyToClipboard === 'function') copyToClipboard(txt, '홈 아이콘 재설정 안내');
     else if (typeof window.copyToClipboard === 'function') window.copyToClipboard(txt, '홈 아이콘 재설정 안내');
+  };
+  // v9.3.8 PWA 설치법 복사 - PWA 세팅 바로 아래 버튼용. 기존 copyToClipboard 재사용, 주소는 현재 레포에서 자동 생성.
+  window.getPWAInstallGuideText = function(kind){
+    const repo = currentRepo || 'builder-a4u';
+    const user = (typeof GITHUB_USER !== 'undefined' && GITHUB_USER) ? GITHUB_USER : 'apoco211';
+    const url = 'https://' + user + '.github.io/' + repo + '/';
+    const ios = '[' + repo + '] 앱 설치법 (아이폰)\n주소: ' + url + '\n1. 꼭 Safari로 위 주소를 열어요 (카톡 인앱브라우저 안 됨)\n2. 하단 공유 버튼 -> 홈 화면에 추가\n3. 기존 아이콘이 있으면 먼저 길게 눌러 삭제 후 다시 추가\n4. Pages 반영까지 최대 1분 기다렸다가 확인해요';
+    const and = '[' + repo + '] 앱 설치법 (안드로이드)\n주소: ' + url + '\n1. 꼭 Chrome으로 위 주소를 열어요\n2. 오른쪽 위 점 3개 메뉴 -> 홈 화면에 추가 / 앱 설치\n3. 기존 아이콘이 있으면 먼저 삭제 후 다시 추가\n4. Pages 반영까지 최대 1분 기다렸다가 확인해요';
+    if (kind === 'ios') return ios;
+    if (kind === 'android') return and;
+    return ios + '\n\n' + and;
+  };
+  window.copyPWAInstallGuide = async function(kind){
+    const txt = window.getPWAInstallGuideText(kind);
+    const label = kind === 'ios' ? '아이폰 설치법' : (kind === 'android' ? '안드로이드 설치법' : 'PWA 설치법(둘 다)');
+    if (typeof copyToClipboard === 'function') copyToClipboard(txt, label);
+    else if (typeof window.copyToClipboard === 'function') window.copyToClipboard(txt, label);
+    else { try { await navigator.clipboard.writeText(txt); showToast('📋 ' + label + ' 복사 완료!', 'ok'); } catch(e) { showToast('복사 실패', 'err'); } }
   };
   window.checkHomeIcon = async function(){
     const repo = currentRepo; const resultBox = $('homeIconCheckResult'); const diagBox = $('homeIconDiag');
@@ -8049,5 +8327,6 @@ function startApp() {
       </div>
     </div>
   </div>
-</body>
-</html>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
+
+<button id="perfLiteBtn" data-perf-bound="1" type="button" onclick="window.__perfToggle&amp;&amp;window.__perfToggle();return false;" title="켜면 미리보기를 완전히 내리고 애니메이션을 멈춰서 PC 크롬이 가벼워집니다. 꺼도 자동으로는 안 뜨고, 직접 눌러야 뜹니다.">⚡</button></body></html>
