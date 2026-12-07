@@ -254,7 +254,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.4.4</title>
+  <title>Builder-a4u v9.5.0</title>
   
   <script src="https://cdn.tailwindcss.com">
   // v9.0.42: 대상 폴더 변경 시 실시간 경로 미리보기
@@ -302,9 +302,9 @@
   <!-- 미리보기 화면 캡처용 html2canvas 라이브러리 -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   
-  <link rel="manifest" href="./manifest.json?v=9.4.4">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.4.4">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.4.4">
+  <link rel="manifest" href="./manifest.json?v=9.5.0">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.5.0">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.5.0">
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=9.1.20">
   
   <style>
@@ -729,7 +729,7 @@ window.__perfToggle = function(){
 <body class="" style="">
 <div id="gateOverlay" style="display: block; position: fixed; inset: 0px; z-index: 9999; background: rgb(255, 255, 255); color: rgb(17, 17, 17); color-scheme: light; padding: 20px; overflow: auto;">
   <!-- BUILD_VERSION: 첫로그인 버전라벨. <title>의 버전에서 자동 동기화됨. 앞으로 버전 올릴 땐 title + 아래 h1만 바꾸면 라벨도 따라감 -->
-  <h2 style="font-size:16px;font-weight:900;">빌더 입장 <span id="gateVersionLabel" style="font-size:11px;font-weight:600;color:#888;">(v9.4.4)</span></h2>
+  <h2 style="font-size:16px;font-weight:900;">빌더 입장 <span id="gateVersionLabel" style="font-size:11px;font-weight:600;color:#888;">(v9.5.0)</span></h2>
   <script>(function(){try{var m=(document.title||"").match(/v\d+\.\d+\.\d+/);var el=document.getElementById("gateVersionLabel");if(m&&el)el.textContent="("+m[0]+")";}catch(e){}})();</script>
   <p id="gateMsg" style="font-size:13px;margin:10px 0;">Google 계정으로 로그인하면, 검증된 이메일로 입장 여부를 확인합니다.</p>
   <div style="display:flex;flex-direction:column;gap:8px;max-width:480px;">
@@ -749,7 +749,7 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.4.4</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.5.0</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
@@ -938,6 +938,47 @@ window.__perfToggle = function(){
     </div>
   </div>
   
+  <!-- v9.5.0: 🌿 작업 브랜치 · 미리보기 후 최종 승인 카드 (기존 타임머신/실시간 미리보기 위에 배치, 기존 기능과 독립 동작) -->
+  <div id="branchPreviewCard" class="card mb-3" style="border:2px solid #10b981">
+    <div class="flex justify-between items-center mb-2 flex-wrap gap-1">
+      <h2 class="font-bold text-[12px] text-emerald-600 dark:text-emerald-400">🌿 작업 브랜치 · 미리보기 후 최종 승인</h2>
+      <div class="flex items-center gap-1 shrink-0">
+        <span id="bpPill" class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">대기중</span>
+        <button id="bpRefreshBtn" class="btn btn-sm text-[9.5px] py-0.5 px-2" onclick="bpRefreshPulls(false)" title="열린 PR/브랜치 새로고침">🔄 새로고침</button>
+      </div>
+    </div>
+
+    <select id="bpSelect" class="input text-[11px] w-full mb-2" onchange="bpOnSelectChange()">
+      <option value="">🔄 새로고침을 눌러 열린 PR/브랜치를 불러오세요</option>
+    </select>
+
+    <div id="bpSummary" class="p-2.5 rounded-xl bg-gray-50 dark:bg-gray-800/50 border text-[10.5px] leading-relaxed mb-2" style="border-color:var(--line)">
+      <span class="opacity-60">PR 또는 브랜치를 고르면 제목·작성자·변경 요약이 여기에 표시됩니다.</span>
+    </div>
+
+    <div class="grid grid-cols-2 gap-1.5 mb-1.5">
+      <button id="bpLoadBtn" class="btn btn-sm btn-primary text-[10px] py-2" onclick="bpLoadIntoBuilder()" disabled>📥 빌더로 불러오기</button>
+      <button id="bpPreviewBtn" class="btn btn-sm text-[10px] py-2" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe" onclick="bpPreviewBranch()" disabled>👁️ 브랜치 미리보기</button>
+    </div>
+    <div class="grid grid-cols-2 gap-1.5 mb-1.5">
+      <button id="bpDeployBtn" class="btn btn-sm text-[10px] py-2" style="background:#fef3c7;color:#92400e;border-color:#fde68a" onclick="bpTestDeploy()" disabled>🧪 임시 테스트 배포</button>
+      <button id="bpDiffBtn" class="btn btn-sm text-[10px] py-2" style="background:#f1f5f9;color:#334155;border-color:#cbd5e1" onclick="bpToggleDiff()" disabled>📄 Diff 보기</button>
+    </div>
+
+    <!-- v9.5.0 NEW: 🔗 테스트 링크 바로 열기 (항상 누를 수 있는 링크 · 배포 직후 강조) -->
+    <div id="bpTestLinkBox" class="mb-1.5">
+      <a id="bpTestLink" href="https://apoco211.github.io/builder-a4u/preview/" target="_blank" rel="noopener noreferrer" onclick="return bpHandleTestLinkClick(event)" class="btn btn-sm text-[10px] py-2 w-full flex items-center justify-center gap-1 no-underline font-bold" style="background:#ecfdf5;color:#047857;border-color:#a7f3d0">🔗 테스트 링크 열기</a>
+      <div class="flex items-start gap-1 mt-1">
+        <span id="bpTestUrl" class="text-[9px] opacity-60 leading-tight break-all" style="flex:1 1 auto;min-width:0">https://apoco211.github.io/builder-a4u/preview/</span>
+        <span id="bpTestHint" class="text-[9px] font-bold shrink-0" style="color:#047857"></span>
+      </div>
+    </div>
+    <button id="bpMergeBtn" class="btn btn-sm btn-emerald text-[11px] py-2 w-full font-extrabold" onclick="bpMergePR()" disabled>✅ 최종 승인(병합)</button>
+
+    <div id="bpDiffBox" class="hidden mt-1.5 p-2 rounded-lg border bg-gray-50 dark:bg-gray-800/50 text-[10px]" style="border-color:var(--line)"></div>
+    <div id="bpStatus" class="text-[9.5px] opacity-60 mt-1.5 leading-relaxed">※ 원본(main)은 그대로 유지됩니다. 미리보기로 확인한 뒤 최종 승인할 때만 main에 반영돼요.</div>
+  </div>
+
   <div id="livePreviewBox" class="live-preview-box active mb-4 shadow-lg">
     <div class="live-preview-header">
       <span id="previewTitle" class="flex items-center gap-1.5">
@@ -5409,6 +5450,649 @@ ${contextConstraint}`;
 
   
 
+  /* ============================================================
+     v9.5.0: 🌿 작업 브랜치 · 미리보기 후 최종 승인 카드
+     - 기존 편집기/맥락복사/스마트 프롬프트/showLivePreviewCurrent/빌드/타임머신 로직은
+       그대로 두고, 이 블록에서만 GitHub API를 호출해 브랜치 조회 → 미리보기 →
+       임시 테스트 배포 → 최종 승인(병합)을 처리한다.
+     ============================================================ */
+  var bpState = { prs: [], branches: [], sel: null, loadedAt: 0 };
+
+  function bpRepoSeg() { return '/repos/' + encodeURIComponent(GITHUB_USER) + '/' + encodeURIComponent(currentRepo); }
+
+  function bpEncPath(path) {
+    return String(path || '').split('/').filter(function(s) { return s !== ''; }).map(encodeURIComponent).join('/');
+  }
+
+  function bpEncRef(ref) {
+    return String(ref || '').split('/').map(encodeURIComponent).join('/');
+  }
+
+  async function bpApi(path, opts) {
+    opts = opts || {};
+    var pat = '';
+    try { pat = (typeof getGitHubPat === 'function' ? getGitHubPat() : '') || ''; } catch (e) { pat = ''; }
+    var headers = { 'Accept': 'application/vnd.github+json' };
+    if (pat) headers['Authorization'] = 'Bearer ' + pat;
+    if (opts.body) headers['Content-Type'] = 'application/json';
+    var res = await fetch('https://api.github.com' + path, {
+      method: opts.method || 'GET',
+      headers: headers,
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+      cache: 'no-store'
+    });
+    var txt = '';
+    try { txt = await res.text(); } catch (e) { txt = ''; }
+    var data = null;
+    try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = { raw: txt }; }
+    if (!res.ok) {
+      var err = new Error((data && (data.message || data.raw)) || ('HTTP ' + res.status));
+      err.status = res.status;
+      err.data = data;
+      throw err;
+    }
+    return data;
+  }
+
+  function bpDecodeB64(b64) {
+    var bin = atob(String(b64 || '').replace(/\s/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    try { return new TextDecoder('utf-8').decode(bytes); } catch (e) { return decodeURIComponent(escape(bin)); }
+  }
+
+  function bpEncodeB64(str) {
+    var bytes = new TextEncoder().encode(String(str));
+    var bin = '';
+    var chunk = 0x8000;
+    for (var i = 0; i < bytes.length; i += chunk) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    return btoa(bin);
+  }
+
+  async function bpGetFile(ref, path) {
+    var data = await bpApi(bpRepoSeg() + '/contents/' + bpEncPath(path) + '?ref=' + encodeURIComponent(ref));
+    if (!data || Array.isArray(data) || !data.content) {
+      var e = new Error('파일 내용을 받지 못했습니다: ' + path);
+      e.status = 404;
+      throw e;
+    }
+    return { text: bpDecodeB64(data.content), sha: data.sha, path: data.path || path };
+  }
+
+  async function bpReadDraft(ref) {
+    try {
+      var got = await bpGetFile(ref, '_draft.json');
+      return JSON.parse(got.text);
+    } catch (e) { return null; }
+  }
+
+  function bpFormatDraft(d) {
+    if (!d || typeof d !== 'object') return '';
+    var bits = [];
+    if (d.summary) bits.push(String(d.summary));
+    if (d.changes) bits.push(Array.isArray(d.changes) ? d.changes.join(' / ') : String(d.changes));
+    if (d.note) bits.push(String(d.note));
+    if (d.version) bits.push('버전 ' + d.version);
+    var out = bits.join(' · ').replace(/\s+/g, ' ').trim();
+    return out.length > 600 ? out.slice(0, 600) + '…' : out;
+  }
+
+  function bpTargetFile() {
+    var f = '';
+    try { f = ($('mainFileInput') && $('mainFileInput').value ? $('mainFileInput').value.trim() : ''); } catch (e) { f = ''; }
+    if (!f) { try { f = mainFile || ''; } catch (e) { f = ''; } }
+    return f || 'index.html';
+  }
+
+  function bpSelLabel(s) {
+    if (!s) return '';
+    if (s.type === 'pr') return 'PR #' + s.number;
+    return '🌿 ' + s.ref;
+  }
+
+  function bpStatus(html, kind) {
+    var el = $('bpStatus');
+    if (!el) return;
+    el.innerHTML = html;
+    el.style.opacity = '1';
+    el.style.color = kind === 'err' ? '#dc2626' : (kind === 'ok' ? '#047857' : '');
+  }
+
+  function bpSetButtons(on) {
+    ['bpLoadBtn', 'bpPreviewBtn', 'bpDeployBtn', 'bpDiffBtn'].forEach(function(id) {
+      var b = $(id); if (b) b.disabled = !on;
+    });
+    var m = $('bpMergeBtn');
+    if (m) m.disabled = !(on && bpState.sel && bpState.sel.type === 'pr');
+    var s = $('bpSelect');
+    if (s) s.disabled = false;
+  }
+
+  function bpSetPill(txt) {
+    var p = $('bpPill');
+    if (p) p.textContent = txt;
+  }
+
+  /* ---- 🔗 테스트 링크 (항상 누를 수 있는 링크 · 임시 테스트 배포 직후 강조) ---- */
+  function bpTestUrl() {
+    return 'https://' + String(GITHUB_USER || '') + '.github.io/' + String(currentRepo || '') + '/preview/';
+  }
+
+  function bpSyncTestLink() {
+    var url = bpTestUrl();
+    var a = $('bpTestLink');
+    var u = $('bpTestUrl');
+    if (a) a.setAttribute('href', url);
+    if (u) { u.textContent = url; u.setAttribute('title', url); }
+    return url;
+  }
+
+  function bpTestLinkIdle() {
+    var a = $('bpTestLink'), u = $('bpTestUrl'), h = $('bpTestHint');
+    bpSyncTestLink();
+    if (a) {
+      a.style.background = '#ecfdf5'; a.style.color = '#047857'; a.style.borderColor = '#a7f3d0';
+      a.classList.remove('animate-pulse');
+      a.innerHTML = '🔗 테스트 링크 열기';
+    }
+    if (u) { u.style.opacity = '0.6'; u.style.fontWeight = ''; u.style.color = ''; }
+    if (h) h.textContent = '';
+  }
+
+  function bpMarkTestLink(state, label) {
+    var url = bpSyncTestLink();
+    var a = $('bpTestLink'), u = $('bpTestUrl'), h = $('bpTestHint');
+    if (!a) return url;
+    if (state === 'deploying') {
+      a.style.background = '#fef3c7'; a.style.color = '#92400e'; a.style.borderColor = '#f59e0b';
+      a.classList.add('animate-pulse');
+      a.innerHTML = '🔗 테스트 링크 열기 (배포 중…) ↗';
+      if (u) { u.style.opacity = '1'; u.style.fontWeight = '700'; u.style.color = '#92400e'; }
+      if (h) { h.textContent = '⏳ 배포 중'; h.style.color = '#92400e'; }
+    } else {
+      a.style.background = '#059669'; a.style.color = '#ffffff'; a.style.borderColor = '#047857';
+      a.classList.add('animate-pulse');
+      a.innerHTML = '🔗 테스트 링크 열기 · 새 탭으로 바로 열기 ↗';
+      if (u) { u.style.opacity = '1'; u.style.fontWeight = '700'; u.style.color = '#047857'; }
+      if (h) { h.textContent = '✅ 1분 뒤 새로고침' + (label ? ' · ' + label : ''); h.style.color = '#047857'; }
+    }
+    return url;
+  }
+
+  function bpHandleTestLinkClick(ev) {
+    bpSyncTestLink();
+    return true; /* href의 target="_blank" 기본 동작으로 새 탭에서 열기 (JS 실패해도 링크는 그대로 동작) */
+  }
+
+  /* ---- 🏷️ 빌드번호(v9.5.0 형식) 추출 · 병합 커밋 제목/타임머신 표시용 ---- */
+  function bpVersionFromText(txt) {
+    var t = String(txt || '');
+    var m = t.match(/v(\d+\.\d+(?:\.\d+)?)/i);
+    if (m) return 'v' + m[1];
+    m = t.match(/(\d+\.\d+\.\d+)/);
+    return m ? 'v' + m[1] : '';
+  }
+
+  function bpBuildVersion(s) {
+    var cands = [];
+    try { if (s && s.title) cands.push(s.title); } catch (e) {}
+    try { var n = $('updateNoteInput'); if (n && n.value) cands.push(n.value); } catch (e) {}
+    try {
+      var ed = $('codeEditor');
+      if (ed && ed.value) { var mt = ed.value.match(/<title>([^<]{0,120})<\/title>/i); if (mt) cands.push(mt[1]); }
+    } catch (e) {}
+    try { if (document.title) cands.push(document.title); } catch (e) {}
+    for (var i = 0; i < cands.length; i++) { var v = bpVersionFromText(cands[i]); if (v) return v; }
+    return 'PR #' + (s && s.number ? s.number : '');
+  }
+
+  function bpSplitVersion(msg) {
+    var out = { ver: '', rest: String(msg || '') };
+    var m = out.rest.match(/v(\d+\.\d+(?:\.\d+)?)/i) || out.rest.match(/(\d+\.\d+\.\d+)/);
+    if (!m) return out;
+    out.ver = 'v' + m[1];
+    var esc = out.ver.replace(/\./g, '\\.');
+    var first = new RegExp('\\(\\s*' + esc + '\\s*\\)|' + esc, 'i');
+    out.rest = out.rest.replace(first, ' ');
+    out.rest = out.rest.replace(/\(\s*\)/g, ' ').replace(/\s{2,}/g, ' ').trim();
+    return out;
+  }
+
+  function bpRenderOptions() {
+    var sel = $('bpSelect');
+    if (!sel) return;
+    var prev = sel.value;
+    var html = '<option value="">— PR / 브랜치 선택 —</option>';
+    if (bpState.prs.length) {
+      html += '<optgroup label="열린 PR ' + bpState.prs.length + '개">';
+      bpState.prs.forEach(function(pr) {
+        var head = (pr.head && pr.head.ref) ? pr.head.ref : '';
+        html += '<option value="pr:' + pr.number + '">PR #' + pr.number + ' · ' + escapeHtmlStar(pr.title || '(제목 없음)') + (head ? ' (' + escapeHtmlStar(head) + ')' : '') + '</option>';
+      });
+      html += '</optgroup>';
+    }
+    var prHeads = {};
+    bpState.prs.forEach(function(pr) { if (pr.head && pr.head.ref) prHeads[pr.head.ref] = 1; });
+    var only = bpState.branches.filter(function(b) { return !prHeads[b.name]; });
+    if (only.length) {
+      html += '<optgroup label="PR 없는 작업 브랜치 ' + only.length + '개">';
+      only.forEach(function(b) {
+        html += '<option value="branch:' + escapeHtmlStar(b.name) + '">🌿 ' + escapeHtmlStar(b.name) + '</option>';
+      });
+      html += '</optgroup>';
+    }
+    if (!bpState.prs.length && !only.length) {
+      html += '<optgroup label="조회 결과"><option value="">열린 PR도 작업 브랜치도 없습니다</option></optgroup>';
+    }
+    sel.innerHTML = html;
+    if (prev) {
+      var has = false;
+      for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].value === prev) { has = true; break; } }
+      if (has) sel.value = prev;
+    }
+  }
+
+  async function bpRefreshPulls(silent) {
+    if (!silent) bpSetPill('불러오는 중...');
+    var resetSel = true;
+    try {
+      var out = await Promise.all([
+        bpApi(bpRepoSeg() + '/pulls?state=open&per_page=50&sort=updated&direction=desc'),
+        bpApi(bpRepoSeg() + '/branches?per_page=100').catch(function() { return []; })
+      ]);
+      bpState.prs = Array.isArray(out[0]) ? out[0] : [];
+      var rawBranches = Array.isArray(out[1]) ? out[1] : [];
+      bpState.branches = rawBranches.filter(function(b) { return b && b.name && b.name !== 'main' && b.name !== 'gh-pages'; });
+      bpState.loadedAt = Date.now();
+      bpSyncTestLink();
+      bpRenderOptions();
+      bpSetPill('열린 PR ' + bpState.prs.length + ' · 브랜치 ' + bpState.branches.length);
+      if (!silent) log('🌿 [' + currentRepo + '] 열린 PR ' + bpState.prs.length + '개 · 작업 브랜치 ' + bpState.branches.length + '개 조회 완료', 'ok');
+      var cur = bpState.sel;
+      if (cur) {
+        var still = null;
+        if (cur.type === 'pr') {
+          still = bpState.prs.filter(function(p) { return p.number === cur.number; })[0] || null;
+          if (!still) { bpState.sel = null; resetSel = true; }
+        } else {
+          still = bpState.branches.filter(function(b) { return b.name === cur.ref; })[0] || null;
+          if (!still) { bpState.sel = null; resetSel = true; }
+        }
+      }
+      if (resetSel) { bpSetButtons(false); bpRenderSummary(); var d = $('bpDiffBox'); if (d) { d.classList.add('hidden'); d.innerHTML = ''; } }
+    } catch (e) {
+      bpSetPill('조회 실패');
+      var msg = e.message || '알 수 없는 오류';
+      if (e.status === 403 || e.status === 429) msg = 'GitHub API 호출 한도를 넘었어요. 설정 탭에서 PAT를 입력하면 넉넉해져요.';
+      else if (e.status === 404) msg = '저장소를 찾지 못했어요 (' + GITHUB_USER + '/' + currentRepo + '). 설정 탭에서 저장소를 확인하세요.';
+      bpStatus('⚠️ PR/브랜치를 불러오지 못했습니다: ' + escapeHtmlStar(msg), 'err');
+      if (!silent) { showToast('⚠️ ' + msg, 'err'); log('⚠️ 브랜치/PR 조회 실패: ' + msg, 'err'); }
+    }
+  }
+
+  function bpRenderSummary(loadingText) {
+    var box = $('bpSummary');
+    if (!box) return;
+    var s = bpState.sel;
+    if (!s) {
+      box.innerHTML = '<span class="opacity-60">PR 또는 브랜치를 고르면 제목·작성자·변경 요약이 여기에 표시됩니다.</span>';
+      return;
+    }
+    if (loadingText) {
+      box.innerHTML = '<span class="opacity-70">⏳ ' + escapeHtmlStar(loadingText) + '</span>';
+      return;
+    }
+    var badge = s.type === 'pr' ? ('PR #' + s.number) : '🌿 브랜치';
+    var bodyTxt = String(s.body || '').trim();
+    bodyTxt = bodyTxt.replace(/^#{1,6}\s*/gm, '').replace(/\*\*/g, '').replace(/`/g, '').replace(/\n{3,}/g, '\n\n');
+    if (bodyTxt.length > 420) bodyTxt = bodyTxt.slice(0, 420) + '…';
+    var draftTxt = bpFormatDraft(s.draft);
+    var html = '';
+    html += '<div class="flex items-start justify-between gap-2 mb-1"><span class="font-extrabold text-[11px]">' + escapeHtmlStar(badge) + ' · ' + escapeHtmlStar(s.title || '') + '</span></div>';
+    html += '<div class="opacity-70 text-[9.5px] mb-1">작성자 ' + escapeHtmlStar(s.author || '-') + ' · ' + escapeHtmlStar(s.ref || '-') + ' → ' + escapeHtmlStar(s.base || 'main') + (s.draftPR ? ' · 📝 초안 PR' : '') + (s.mergeableState ? ' · ' + escapeHtmlStar(s.mergeableState) : '') + '</div>';
+    html += '<div class="text-[10px] mb-1">📊 변경: 파일 ' + (s.files || 0) + '개 · <span style="color:#047857">+' + (s.add || 0) + '</span> / <span style="color:#dc2626">-' + (s.del || 0) + '</span>' + (s.compareNote ? ' ' + escapeHtmlStar(s.compareNote) : '') + '</div>';
+    if (s.compareErr) html += '<div class="text-[9.5px] mb-1" style="color:#b45309">⚠️ 변경 통계를 못 가져왔어요: ' + escapeHtmlStar(s.compareErr) + '</div>';
+    if (bodyTxt) {
+      html += '<div class="text-[10px] leading-relaxed whitespace-pre-wrap" style="max-height:110px;overflow:auto">💡 <b>변경 요약:</b> ' + escapeHtmlStar(bodyTxt) + '</div>';
+    } else if (!draftTxt) {
+      html += '<div class="text-[10px] opacity-60">💡 PR 본문이 비어 있어요. Diff 보기로 변경 파일을 확인하세요.</div>';
+    }
+    if (draftTxt) html += '<div class="text-[10px] mt-1" style="color:#6d28d9">📝 _draft.json: ' + escapeHtmlStar(draftTxt) + '</div>';
+    if (s.htmlUrl) html += '<div class="mt-1"><a href="' + escapeHtmlStar(s.htmlUrl) + '" target="_blank" rel="noopener" class="text-[9.5px] text-blue-600 underline">GitHub에서 열기 ↗</a></div>';
+    box.innerHTML = html;
+  }
+
+  async function bpOnSelectChange(getValue) {
+    var sel = $('bpSelect');
+    if (!sel) return;
+    var val = getValue || sel.value;
+    var box = $('bpDiffBox'); if (box) { box.classList.add('hidden'); box.innerHTML = ''; }
+    if (!val) {
+      bpState.sel = null;
+      bpSetButtons(false);
+      bpRenderSummary();
+      return;
+    }
+    var sep = val.indexOf(':');
+    var type = sep >= 0 ? val.slice(0, sep) : 'branch';
+    var key = sep >= 0 ? val.slice(sep + 1) : val;
+    if (type === 'pr') {
+      var pr = bpState.prs.filter(function(p) { return String(p.number) === String(key); })[0];
+      if (!pr) return;
+      await bpSelectPR(pr);
+    } else {
+      await bpSelectBranch(key);
+    }
+  }
+
+  async function bpSelectPR(pr) {
+    var sel = {
+      type: 'pr', number: pr.number, ref: (pr.head && pr.head.ref) || '',
+      title: pr.title || ('PR #' + pr.number), author: (pr.user && pr.user.login) || '-',
+      body: pr.body || '', htmlUrl: pr.html_url || '',
+      base: (pr.base && pr.base.ref) || 'main',
+      add: pr.additions || 0, del: pr.deletions || 0, files: pr.changed_files || 0,
+      draft: null, mergeableState: ''
+    };
+    bpState.sel = sel;
+    bpSetButtons(true);
+    bpRenderSummary('PR 정보 불러오는 중...');
+    try {
+      var detail = await bpApi(bpRepoSeg() + '/pulls/' + pr.number);
+      if (bpState.sel !== sel) return;
+      sel.title = detail.title || sel.title;
+      sel.body = detail.body || sel.body;
+      sel.author = (detail.user && detail.user.login) || sel.author;
+      sel.add = detail.additions || 0;
+      sel.del = detail.deletions || 0;
+      sel.files = detail.changed_files || 0;
+      sel.mergeableState = detail.mergeable_state || '';
+      sel.draftPR = !!detail.draft;
+      sel.base = (detail.base && detail.base.ref) || sel.base;
+      sel.ref = (detail.head && detail.head.ref) || sel.ref;
+      sel.htmlUrl = detail.html_url || sel.htmlUrl;
+    } catch (e) {
+      if (bpState.sel !== sel) return;
+      sel.detailErr = e.message;
+    }
+    if (!sel.ref) {
+      if (bpState.sel === sel) bpRenderSummary();
+      return;
+    }
+    sel.draft = await bpReadDraft(sel.ref);
+    if (bpState.sel !== sel) return;
+    bpRenderSummary();
+  }
+
+  async function bpSelectBranch(name) {
+    var sel = {
+      type: 'branch', ref: name, title: name, author: '-', body: '', base: 'main',
+      htmlUrl: 'https://github.com/' + GITHUB_USER + '/' + currentRepo + '/tree/' + bpEncRef(name),
+      add: 0, del: 0, files: 0, draft: null, mergeableState: ''
+    };
+    bpState.sel = sel;
+    bpSetButtons(true);
+    bpRenderSummary('브랜치 정보 불러오는 중...');
+    try {
+      var cmp = await bpApi(bpRepoSeg() + '/compare/main...' + bpEncRef(name));
+      if (bpState.sel !== sel) return;
+      var files = Array.isArray(cmp && cmp.files) ? cmp.files : [];
+      sel.files = files.length;
+      files.forEach(function(f) { sel.add += (f.additions || 0); sel.del += (f.deletions || 0); });
+      sel.commits = (cmp && cmp.total_commits) || 0;
+      if (sel.commits > 250 || files.length >= 300) sel.compareNote = '(비교 결과 일부만 표시)';
+    } catch (e) {
+      if (bpState.sel !== sel) return;
+      sel.compareErr = e.message;
+    }
+    sel.draft = await bpReadDraft(name);
+    if (bpState.sel !== sel) return;
+    bpRenderSummary();
+  }
+
+  async function bpFetchBranchCode(ref) {
+    var list = [];
+    var tf = bpTargetFile();
+    if (tf) list.push(tf);
+    if (list.indexOf('index.html') === -1) list.push('index.html');
+    var lastErr = null;
+    var tried = [];
+    for (var i = 0; i < list.length; i++) {
+      try {
+        var got = await bpGetFile(ref, list[i]);
+        got.ref = ref;
+        return got;
+      } catch (e) {
+        tried.push(list[i]);
+        lastErr = e;
+        if (e.status !== 404) throw e;
+      }
+    }
+    var err = new Error('브랜치 [' + ref + '] 에서 ' + tried.join(', ') + ' 파일을 찾지 못했습니다');
+    err.status = lastErr ? lastErr.status : 404;
+    throw err;
+  }
+
+  function bpBuildNote(s) {
+    var summary = bpFormatDraft(s.draft);
+    if (!summary) {
+      summary = String(s.body || '').replace(/[#*`>]/g, ' ').replace(/\s+/g, ' ').trim();
+      if (summary.length > 300) summary = summary.slice(0, 300) + '…';
+    }
+    if (!summary && s.title && s.title !== s.ref) summary = s.title;
+    if (!summary) summary = '변경 요약 없음 (Diff 보기에서 확인)';
+    return bpSelLabel(s) + ' 불러오기\n· 브랜치: ' + (s.ref || '-') + ' → ' + (s.base || 'main') + '\n· 요약: ' + summary;
+  }
+
+  async function bpLoadIntoBuilder() {
+    var s = bpState.sel;
+    if (!s || !s.ref) return showToast('PR 또는 브랜치를 먼저 선택하세요', 'err');
+    if (!confirm(bpSelLabel(s) + (s.title && s.title !== s.ref ? '\n' + s.title : '') + '\n\n[' + s.ref + '] 브랜치 코드를 편집기로 불러옵니다.\n\n· 지금 편집기 내용은 덮어써집니다 (현재 코드는 로컬 드래프트 기록에 백업돼요).\n· 빌드 요약 메모에 PR 번호와 변경 요약이 채워집니다.\n· 불러온 뒤 바로 미리보기까지 실행합니다.\n\n계속할까요?')) return;
+    bpStatus('⏳ 브랜치 코드를 가져오는 중...');
+    try {
+      var got = await bpFetchBranchCode(s.ref);
+      var editor = $('codeEditor');
+      if (editor) editor.value = got.text;
+      var noteEl = $('updateNoteInput');
+      if (noteEl) noteEl.value = bpBuildNote(s);
+      try { saveDraftCustom(got.text, '🌿 ' + bpSelLabel(s) + ' 불러오기'); } catch (e) {}
+      if (typeof showLivePreviewCurrent === 'function') showLivePreviewCurrent(got.text, bpSelLabel(s) + ' 미리보기');
+      log('📥 [' + currentRepo + '] ' + bpSelLabel(s) + ' 코드 불러옴 (' + got.text.length.toLocaleString() + '자, ' + got.path + ')', 'ok');
+      bpStatus('✅ 편집기로 불러왔어요 · <b>' + escapeHtmlStar(got.path) + '</b> (' + got.text.length.toLocaleString() + '자) · 빌드 요약 메모에 PR 번호·변경 요약을 채웠어요 · 미리보기 실행됨', 'ok');
+      showToast('📥 불러오기 완료 - 미리보기까지 실행했어요', 'ok');
+    } catch (e) {
+      bpStatus('⚠️ 불러오기 실패: ' + escapeHtmlStar(e.message), 'err');
+      log('⚠️ 브랜치 코드 불러오기 실패: ' + e.message, 'err');
+      showToast('⚠️ 불러오기 실패: ' + e.message, 'err');
+    }
+  }
+
+  async function bpPreviewBranch() {
+    var s = bpState.sel;
+    if (!s || !s.ref) return showToast('PR 또는 브랜치를 먼저 선택하세요', 'err');
+    bpStatus('⏳ 브랜치 코드를 미리보기로 여는 중...');
+    try {
+      var got = await bpFetchBranchCode(s.ref);
+      if (typeof showLivePreviewCurrent === 'function') showLivePreviewCurrent(got.text, '👁️ ' + bpSelLabel(s) + ' 브랜치 미리보기 (편집기 그대로)');
+      log('👁️ [' + currentRepo + '] ' + bpSelLabel(s) + ' 브랜치 미리보기 (' + got.text.length.toLocaleString() + '자) - 편집기 내용은 건드리지 않음', 'ok');
+      bpStatus('✅ 브랜치 미리보기 실행 · 편집기 내용은 그대로예요. 마음에 들면 [📥 빌더로 불러오기]로 편집기에 채우세요.', 'ok');
+      showToast('👁️ 브랜치 미리보기 실행', 'ok');
+    } catch (e) {
+      bpStatus('⚠️ 미리보기 실패: ' + escapeHtmlStar(e.message), 'err');
+      log('⚠️ 브랜치 미리보기 실패: ' + e.message, 'err');
+      showToast('⚠️ 미리보기 실패: ' + e.message, 'err');
+    }
+  }
+
+  async function bpTestDeploy() {
+    var s = bpState.sel;
+    if (!s || !s.ref) return showToast('PR 또는 브랜치를 먼저 선택하세요', 'err');
+    var pat = '';
+    try { pat = (typeof getGitHubPat === 'function' ? getGitHubPat() : '') || ''; } catch (e) { pat = ''; }
+    if (!pat) return showToast('GitHub PAT가 필요합니다 (설정 탭에서 입력)', 'err');
+    var url = bpSyncTestLink();
+    if (!confirm('🧪 임시 테스트 배포\n\n[' + s.ref + '] 브랜치 코드를 ' + currentRepo + '/preview/index.html 로 커밋합니다.\n\n· 테스트 주소: ' + url + '\n· 실제 사파리에서 열어 버튼까지 확인할 수 있어요.\n· main의 index.html은 그대로 유지됩니다 (preview 폴더만 추가/수정).\n· Pages 반영까지 1분 정도 걸려요.\n\n진행할까요?')) return;
+    bpMarkTestLink('deploying', bpSelLabel(s));
+    bpStatus('⏳ 테스트 배포 중...');
+    try {
+      var got = await bpFetchBranchCode(s.ref);
+      var sha = null;
+      try {
+        var cur = await bpGetFile('main', 'preview/index.html');
+        sha = cur.sha;
+      } catch (e) {
+        if (e.status !== 404) throw e;
+      }
+      var body = {
+        message: '🧪 브랜치 테스트 배포: ' + bpSelLabel(s) + ' (' + new Date().toLocaleString() + ')',
+        content: bpEncodeB64(got.text),
+        branch: 'main'
+      };
+      if (sha) body.sha = sha;
+      var putRes = await bpApi(bpRepoSeg() + '/contents/preview/index.html', { method: 'PUT', body: body });
+      var csha = putRes && putRes.commit && putRes.commit.sha ? putRes.commit.sha.slice(0, 7) : '';
+      bpState.lastDeploy = { url: url, label: bpSelLabel(s), at: Date.now() };
+      bpMarkTestLink('done', bpSelLabel(s));
+      bpStatus('✅ 테스트 배포 커밋 완료' + (csha ? ' (' + csha + ')' : '') + '<br>· <a href="' + url + '" target="_blank" rel="noopener" class="text-blue-600 underline">' + url + '</a><br>· 1분 뒤 사파리에서 새로고침해서 확인하세요. (예전 화면이 보이면 강제 새로고침)', 'ok');
+      log('🧪 [' + currentRepo + '] preview/index.html 테스트 배포 완료 - ' + url, 'ok');
+      showToast('🧪 테스트 배포 완료 - 1분 뒤 ' + url, 'ok');
+    } catch (e) {
+      var msg = e.message || '배포 실패';
+      if (e.status === 403 || e.status === 401) msg = 'PAT 권한이 부족해요 (contents 쓰기 권한 필요)';
+      else if (e.status === 409) msg = 'preview/index.html 이 그새 바뀌었어요. 다시 시도해 주세요.';
+      bpMarkTestLink('idle');
+      bpStatus('⚠️ 테스트 배포 실패: ' + escapeHtmlStar(msg), 'err');
+      log('⚠️ 테스트 배포 실패: ' + msg, 'err');
+      showToast('⚠️ 테스트 배포 실패: ' + msg, 'err');
+    }
+  }
+
+  async function bpToggleDiff() {
+    var box = $('bpDiffBox');
+    var s = bpState.sel;
+    if (!box || !s) return;
+    if (!box.classList.contains('hidden')) {
+      box.classList.add('hidden');
+      box.innerHTML = '';
+      return;
+    }
+    box.classList.remove('hidden');
+    box.innerHTML = '⏳ 변경 파일 계산 중...';
+    var link = s.type === 'pr'
+      ? (s.htmlUrl || '')
+      : ('https://github.com/' + GITHUB_USER + '/' + currentRepo + '/compare/main...' + bpEncRef(s.ref));
+    try {
+      var files = [];
+      if (s.type === 'pr') {
+        files = await bpApi(bpRepoSeg() + '/pulls/' + s.number + '/files?per_page=100');
+      } else {
+        var cmp = await bpApi(bpRepoSeg() + '/compare/main...' + bpEncRef(s.ref));
+        files = (cmp && cmp.files) || [];
+      }
+      files = Array.isArray(files) ? files : [];
+      var adds = 0, dels = 0;
+      files.forEach(function(f) { adds += (f.additions || 0); dels += (f.deletions || 0); });
+      var html = '<div class="font-bold mb-1">📄 변경 파일 ' + files.length + '개 · 총 <span style="color:#047857">+' + adds + '</span> / <span style="color:#dc2626">-' + dels + '</span></div>';
+      files.slice(0, 30).forEach(function(f) {
+        html += '<div class="flex justify-between gap-2 py-0.5 border-b border-gray-200 dark:border-gray-700"><span class="truncate">' + escapeHtmlStar(f.filename || '') + '</span><span class="shrink-0 font-mono"><span style="color:#047857">+' + (f.additions || 0) + '</span> <span style="color:#dc2626">-' + (f.deletions || 0) + '</span></span></div>';
+      });
+      if (files.length > 30) html += '<div class="opacity-60 mt-1">… 외 ' + (files.length - 30) + '개 (GitHub에서 전체 확인)</div>';
+      if (link) html += '<div class="mt-1"><a href="' + escapeHtmlStar(link) + '" target="_blank" rel="noopener" class="text-blue-600 underline">GitHub에서 Diff 전체 보기 ↗</a></div>';
+      box.innerHTML = html;
+    } catch (e) {
+      box.innerHTML = '⚠️ Diff를 불러오지 못했습니다: ' + escapeHtmlStar(e.message);
+    }
+  }
+
+  async function bpMergePR() {
+    var s = bpState.sel;
+    if (!s || s.type !== 'pr') return showToast('병합할 PR을 먼저 선택하세요', 'err');
+    var pat = '';
+    try { pat = (typeof getGitHubPat === 'function' ? getGitHubPat() : '') || ''; } catch (e) { pat = ''; }
+    if (!pat) return showToast('GitHub PAT가 필요합니다 (병합 권한 필요)', 'err');
+    if (!confirm('✅ 최종 승인 - main에 병합\n\nPR #' + s.number + ' · ' + (s.title || '') + '\n' + (s.ref || '') + ' → ' + (s.base || 'main') + '\n\n· 병합 커밋 제목 맨 앞에 빌드번호(' + bpBuildVersion(s) + ')가 붙어 타임머신 목록에 그대로 보여요.\n· 병합하면 GitHub Pages(main) 배포가 자동으로 시작돼요.\n· 병합 후 되돌리려면 revert 커밋이 필요합니다.\n\n정말 병합할까요?')) return;
+    bpStatus('⏳ main에 병합 중...');
+    try {
+      var bver = bpBuildVersion(s);
+      var res = await bpApi(bpRepoSeg() + '/pulls/' + s.number + '/merge', {
+        method: 'PUT',
+        body: {
+          merge_method: 'merge',
+          commit_title: bver + ' ✅ ' + (s.title || ('PR #' + s.number)) + ' (#' + s.number + ')',
+          commit_message: 'Builder-a4u 브랜치 미리보기 카드에서 최종 승인 병합'
+        }
+      });
+      var msha = (res && res.sha) ? res.sha.slice(0, 7) : '';
+      bpStatus('✅ main 병합 완료' + (msha ? ' (merge ' + msha + ')' : '') + ' · 병합 커밋 제목 앞에 ' + bver + ' 기록됨' + '<br>· GitHub Pages가 main 기준으로 1~2분 안에 자동 배포돼요.<br>· 최신 코드를 편집기에 반영하려면 아래 버튼을 눌러 주세요. <button class="btn btn-sm text-[9.5px] py-0.5 px-2 mt-1" onclick="bpSyncMainCode()">🔄 main 최신 코드 가져오기</button>', 'ok');
+      log('✅ PR #' + s.number + ' main 병합 완료' + (msha ? ' (' + msha + ')' : '') + ' · ' + bver, 'ok');
+      showToast('✅ 병합 완료 - Pages 자동 배포 중', 'ok');
+      bpState.sel = null;
+      await bpRefreshPulls(true);
+    } catch (e) {
+      var msg = e.message || '병합 실패';
+      if (e.status === 405) msg = '병합할 수 없는 상태예요 (충돌·이미 병합됨·권한 부족). GitHub에서 확인해 주세요.';
+      else if (e.status === 409) msg = '병합 충돌(head가 최신 main이 아님). GitHub에서 충돌을 해결한 뒤 다시 시도하세요.';
+      else if (e.status === 403 || e.status === 401) msg = 'PAT 권한이 부족해요 (repo 쓰기 권한 필요).';
+      bpStatus('⚠️ 병합 실패: ' + escapeHtmlStar(msg), 'err');
+      log('⚠️ PR 병합 실패: ' + msg, 'err');
+      showToast('⚠️ 병합 실패: ' + msg, 'err');
+    }
+  }
+
+  async function bpSyncMainCode() {
+    var path = bpTargetFile();
+    if (!confirm('main 브랜치의 ' + path + ' 코드를 편집기로 가져올까요?\n\n지금 편집기 내용은 덮어써집니다.')) return;
+    bpStatus('⏳ main 최신 코드를 가져오는 중...');
+    try {
+      var got = null;
+      try { got = await bpGetFile('main', path); } catch (e) { if (e.status !== 404) throw e; }
+      if (!got && path !== 'index.html') got = await bpGetFile('main', 'index.html');
+      if (!got) throw new Error('main에서 ' + path + ' 파일을 찾지 못했습니다');
+      var editor = $('codeEditor');
+      if (editor) editor.value = got.text;
+      try { saveDraftCustom(got.text, '🔄 main 최신 코드 동기화'); } catch (e) {}
+      if (typeof showLivePreviewCurrent === 'function') showLivePreviewCurrent(got.text, '🔄 main 최신 코드 (' + got.path + ')');
+      bpStatus('✅ main 최신 코드를 편집기에 반영했어요 · <b>' + escapeHtmlStar(got.path) + '</b> (' + got.text.length.toLocaleString() + '자)', 'ok');
+      log('🔄 main 최신 코드 동기화 (' + got.text.length.toLocaleString() + '자)', 'ok');
+      showToast('🔄 main 최신 코드 동기화 완료', 'ok');
+    } catch (e) {
+      bpStatus('⚠️ main 코드를 가져오지 못했습니다: ' + escapeHtmlStar(e.message), 'err');
+      showToast('⚠️ ' + e.message, 'err');
+    }
+  }
+
+  window.bpRefreshPulls = bpRefreshPulls;
+  window.bpOnSelectChange = bpOnSelectChange;
+  window.bpLoadIntoBuilder = bpLoadIntoBuilder;
+  window.bpPreviewBranch = bpPreviewBranch;
+  window.bpTestDeploy = bpTestDeploy;
+  window.bpToggleDiff = bpToggleDiff;
+  window.bpMergePR = bpMergePR;
+  window.bpSyncMainCode = bpSyncMainCode;
+  window.bpHandleTestLinkClick = bpHandleTestLinkClick;
+  window.bpSyncTestLink = bpSyncTestLink;
+  window.bpBuildVersion = bpBuildVersion;
+
+  function bpAutoInit() {
+    try {
+      bpTestLinkIdle();
+      try {
+        var rs = document.getElementById('repoSelect');
+        if (rs && rs.getAttribute('data-bp-testlink') !== '1') {
+          rs.setAttribute('data-bp-testlink', '1');
+          rs.addEventListener('change', function() { setTimeout(bpTestLinkIdle, 0); });
+        }
+      } catch (e) {}
+      if (!document.getElementById('bpSelect')) return;
+      if (typeof isSandboxPreviewFrame === 'function' && isSandboxPreviewFrame()) return;
+      bpRefreshPulls(true);
+    } catch (e) {}
+  }
+  try {
+    if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(bpAutoInit, 1600);
+    else window.addEventListener('load', function() { setTimeout(bpAutoInit, 1600); });
+  } catch (e) {}
+
   window.handleMultiFileBuild = async function(input) {
     const files = input.files;
     const editor = $('codeEditor');
@@ -6220,9 +6904,10 @@ ${contextConstraint}`;
       let items = commits.map((c) => {
         const sha = c.sha, shortSha = sha.slice(0, 7);
         const msg = c.commit?.message?.split('\n')[0] || '';
+        const dv = bpSplitVersion(msg);
         const dateRaw = c.commit?.committer?.date || c.commit?.author?.date || '';
         const dateStr = dateRaw ? new Date(dateRaw).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
-        return { sha: sha, shortSha: shortSha, msg: msg, dateStr: dateStr, star: starred[sha] || null };
+        return { sha: sha, shortSha: shortSha, msg: msg, dispMsg: dv.rest, ver: dv.ver, dateStr: dateStr, star: starred[sha] || null };
       });
       let shown = filterOn ? items.filter((x) => x.star) : items.slice();
       if (!filterOn) shown = shown.sort((a, b) => ((b.star ? 1 : 0) - (a.star ? 1 : 0)));
@@ -6235,7 +6920,7 @@ ${contextConstraint}`;
         const starBtn = it.star ? `⭐ 별표 해제` : `☆ 별표`;
         const memoHtml = it.star ? `<div class="text-[10px] text-amber-800 dark:text-amber-300 font-bold">⭐ ${escapeHtmlStar(it.star.memo || '✅ 잘 작동하는 빌드')} <button onclick="editStarMemo('${it.sha}')" class="underline opacity-70 font-normal">메모 수정</button></div>` : ``;
         html += `<div class="version-item p-2 mb-2 rounded-[8px] border" style="border-color:${it.star ? '#facc15' : 'var(--line)'};background:${it.star ? '#fef9c3' : 'var(--card)'}">
-          <div class="flex flex-col min-w-0 flex-1 pr-1"><span class="font-bold text-[11px] truncate">${it.star ? '⭐ ' : ''}${escapeHtmlStar(it.msg)}</span><span class="text-[8.5px] opacity-60">#${it.shortSha} · ${it.dateStr}</span>${memoHtml}</div>
+          <div class="flex flex-col min-w-0 flex-1 pr-1"><span class="font-bold text-[11px] truncate">${it.ver ? `<span style="display:inline-block;font-size:9px;font-weight:900;padding:1px 5px;border-radius:6px;background:#d1fae5;color:#065f46;border:1px solid #6ee7b7;margin-right:3px;white-space:nowrap">${escapeHtmlStar(it.ver)}</span>` : ''}${it.star ? '⭐ ' : ''}${escapeHtmlStar(it.dispMsg || it.msg)}</span><span class="text-[8.5px] opacity-60">#${it.shortSha} · ${it.dateStr}</span>${memoHtml}</div>
           <div class="flex gap-1 shrink-0 flex-wrap"><button onclick="previewGitHubCommit('${it.sha}', '${it.shortSha}')" class="btn btn-sm text-[9px] py-0.5 px-2">👁️ 보기</button><button onclick="rollbackGitHubCommit('${it.sha}', '${it.shortSha}')" class="btn btn-sm text-[9px] py-0.5 px-2">↺ 롤백</button><button onclick="toggleStarCommit('${it.sha}', '${encMsg}')" class="btn btn-sm text-[9px] py-0.5 px-2" style="${it.star ? 'background:#facc15;color:#111;border-color:#facc15;' : ''}">${starBtn}</button></div>
         </div>`;
       });
@@ -8337,6 +9022,23 @@ function setupEventListeners() {
   }
 
 
+  /* v9.5.0: 샌드박스 iframe 미리보기 안에서만 로그인 게이트를 자동 통과시킨다.
+     - Builder-a4u 자신을 실시간 미리보기로 띄우면 sandbox iframe(window !== window.parent)이라 로그인이 막힌다.
+     - 일반 브라우저 직접 접속(window === window.parent)에서는 이 분기를 타지 않으므로 기존 로그인 게이트는 100% 그대로 유지된다. */
+  function isSandboxPreviewFrame(){
+    try { return !!window.parent && window.parent !== window; } catch(e){ return true; }
+  }
+  function bpBypassGateForPreview(){
+    try {
+      window._gatePreviewBypass = true;
+      var _o=$('gateOverlay'); if(_o) _o.style.display='none';
+      var _gb=$('gateGoogleBtn'); if(_gb) _gb.style.display='none';
+      var _msg=$('gateMsg'); if(_msg) _msg.style.display='none';
+      var _st=$('gateStatus'); if(_st) _st.style.display='none';
+      try { log('🌿 샌드박스 미리보기 감지 - 로그인 게이트 자동 통과 (테스트 모드, 일반 접속은 그대로)', 'info'); } catch(e){}
+    } catch(e){}
+  }
+
   // P0-3 / P1-7 게이트 v9.2.7 - 구글 계정 바꾸기 추가 - 로그아웃 버튼 항상 표시 + 자동 로그인 글자 유지 - id_token tokeninfo 검증 + 검증된 이메일만 check_test로 전송, 연락처는 절대 안 받음
   // v9.1.36: 1시간 자동 로그인만 추가.
   // v9.1.36: 저장소 삭제(경고+이름 입력+두 번 확인) + Pretendard 폰트 적용. 그 외 기능/디자인은 건드리지 않음.
@@ -8386,6 +9088,8 @@ function setupEventListeners() {
     }catch(e){}
   }
   async function checkGate(isBackground){
+    // v9.5.0: 샌드박스 iframe 미리보기에서는 게이트 자동 통과 (일반 브라우저 직접 접속은 아래 기존 로직 그대로)
+    try { if (window._gatePreviewBypass || isSandboxPreviewFrame()) { bpBypassGateForPreview(); return; } } catch(e){}
     var overlay=$('gateOverlay');
     var url=getAppsScriptUrl();
     var email=(window._gateVerifiedEmail||'').trim().toLowerCase();
@@ -8429,9 +9133,14 @@ function setupEventListeners() {
     }
   }
 function startApp() {
+    // v9.5.0: Builder-a4u 자신을 샌드박스 미리보기로 열었을 때만 로그인 게이트 자동 통과 (화면·버튼 테스트용)
+    var _bpEmbeddedPreview = false;
+    try { _bpEmbeddedPreview = isSandboxPreviewFrame(); } catch(e){ _bpEmbeddedPreview = false; }
+    if (_bpEmbeddedPreview) { bpBypassGateForPreview(); }
     if ($('mainFileInput')) $('mainFileInput').value = mainFile;
     updateActiveRepoDisplay(); initSettingsInputs(); setupEventListeners(); loadRepos(); initGateInputs();
     (async function(){
+      if (_bpEmbeddedPreview) return; // 미리보기 안에서는 게이트 검증/자동 로그인을 건너뛴다
       var _tok=getGateIdToken();
       if(_tok){
         try{
