@@ -23,7 +23,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.5.2</title>
+  <title>Builder-a4u v9.5.3</title>
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -75,9 +75,9 @@
   <script id="gsi-client-script" src="https://accounts.google.com/gsi/client" async="" defer="" onload="window._gisLoaded=true; if(typeof initGis==='function') initGis();">
   </script>
   
-  <link rel="manifest" href="./manifest.json?v=9.5.2">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.5.2">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.5.2">
+  <link rel="manifest" href="./manifest.json?v=9.5.3">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.5.3">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.5.3">
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=9.1.20">
   
   <style>
@@ -501,7 +501,7 @@ window.__perfToggle = function(){
 <body class="" style="">
 <div id="gateOverlay" style="display: block; position: fixed; inset: 0px; z-index: 9999; background: rgb(255, 255, 255); color: rgb(17, 17, 17); color-scheme: light; padding: 20px; overflow: auto;">
   <!-- BUILD_VERSION: 첫로그인 버전라벨. <title>의 버전에서 자동 동기화됨. 앞으로 버전 올릴 땐 title + 아래 h1만 바꾸면 라벨도 따라감 -->
-  <h2 style="font-size:16px;font-weight:900;">빌더 입장 <span id="gateVersionLabel" style="font-size:11px;font-weight:600;color:#888;">(v9.5.2)</span></h2>
+  <h2 style="font-size:16px;font-weight:900;">빌더 입장 <span id="gateVersionLabel" style="font-size:11px;font-weight:600;color:#888;">(v9.5.3)</span></h2>
   <script>(function(){try{var m=(document.title||"").match(/v\d+\.\d+\.\d+/);var el=document.getElementById("gateVersionLabel");if(m&&el)el.textContent="("+m[0]+")";}catch(e){}})();</script>
   <p id="gateMsg" style="font-size:13px;margin:10px 0;">Google 계정으로 로그인하면, 검증된 이메일로 입장 여부를 확인합니다.</p>
   <div style="display:flex;flex-direction:column;gap:8px;max-width:480px;">
@@ -521,7 +521,7 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.5.2</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.5.3</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
@@ -836,6 +836,9 @@ window.__perfToggle = function(){
       <button onclick="copyMergedImagesToClipboard()" class="btn btn-sm py-1.5 px-2 text-[10.5px] w-full btn-yellow">🖼️ 사진 통합 복사</button>
       <button onclick="saveRepoIdea(event)" class="btn btn-sm py-1.5 px-2 text-[10.5px] w-full col-span-2" style="background:#e9d5ff;color:#581c87;border-color:#d8b4fe">💾 변경사항 수동 저장</button>
       <button onclick="forceRestoreIdeasFromDrive()" class="btn btn-sm py-1.5 px-2 text-[10.5px] w-full col-span-2" style="background:#e0f2fe;color:#0369a1;border-color:#bae6fd">☁️ Drive 백업 강제 복원 (합치기)</button>
+      <!-- v9.5.3: [다음 업데이트 아이디어] → 저장소 IDEAS.md 업로드 (독립 블록, 기존 버튼/기능 유지) -->
+      <button id="uploadIdeasToGitHubBtn" onclick="uploadRepoIdeasToGitHub(event)" class="btn btn-sm py-2 px-2 text-[10.5px] w-full col-span-2 font-bold" style="background:#eef2f7;color:#0f172a;border-color:#cbd5e1">📤 깃허브 올리기 (IDEAS.md)</button>
+      <p id="ideasUploadStatus" class="text-[9.5px] leading-relaxed w-full col-span-2" style="display:none;color:#475569;word-break:break-all;"></p>
     </div>
     <!-- Phase2: One-Click Auto Patch (Track A) -->
     <button id="oneClickPatchBtn" onclick="oneClickAutoPatch()" class="btn btn-emerald w-full py-3 text-[12px] font-black shadow-lg mt-2 animate-pulse" style="background:linear-gradient(135deg,#10b981,#059669)!important;border-color:#047857!important;">
@@ -3397,6 +3400,100 @@ window.downloadCodeAsTextDoc = function(autoMode = false) {
     const checked = currentRepoIdeas.filter(i => i.checked).map(i => '- ' + i.text).join('\n');
     if (!checked) return showToast('복사할 체크된 항목 내용이 없습니다.', 'err');
     try { await navigator.clipboard.writeText(checked); showToast('📋 선택된 아이디어 복사 완료!', 'ok'); } catch (e) {}
+  };
+
+  /* ===== v9.5.3: [다음 업데이트 아이디어] → GitHub 저장소 루트 IDEAS.md 업로드 ===== */
+  function ideasToIdeasMarkdown(items) {
+    const p2 = (n) => String(n).padStart(2, '0');
+    const d = new Date();
+    const stamp = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
+    const lines = [];
+    lines.push('> 마지막 업데이트: ' + stamp + ' (KST) · Builder-a4u v9.5.3 · ' + GITHUB_USER + '/' + currentRepo);
+    lines.push('');
+    items.forEach((it) => {
+      const body = String(it.text || '').replace(/\r/g, '').trim().split('\n').map(l => l.replace(/\s+$/, '')).join('\n  ');
+      lines.push((it.checked ? '- [x] ' : '- [ ] ') + body);
+    });
+    return lines.join('\n') + '\n';
+  }
+
+  window.uploadRepoIdeasToGitHub = async function(ev) {
+    const btn = (ev && (ev.currentTarget || ev.target)) || document.getElementById('uploadIdeasToGitHubBtn');
+    const statusEl = document.getElementById('ideasUploadStatus');
+    const originalHtml = btn ? btn.innerHTML : '';
+    const setStatus = (msg, color) => {
+      if (!statusEl) return;
+      if (!msg) { statusEl.style.display = 'none'; statusEl.textContent = ''; return; }
+      statusEl.style.display = 'block';
+      statusEl.style.color = color || '#475569';
+      statusEl.textContent = msg;
+    };
+
+    const items = (currentRepoIdeas || []).filter(it => it && String(it.text || '').trim());
+    if (!items.length) {
+      setStatus('');
+      return showToast('📤 올릴 [다음 업데이트 아이디어] 내용이 없습니다. 아이디어를 먼저 적어 주세요.', 'err');
+    }
+
+    let pat = '';
+    try { pat = (typeof getGitHubPat === 'function' ? getGitHubPat() : '') || ''; } catch (e) { pat = ''; }
+    if (!pat) {
+      setStatus('');
+      return showToast('📤 GitHub 토큰(PAT)이 필요합니다. 설정 탭에서 토큰을 저장해 주세요.', 'err');
+    }
+
+    const repo = currentRepo;
+    const fileName = 'IDEAS.md';
+    const repoPath = '/repos/' + encodeURIComponent(GITHUB_USER) + '/' + encodeURIComponent(repo);
+    const content = ideasToIdeasMarkdown(items);
+    let b64 = '';
+    try {
+      try { b64 = window.btoa(unescape(encodeURIComponent(content))); } catch (e) {
+        const bytes = new TextEncoder().encode(content); let bin = '';
+        for (let i = 0; i < bytes.byteLength; i += 1024) bin += String.fromCharCode.apply(null, bytes.subarray(i, Math.min(i + 1024, bytes.byteLength)));
+        b64 = window.btoa(bin);
+      }
+    } catch (e) {
+      return showToast('📤 인코딩 실패: ' + e.message, 'err');
+    }
+
+    if (btn) { btn.disabled = true; btn.innerHTML = '⏳ 올리는 중...'; }
+    setStatus('⏳ ' + repo + '/' + fileName + ' 올리는 중...', '#475569');
+    try {
+      let branch = 'main';
+      try {
+        const repoInfo = await bpApi(repoPath);
+        if (repoInfo && repoInfo.default_branch) branch = repoInfo.default_branch;
+      } catch (e) { branch = 'main'; }
+
+      let fileSha = null;
+      try {
+        const info = await bpApi(repoPath + '/contents/' + fileName + '?ref=' + encodeURIComponent(branch));
+        if (info && info.sha) fileSha = info.sha;
+      } catch (e) {
+        if (e.status !== 404) throw e; /* 404 = 아직 파일 없음(새로 생성) */
+      }
+
+      const payload = {
+        message: '📤 IDEAS.md 업데이트 (' + new Date().toLocaleString('ko-KR') + ')',
+        content: b64,
+        branch: branch
+      };
+      if (fileSha) payload.sha = fileSha;
+
+      const putRes = await bpApi(repoPath + '/contents/' + fileName, { method: 'PUT', body: payload });
+      const commitSha = (putRes && putRes.commit && putRes.commit.sha) ? putRes.commit.sha.slice(0, 7) : '';
+      const guide = '피클이나 다른 AI에게 "IDEAS.md 반영해 줘"라고 말하면 됩니다.';
+      setStatus('✅ ' + GITHUB_USER + '/' + repo + '/' + fileName + ' (' + branch + ')' + (commitSha ? ' #' + commitSha : '') + ' 올리기 완료 — ' + guide, '#047857');
+      showToast('📤 ' + repo + '/' + fileName + ' 업로드 완료! — ' + guide, 'ok');
+      log('📤 [' + repo + '] ' + fileName + ' 업로드 완료 (' + branch + (commitSha ? ', #' + commitSha : '') + ')', 'ok');
+    } catch (e) {
+      const m = (e && e.message) || '알 수 없는 오류';
+      setStatus('❌ ' + repo + '/' + fileName + ' 올리기 실패: ' + m, '#dc2626');
+      showToast('📤 올리기 실패: ' + m, 'err');
+    } finally {
+      if (btn) { btn.disabled = false; btn.innerHTML = originalHtml; }
+    }
   };
   
   window.pasteIdeaImageFromClipboard = async function() {
