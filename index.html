@@ -254,7 +254,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.4.5</title>
+  <title>Builder-a4u v9.5.0</title>
   
   <script src="https://cdn.tailwindcss.com">
   // v9.0.42: 대상 폴더 변경 시 실시간 경로 미리보기
@@ -302,9 +302,9 @@
   <!-- 미리보기 화면 캡처용 html2canvas 라이브러리 -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   
-  <link rel="manifest" href="./manifest.json?v=9.4.5">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.4.5">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.4.5">
+  <link rel="manifest" href="./manifest.json?v=9.5.0">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.5.0">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.5.0">
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=9.1.20">
   
   <style>
@@ -729,7 +729,7 @@ window.__perfToggle = function(){
 <body class="" style="">
 <div id="gateOverlay" style="display: block; position: fixed; inset: 0px; z-index: 9999; background: rgb(255, 255, 255); color: rgb(17, 17, 17); color-scheme: light; padding: 20px; overflow: auto;">
   <!-- BUILD_VERSION: 첫로그인 버전라벨. <title>의 버전에서 자동 동기화됨. 앞으로 버전 올릴 땐 title + 아래 h1만 바꾸면 라벨도 따라감 -->
-  <h2 style="font-size:16px;font-weight:900;">빌더 입장 <span id="gateVersionLabel" style="font-size:11px;font-weight:600;color:#888;">(v9.4.5)</span></h2>
+  <h2 style="font-size:16px;font-weight:900;">빌더 입장 <span id="gateVersionLabel" style="font-size:11px;font-weight:600;color:#888;">(v9.5.0)</span></h2>
   <script>(function(){try{var m=(document.title||"").match(/v\d+\.\d+\.\d+/);var el=document.getElementById("gateVersionLabel");if(m&&el)el.textContent="("+m[0]+")";}catch(e){}})();</script>
   <p id="gateMsg" style="font-size:13px;margin:10px 0;">Google 계정으로 로그인하면, 검증된 이메일로 입장 여부를 확인합니다.</p>
   <div style="display:flex;flex-direction:column;gap:8px;max-width:480px;">
@@ -749,7 +749,7 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.4.5</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.5.0</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
@@ -938,7 +938,7 @@ window.__perfToggle = function(){
     </div>
   </div>
   
-  <!-- v9.4.5 NEW: 🌿 작업 브랜치 · 미리보기 후 최종 승인 카드 (기존 타임머신/실시간 미리보기 위에 배치, 기존 기능과 독립 동작) -->
+  <!-- v9.5.0: 🌿 작업 브랜치 · 미리보기 후 최종 승인 카드 (기존 타임머신/실시간 미리보기 위에 배치, 기존 기능과 독립 동작) -->
   <div id="branchPreviewCard" class="card mb-3" style="border:2px solid #10b981">
     <div class="flex justify-between items-center mb-2 flex-wrap gap-1">
       <h2 class="font-bold text-[12px] text-emerald-600 dark:text-emerald-400">🌿 작업 브랜치 · 미리보기 후 최종 승인</h2>
@@ -965,7 +965,7 @@ window.__perfToggle = function(){
       <button id="bpDiffBtn" class="btn btn-sm text-[10px] py-2" style="background:#f1f5f9;color:#334155;border-color:#cbd5e1" onclick="bpToggleDiff()" disabled>📄 Diff 보기</button>
     </div>
 
-    <!-- v9.4.5 NEW: 🔗 테스트 링크 바로 열기 (항상 누를 수 있는 링크 · 배포 직후 강조) -->
+    <!-- v9.5.0 NEW: 🔗 테스트 링크 바로 열기 (항상 누를 수 있는 링크 · 배포 직후 강조) -->
     <div id="bpTestLinkBox" class="mb-1.5">
       <a id="bpTestLink" href="https://apoco211.github.io/builder-a4u/preview/" target="_blank" rel="noopener noreferrer" onclick="return bpHandleTestLinkClick(event)" class="btn btn-sm text-[10px] py-2 w-full flex items-center justify-center gap-1 no-underline font-bold" style="background:#ecfdf5;color:#047857;border-color:#a7f3d0">🔗 테스트 링크 열기</a>
       <div class="flex items-start gap-1 mt-1">
@@ -5451,7 +5451,7 @@ ${contextConstraint}`;
   
 
   /* ============================================================
-     v9.4.5 NEW: 🌿 작업 브랜치 · 미리보기 후 최종 승인 카드
+     v9.5.0: 🌿 작업 브랜치 · 미리보기 후 최종 승인 카드
      - 기존 편집기/맥락복사/스마트 프롬프트/showLivePreviewCurrent/빌드/타임머신 로직은
        그대로 두고, 이 블록에서만 GitHub API를 호출해 브랜치 조회 → 미리보기 →
        임시 테스트 배포 → 최종 승인(병합)을 처리한다.
@@ -5622,6 +5622,40 @@ ${contextConstraint}`;
   function bpHandleTestLinkClick(ev) {
     bpSyncTestLink();
     return true; /* href의 target="_blank" 기본 동작으로 새 탭에서 열기 (JS 실패해도 링크는 그대로 동작) */
+  }
+
+  /* ---- 🏷️ 빌드번호(v9.5.0 형식) 추출 · 병합 커밋 제목/타임머신 표시용 ---- */
+  function bpVersionFromText(txt) {
+    var t = String(txt || '');
+    var m = t.match(/v(\d+\.\d+(?:\.\d+)?)/i);
+    if (m) return 'v' + m[1];
+    m = t.match(/(\d+\.\d+\.\d+)/);
+    return m ? 'v' + m[1] : '';
+  }
+
+  function bpBuildVersion(s) {
+    var cands = [];
+    try { if (s && s.title) cands.push(s.title); } catch (e) {}
+    try { var n = $('updateNoteInput'); if (n && n.value) cands.push(n.value); } catch (e) {}
+    try {
+      var ed = $('codeEditor');
+      if (ed && ed.value) { var mt = ed.value.match(/<title>([^<]{0,120})<\/title>/i); if (mt) cands.push(mt[1]); }
+    } catch (e) {}
+    try { if (document.title) cands.push(document.title); } catch (e) {}
+    for (var i = 0; i < cands.length; i++) { var v = bpVersionFromText(cands[i]); if (v) return v; }
+    return 'PR #' + (s && s.number ? s.number : '');
+  }
+
+  function bpSplitVersion(msg) {
+    var out = { ver: '', rest: String(msg || '') };
+    var m = out.rest.match(/v(\d+\.\d+(?:\.\d+)?)/i) || out.rest.match(/(\d+\.\d+\.\d+)/);
+    if (!m) return out;
+    out.ver = 'v' + m[1];
+    var esc = out.ver.replace(/\./g, '\\.');
+    var first = new RegExp('\\(\\s*' + esc + '\\s*\\)|' + esc, 'i');
+    out.rest = out.rest.replace(first, ' ');
+    out.rest = out.rest.replace(/\(\s*\)/g, ' ').replace(/\s{2,}/g, ' ').trim();
+    return out;
   }
 
   function bpRenderOptions() {
@@ -5976,20 +6010,21 @@ ${contextConstraint}`;
     var pat = '';
     try { pat = (typeof getGitHubPat === 'function' ? getGitHubPat() : '') || ''; } catch (e) { pat = ''; }
     if (!pat) return showToast('GitHub PAT가 필요합니다 (병합 권한 필요)', 'err');
-    if (!confirm('✅ 최종 승인 - main에 병합\n\nPR #' + s.number + ' · ' + (s.title || '') + '\n' + (s.ref || '') + ' → ' + (s.base || 'main') + '\n\n· 병합하면 GitHub Pages(main) 배포가 자동으로 시작돼요.\n· 병합 후 되돌리려면 revert 커밋이 필요합니다.\n\n정말 병합할까요?')) return;
+    if (!confirm('✅ 최종 승인 - main에 병합\n\nPR #' + s.number + ' · ' + (s.title || '') + '\n' + (s.ref || '') + ' → ' + (s.base || 'main') + '\n\n· 병합 커밋 제목 맨 앞에 빌드번호(' + bpBuildVersion(s) + ')가 붙어 타임머신 목록에 그대로 보여요.\n· 병합하면 GitHub Pages(main) 배포가 자동으로 시작돼요.\n· 병합 후 되돌리려면 revert 커밋이 필요합니다.\n\n정말 병합할까요?')) return;
     bpStatus('⏳ main에 병합 중...');
     try {
+      var bver = bpBuildVersion(s);
       var res = await bpApi(bpRepoSeg() + '/pulls/' + s.number + '/merge', {
         method: 'PUT',
         body: {
           merge_method: 'merge',
-          commit_title: '✅ ' + (s.title || ('PR #' + s.number)) + ' (#' + s.number + ')',
+          commit_title: bver + ' ✅ ' + (s.title || ('PR #' + s.number)) + ' (#' + s.number + ')',
           commit_message: 'Builder-a4u 브랜치 미리보기 카드에서 최종 승인 병합'
         }
       });
       var msha = (res && res.sha) ? res.sha.slice(0, 7) : '';
-      bpStatus('✅ main 병합 완료' + (msha ? ' (merge ' + msha + ')' : '') + '<br>· GitHub Pages가 main 기준으로 1~2분 안에 자동 배포돼요.<br>· 최신 코드를 편집기에 반영하려면 아래 버튼을 눌러 주세요. <button class="btn btn-sm text-[9.5px] py-0.5 px-2 mt-1" onclick="bpSyncMainCode()">🔄 main 최신 코드 가져오기</button>', 'ok');
-      log('✅ PR #' + s.number + ' main 병합 완료' + (msha ? ' (' + msha + ')' : ''), 'ok');
+      bpStatus('✅ main 병합 완료' + (msha ? ' (merge ' + msha + ')' : '') + ' · 병합 커밋 제목 앞에 ' + bver + ' 기록됨' + '<br>· GitHub Pages가 main 기준으로 1~2분 안에 자동 배포돼요.<br>· 최신 코드를 편집기에 반영하려면 아래 버튼을 눌러 주세요. <button class="btn btn-sm text-[9.5px] py-0.5 px-2 mt-1" onclick="bpSyncMainCode()">🔄 main 최신 코드 가져오기</button>', 'ok');
+      log('✅ PR #' + s.number + ' main 병합 완료' + (msha ? ' (' + msha + ')' : '') + ' · ' + bver, 'ok');
       showToast('✅ 병합 완료 - Pages 자동 배포 중', 'ok');
       bpState.sel = null;
       await bpRefreshPulls(true);
@@ -6036,6 +6071,7 @@ ${contextConstraint}`;
   window.bpSyncMainCode = bpSyncMainCode;
   window.bpHandleTestLinkClick = bpHandleTestLinkClick;
   window.bpSyncTestLink = bpSyncTestLink;
+  window.bpBuildVersion = bpBuildVersion;
 
   function bpAutoInit() {
     try {
@@ -6868,9 +6904,10 @@ ${contextConstraint}`;
       let items = commits.map((c) => {
         const sha = c.sha, shortSha = sha.slice(0, 7);
         const msg = c.commit?.message?.split('\n')[0] || '';
+        const dv = bpSplitVersion(msg);
         const dateRaw = c.commit?.committer?.date || c.commit?.author?.date || '';
         const dateStr = dateRaw ? new Date(dateRaw).toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
-        return { sha: sha, shortSha: shortSha, msg: msg, dateStr: dateStr, star: starred[sha] || null };
+        return { sha: sha, shortSha: shortSha, msg: msg, dispMsg: dv.rest, ver: dv.ver, dateStr: dateStr, star: starred[sha] || null };
       });
       let shown = filterOn ? items.filter((x) => x.star) : items.slice();
       if (!filterOn) shown = shown.sort((a, b) => ((b.star ? 1 : 0) - (a.star ? 1 : 0)));
@@ -6883,7 +6920,7 @@ ${contextConstraint}`;
         const starBtn = it.star ? `⭐ 별표 해제` : `☆ 별표`;
         const memoHtml = it.star ? `<div class="text-[10px] text-amber-800 dark:text-amber-300 font-bold">⭐ ${escapeHtmlStar(it.star.memo || '✅ 잘 작동하는 빌드')} <button onclick="editStarMemo('${it.sha}')" class="underline opacity-70 font-normal">메모 수정</button></div>` : ``;
         html += `<div class="version-item p-2 mb-2 rounded-[8px] border" style="border-color:${it.star ? '#facc15' : 'var(--line)'};background:${it.star ? '#fef9c3' : 'var(--card)'}">
-          <div class="flex flex-col min-w-0 flex-1 pr-1"><span class="font-bold text-[11px] truncate">${it.star ? '⭐ ' : ''}${escapeHtmlStar(it.msg)}</span><span class="text-[8.5px] opacity-60">#${it.shortSha} · ${it.dateStr}</span>${memoHtml}</div>
+          <div class="flex flex-col min-w-0 flex-1 pr-1"><span class="font-bold text-[11px] truncate">${it.ver ? `<span style="display:inline-block;font-size:9px;font-weight:900;padding:1px 5px;border-radius:6px;background:#d1fae5;color:#065f46;border:1px solid #6ee7b7;margin-right:3px;white-space:nowrap">${escapeHtmlStar(it.ver)}</span>` : ''}${it.star ? '⭐ ' : ''}${escapeHtmlStar(it.dispMsg || it.msg)}</span><span class="text-[8.5px] opacity-60">#${it.shortSha} · ${it.dateStr}</span>${memoHtml}</div>
           <div class="flex gap-1 shrink-0 flex-wrap"><button onclick="previewGitHubCommit('${it.sha}', '${it.shortSha}')" class="btn btn-sm text-[9px] py-0.5 px-2">👁️ 보기</button><button onclick="rollbackGitHubCommit('${it.sha}', '${it.shortSha}')" class="btn btn-sm text-[9px] py-0.5 px-2">↺ 롤백</button><button onclick="toggleStarCommit('${it.sha}', '${encMsg}')" class="btn btn-sm text-[9px] py-0.5 px-2" style="${it.star ? 'background:#facc15;color:#111;border-color:#facc15;' : ''}">${starBtn}</button></div>
         </div>`;
       });
@@ -8985,7 +9022,7 @@ function setupEventListeners() {
   }
 
 
-  /* v9.4.5 NEW: 샌드박스 iframe 미리보기 안에서만 로그인 게이트를 자동 통과시킨다.
+  /* v9.5.0: 샌드박스 iframe 미리보기 안에서만 로그인 게이트를 자동 통과시킨다.
      - Builder-a4u 자신을 실시간 미리보기로 띄우면 sandbox iframe(window !== window.parent)이라 로그인이 막힌다.
      - 일반 브라우저 직접 접속(window === window.parent)에서는 이 분기를 타지 않으므로 기존 로그인 게이트는 100% 그대로 유지된다. */
   function isSandboxPreviewFrame(){
@@ -9051,7 +9088,7 @@ function setupEventListeners() {
     }catch(e){}
   }
   async function checkGate(isBackground){
-    // v9.4.5: 샌드박스 iframe 미리보기에서는 게이트 자동 통과 (일반 브라우저 직접 접속은 아래 기존 로직 그대로)
+    // v9.5.0: 샌드박스 iframe 미리보기에서는 게이트 자동 통과 (일반 브라우저 직접 접속은 아래 기존 로직 그대로)
     try { if (window._gatePreviewBypass || isSandboxPreviewFrame()) { bpBypassGateForPreview(); return; } } catch(e){}
     var overlay=$('gateOverlay');
     var url=getAppsScriptUrl();
@@ -9096,7 +9133,7 @@ function setupEventListeners() {
     }
   }
 function startApp() {
-    // v9.4.5: Builder-a4u 자신을 샌드박스 미리보기로 열었을 때만 로그인 게이트 자동 통과 (화면·버튼 테스트용)
+    // v9.5.0: Builder-a4u 자신을 샌드박스 미리보기로 열었을 때만 로그인 게이트 자동 통과 (화면·버튼 테스트용)
     var _bpEmbeddedPreview = false;
     try { _bpEmbeddedPreview = isSandboxPreviewFrame(); } catch(e){ _bpEmbeddedPreview = false; }
     if (_bpEmbeddedPreview) { bpBypassGateForPreview(); }
