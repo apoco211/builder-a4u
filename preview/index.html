@@ -964,6 +964,15 @@ window.__perfToggle = function(){
       <button id="bpDeployBtn" class="btn btn-sm text-[10px] py-2" style="background:#fef3c7;color:#92400e;border-color:#fde68a" onclick="bpTestDeploy()" disabled>🧪 임시 테스트 배포</button>
       <button id="bpDiffBtn" class="btn btn-sm text-[10px] py-2" style="background:#f1f5f9;color:#334155;border-color:#cbd5e1" onclick="bpToggleDiff()" disabled>📄 Diff 보기</button>
     </div>
+
+    <!-- v9.4.5 NEW: 🔗 테스트 링크 바로 열기 (항상 누를 수 있는 링크 · 배포 직후 강조) -->
+    <div id="bpTestLinkBox" class="mb-1.5">
+      <a id="bpTestLink" href="https://apoco211.github.io/builder-a4u/preview/" target="_blank" rel="noopener noreferrer" onclick="return bpHandleTestLinkClick(event)" class="btn btn-sm text-[10px] py-2 w-full flex items-center justify-center gap-1 no-underline font-bold" style="background:#ecfdf5;color:#047857;border-color:#a7f3d0">🔗 테스트 링크 열기</a>
+      <div class="flex items-start gap-1 mt-1">
+        <span id="bpTestUrl" class="text-[9px] opacity-60 leading-tight break-all" style="flex:1 1 auto;min-width:0">https://apoco211.github.io/builder-a4u/preview/</span>
+        <span id="bpTestHint" class="text-[9px] font-bold shrink-0" style="color:#047857"></span>
+      </div>
+    </div>
     <button id="bpMergeBtn" class="btn btn-sm btn-emerald text-[11px] py-2 w-full font-extrabold" onclick="bpMergePR()" disabled>✅ 최종 승인(병합)</button>
 
     <div id="bpDiffBox" class="hidden mt-1.5 p-2 rounded-lg border bg-gray-50 dark:bg-gray-800/50 text-[10px]" style="border-color:var(--line)"></div>
@@ -5564,6 +5573,57 @@ ${contextConstraint}`;
     if (p) p.textContent = txt;
   }
 
+  /* ---- 🔗 테스트 링크 (항상 누를 수 있는 링크 · 임시 테스트 배포 직후 강조) ---- */
+  function bpTestUrl() {
+    return 'https://' + String(GITHUB_USER || '') + '.github.io/' + String(currentRepo || '') + '/preview/';
+  }
+
+  function bpSyncTestLink() {
+    var url = bpTestUrl();
+    var a = $('bpTestLink');
+    var u = $('bpTestUrl');
+    if (a) a.setAttribute('href', url);
+    if (u) { u.textContent = url; u.setAttribute('title', url); }
+    return url;
+  }
+
+  function bpTestLinkIdle() {
+    var a = $('bpTestLink'), u = $('bpTestUrl'), h = $('bpTestHint');
+    bpSyncTestLink();
+    if (a) {
+      a.style.background = '#ecfdf5'; a.style.color = '#047857'; a.style.borderColor = '#a7f3d0';
+      a.classList.remove('animate-pulse');
+      a.innerHTML = '🔗 테스트 링크 열기';
+    }
+    if (u) { u.style.opacity = '0.6'; u.style.fontWeight = ''; u.style.color = ''; }
+    if (h) h.textContent = '';
+  }
+
+  function bpMarkTestLink(state, label) {
+    var url = bpSyncTestLink();
+    var a = $('bpTestLink'), u = $('bpTestUrl'), h = $('bpTestHint');
+    if (!a) return url;
+    if (state === 'deploying') {
+      a.style.background = '#fef3c7'; a.style.color = '#92400e'; a.style.borderColor = '#f59e0b';
+      a.classList.add('animate-pulse');
+      a.innerHTML = '🔗 테스트 링크 열기 (배포 중…) ↗';
+      if (u) { u.style.opacity = '1'; u.style.fontWeight = '700'; u.style.color = '#92400e'; }
+      if (h) { h.textContent = '⏳ 배포 중'; h.style.color = '#92400e'; }
+    } else {
+      a.style.background = '#059669'; a.style.color = '#ffffff'; a.style.borderColor = '#047857';
+      a.classList.add('animate-pulse');
+      a.innerHTML = '🔗 테스트 링크 열기 · 새 탭으로 바로 열기 ↗';
+      if (u) { u.style.opacity = '1'; u.style.fontWeight = '700'; u.style.color = '#047857'; }
+      if (h) { h.textContent = '✅ 1분 뒤 새로고침' + (label ? ' · ' + label : ''); h.style.color = '#047857'; }
+    }
+    return url;
+  }
+
+  function bpHandleTestLinkClick(ev) {
+    bpSyncTestLink();
+    return true; /* href의 target="_blank" 기본 동작으로 새 탭에서 열기 (JS 실패해도 링크는 그대로 동작) */
+  }
+
   function bpRenderOptions() {
     var sel = $('bpSelect');
     if (!sel) return;
@@ -5610,6 +5670,7 @@ ${contextConstraint}`;
       var rawBranches = Array.isArray(out[1]) ? out[1] : [];
       bpState.branches = rawBranches.filter(function(b) { return b && b.name && b.name !== 'main' && b.name !== 'gh-pages'; });
       bpState.loadedAt = Date.now();
+      bpSyncTestLink();
       bpRenderOptions();
       bpSetPill('열린 PR ' + bpState.prs.length + ' · 브랜치 ' + bpState.branches.length);
       if (!silent) log('🌿 [' + currentRepo + '] 열린 PR ' + bpState.prs.length + '개 · 작업 브랜치 ' + bpState.branches.length + '개 조회 완료', 'ok');
@@ -5835,8 +5896,9 @@ ${contextConstraint}`;
     var pat = '';
     try { pat = (typeof getGitHubPat === 'function' ? getGitHubPat() : '') || ''; } catch (e) { pat = ''; }
     if (!pat) return showToast('GitHub PAT가 필요합니다 (설정 탭에서 입력)', 'err');
-    var url = 'https://' + GITHUB_USER + '.github.io/' + currentRepo + '/preview/';
+    var url = bpSyncTestLink();
     if (!confirm('🧪 임시 테스트 배포\n\n[' + s.ref + '] 브랜치 코드를 ' + currentRepo + '/preview/index.html 로 커밋합니다.\n\n· 테스트 주소: ' + url + '\n· 실제 사파리에서 열어 버튼까지 확인할 수 있어요.\n· main의 index.html은 그대로 유지됩니다 (preview 폴더만 추가/수정).\n· Pages 반영까지 1분 정도 걸려요.\n\n진행할까요?')) return;
+    bpMarkTestLink('deploying', bpSelLabel(s));
     bpStatus('⏳ 테스트 배포 중...');
     try {
       var got = await bpFetchBranchCode(s.ref);
@@ -5855,6 +5917,8 @@ ${contextConstraint}`;
       if (sha) body.sha = sha;
       var putRes = await bpApi(bpRepoSeg() + '/contents/preview/index.html', { method: 'PUT', body: body });
       var csha = putRes && putRes.commit && putRes.commit.sha ? putRes.commit.sha.slice(0, 7) : '';
+      bpState.lastDeploy = { url: url, label: bpSelLabel(s), at: Date.now() };
+      bpMarkTestLink('done', bpSelLabel(s));
       bpStatus('✅ 테스트 배포 커밋 완료' + (csha ? ' (' + csha + ')' : '') + '<br>· <a href="' + url + '" target="_blank" rel="noopener" class="text-blue-600 underline">' + url + '</a><br>· 1분 뒤 사파리에서 새로고침해서 확인하세요. (예전 화면이 보이면 강제 새로고침)', 'ok');
       log('🧪 [' + currentRepo + '] preview/index.html 테스트 배포 완료 - ' + url, 'ok');
       showToast('🧪 테스트 배포 완료 - 1분 뒤 ' + url, 'ok');
@@ -5862,6 +5926,7 @@ ${contextConstraint}`;
       var msg = e.message || '배포 실패';
       if (e.status === 403 || e.status === 401) msg = 'PAT 권한이 부족해요 (contents 쓰기 권한 필요)';
       else if (e.status === 409) msg = 'preview/index.html 이 그새 바뀌었어요. 다시 시도해 주세요.';
+      bpMarkTestLink('idle');
       bpStatus('⚠️ 테스트 배포 실패: ' + escapeHtmlStar(msg), 'err');
       log('⚠️ 테스트 배포 실패: ' + msg, 'err');
       showToast('⚠️ 테스트 배포 실패: ' + msg, 'err');
@@ -5969,9 +6034,19 @@ ${contextConstraint}`;
   window.bpToggleDiff = bpToggleDiff;
   window.bpMergePR = bpMergePR;
   window.bpSyncMainCode = bpSyncMainCode;
+  window.bpHandleTestLinkClick = bpHandleTestLinkClick;
+  window.bpSyncTestLink = bpSyncTestLink;
 
   function bpAutoInit() {
     try {
+      bpTestLinkIdle();
+      try {
+        var rs = document.getElementById('repoSelect');
+        if (rs && rs.getAttribute('data-bp-testlink') !== '1') {
+          rs.setAttribute('data-bp-testlink', '1');
+          rs.addEventListener('change', function() { setTimeout(bpTestLinkIdle, 0); });
+        }
+      } catch (e) {}
       if (!document.getElementById('bpSelect')) return;
       if (typeof isSandboxPreviewFrame === 'function' && isSandboxPreviewFrame()) return;
       bpRefreshPulls(true);
