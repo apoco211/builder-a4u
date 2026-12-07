@@ -254,7 +254,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.4.3</title>
+  <title>Builder-a4u v9.4.4</title>
   
   <script src="https://cdn.tailwindcss.com">
   // v9.0.42: 대상 폴더 변경 시 실시간 경로 미리보기
@@ -302,9 +302,9 @@
   <!-- 미리보기 화면 캡처용 html2canvas 라이브러리 -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   
-  <link rel="manifest" href="./manifest.json?v=9.4.3">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.4.3">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.4.3">
+  <link rel="manifest" href="./manifest.json?v=9.4.4">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.4.4">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.4.4">
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=9.1.20">
   
   <style>
@@ -729,7 +729,7 @@ window.__perfToggle = function(){
 <body class="" style="">
 <div id="gateOverlay" style="display: block; position: fixed; inset: 0px; z-index: 9999; background: rgb(255, 255, 255); color: rgb(17, 17, 17); color-scheme: light; padding: 20px; overflow: auto;">
   <!-- BUILD_VERSION: 첫로그인 버전라벨. <title>의 버전에서 자동 동기화됨. 앞으로 버전 올릴 땐 title + 아래 h1만 바꾸면 라벨도 따라감 -->
-  <h2 style="font-size:16px;font-weight:900;">빌더 입장 <span id="gateVersionLabel" style="font-size:11px;font-weight:600;color:#888;">(v9.4.3)</span></h2>
+  <h2 style="font-size:16px;font-weight:900;">빌더 입장 <span id="gateVersionLabel" style="font-size:11px;font-weight:600;color:#888;">(v9.4.4)</span></h2>
   <script>(function(){try{var m=(document.title||"").match(/v\d+\.\d+\.\d+/);var el=document.getElementById("gateVersionLabel");if(m&&el)el.textContent="("+m[0]+")";}catch(e){}})();</script>
   <p id="gateMsg" style="font-size:13px;margin:10px 0;">Google 계정으로 로그인하면, 검증된 이메일로 입장 여부를 확인합니다.</p>
   <div style="display:flex;flex-direction:column;gap:8px;max-width:480px;">
@@ -749,7 +749,7 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.4.3</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.4.4</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
@@ -793,7 +793,7 @@ window.__perfToggle = function(){
       </div>
       <!-- v9.4.2: PWA 설치법 서브버튼은 그리드 밖에 - 접혀있을 땐 안 보이고, 펼치면 아래에 한 줄로 나옴 -->
       <div id="pwaGuideSubBtns" style="display:none" class="w-full flex gap-1.5"><button onclick="copyPWAInstallGuide('ios')" class="btn btn-sm text-[10px] py-1 px-2 flex-1" style="background:#e0f2fe;color:#0369a1;border-color:#bae6fd">📱 아이폰 설치법 복사</button><button onclick="copyPWAInstallGuide('android')" class="btn btn-sm text-[10px] py-1 px-2 flex-1" style="background:#e0f2fe;color:#075985;border-color:#bae6fd">🤖 안드로이드 설치법 복사</button><button onclick="copyPWAInstallGuide('both')" class="btn btn-sm text-[10px] py-1 px-2 flex-1" style="background:#fef3c7;color:#92400e;border-color:#fde68a">📋 둘 다 복사</button></div>
-      <!-- v9.4.3: 새로고침/깃허브를 메인 그리드에서 빼서 맨아래 흰색 알약으로 따로 배치 -->
+      <!-- v9.4.4: 홈아이콘 안에 SVG 그리기 추가 / v9.4.3: 새로고침/깃허브를 메인 그리드에서 빼서 맨아래 흰색 알약으로 따로 배치 -->
       <div class="w-full flex gap-1.5 mt-1.5"><button id="refreshRepoBtn" class="btn btn-sm text-[10px] py-1.5 px-2 flex-1" style="background:#ffffff;color:#374151;border:1px solid #e5e7eb;border-radius:9999px">🔄 새로고침</button><button id="forceGithubSyncBtn" onclick="forceFetchFromGithub()" class="btn btn-sm text-[10px] py-1.5 px-2 flex-1" style="background:#ffffff;color:#374151;border:1px solid #e5e7eb;border-radius:9999px">📥 GitHub에서 새로 가져오기</button></div>
     </div>
     
@@ -970,7 +970,7 @@ window.__perfToggle = function(){
         <h2 class="font-bold text-[11.5px] text-blue-600 dark:text-blue-400 flex items-center gap-1"><span class="animate-pulse">📡</span> 실시간 빌드 로그</h2>
         <button id="clearLogBtn" class="btn text-[9px] py-0.5 px-2 border-gray-300">지우기</button>
       </div>
-      <div id="logArea" class="log h-[210px] bg-white dark:bg-[#0a0c10] shadow-inner text-[11px]"><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 2:08:44] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 2:08:44] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 2:08:46] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 4:26:31] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 4:26:31] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 4:26:33] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:31:57] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:31:57] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:31:59] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:58:35] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:58:35] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:58:37] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:49:26] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:49:26] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:49:28] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 6:12:21] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 6:12:21] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 6:12:22] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:44:18] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:44:18] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:44:20] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오전 11:00:02] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오전 11:00:02] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 11:36:09] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 11:36:09] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 11:36:11] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:52:09] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:52:09] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:52:11] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:03:10] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:03:10] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:03:12] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 9:43:38] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 9:43:38] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 1:51:53] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 1:51:53] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 1:51:55] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div></div>
+      <div id="logArea" class="log h-[210px] bg-white dark:bg-[#0a0c10] shadow-inner text-[11px]"><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 2:08:44] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 2:08:44] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 2:08:46] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 4:26:31] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 4:26:31] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 4:26:33] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:31:57] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:31:57] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:31:59] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:58:35] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:58:35] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:58:37] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:49:26] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:49:26] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:49:28] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 6:12:21] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 6:12:21] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 6:12:22] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:44:18] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:44:18] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:44:20] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오전 11:00:02] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오전 11:00:02] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 11:36:09] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 11:36:09] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 11:36:11] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:52:09] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:52:09] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:52:11] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:03:10] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:03:10] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:03:12] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 9:43:38] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 9:43:38] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 3:17:49] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 3:17:49] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 3:17:51] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div></div>
     </div>
   </div>
 </div>
@@ -1316,13 +1316,13 @@ window.__perfToggle = function(){
           <div class="flex-1 min-w-0 space-y-1.5">
             <div>
               <label class="text-[10px] font-bold block">이모지</label>
-              <input id="homeIconNewEmoji" class="input text-[14px] py-1.5" value="🏠" maxlength="4" oninput="updateHomeIconNewPreview()" placeholder="예: 🏠">
+              <input id="homeIconNewEmoji" class="input text-[14px] py-1.5" value="🏠" maxlength="4" oninput="clearHomeIconSVG();updateHomeIconNewPreview()" placeholder="예: 🏠">
             </div>
             <div>
               <label class="text-[10px] font-bold block">색상</label>
               <div class="flex gap-1.5 items-center">
-                <input id="homeIconNewColor" type="color" value="#111111" oninput="syncHomeIconColorFromPicker()" class="shrink-0" style="width:36px;height:32px;padding:0;border:none;background:none;">
-                <input id="homeIconNewColorHex" class="input text-[12px] font-mono py-1.5 flex-1" value="#111111" oninput="syncHomeIconColorFromHex()" placeholder="#111111">
+                <input id="homeIconNewColor" type="color" value="#111111" oninput="clearHomeIconSVG();syncHomeIconColorFromPicker()" class="shrink-0" style="width:36px;height:32px;padding:0;border:none;background:none;">
+                <input id="homeIconNewColorHex" class="input text-[12px] font-mono py-1.5 flex-1" value="#111111" oninput="clearHomeIconSVG();syncHomeIconColorFromHex()" placeholder="#111111">
               </div>
             </div>
           </div>
@@ -1337,6 +1337,9 @@ window.__perfToggle = function(){
           <button onclick="recommendHomeIcon()" class="btn btn-sm text-[11px] w-full" style="background:#f3e8ff;color:#6b21a8;border-color:#e9d5ff">🤖 AI 아이콘 추천받기</button>
           <button onclick="replaceHomeIcon()" class="btn btn-sm text-[11px] w-full btn-yellow">✅ 이 아이콘으로 교체하기</button>
         </div>
+        <button type="button" id="homeIconSvgBtn" onclick="generateHomeIconSVG()" class="btn btn-sm text-[11px] w-full mt-1.5" style="background:#fff7ed;color:#9a3412;border-color:#fed7aa">✨ AI가 그려주기 (SVG 이미지 아이콘)</button>
+        <div class="text-[10px] opacity-60 mt-1">이모지가 싫으면 AI가 SVG 그림으로 그려줘요. 처음처럼 3개 중에 골라요. 안 되면 이모지로 돌아가면 돼요.</div>
+        <div id="homeIconSvgCandidates" class="flex gap-1.5 mt-1.5"></div>
         <button onclick="updateAppNameOnly()" class="btn btn-sm text-[11px] w-full mt-1.5" style="background:#e0f2fe;color:#0c4a6e;border-color:#bae6fd">✏️ 이름만 바꾸기 (아이콘은 그대로)</button>
         <div id="homeIconRemakeStatus" class="text-[10px] opacity-70 mt-1.5 leading-relaxed"></div>
         <div class="text-[9.5px] opacity-60 mt-1 leading-relaxed">⚠️ GitHub은 바로 바뀌지만, 아이폰 홈버튼은 기존 것 삭제 → Safari에서 다시 추가해야 새 아이콘으로 보여요.</div>
@@ -1900,7 +1903,7 @@ window.__perfToggle = function(){
 규칙:
 - 여러 곳 수정 시 블록 여러 개 출력
 - SEARCH는 원본에 100% 존재하는 코드만
-- 마지막에 [빌드 넘버: v9.4.3] [요약: ...] 형식 한 줄 추가
+- 마지막에 [빌드 넘버: v9.4.4] [요약: ...] 형식 한 줄 추가
 
 [아이디어 목록]
 ${ideaText}
@@ -6846,6 +6849,7 @@ ${contextConstraint}`;
   };
 
   window.openHomeIconCheckModal = function(){
+    try{ if (typeof clearHomeIconSVG === 'function') clearHomeIconSVG(); }catch(e){}
     if ($('homeIconRepoName')) $('homeIconRepoName').textContent = currentRepo || '-';
     if ($('homeIconIosName')) $('homeIconIosName').textContent = currentRepo || '-';
     if ($('homeIconNewDesc') && !$('homeIconNewDesc').value) $('homeIconNewDesc').placeholder = '앱 설명 (AI 추천용) 예: ' + (currentRepo || '앱');
@@ -6967,10 +6971,100 @@ ${contextConstraint}`;
     const content = document.querySelector('#homeIconCheckModal .drive-modal-content'); if (content) content.scrollTop = 0;
     const modal = $('homeIconCheckModal'); if (modal) modal.scrollTop = 0;
   };
+  window.homeIconSVG = null;
+  window.homeIconSvgCandidates = [];
+  window.homeIconSvgSelectedIdx = 0;
+  window.clearHomeIconSVG = function(){
+    window.homeIconSVG = null; window.homeIconSvgCandidates = []; window.homeIconSvgSelectedIdx = 0;
+    const box = $('homeIconSvgCandidates'); if (box) box.innerHTML = '';
+    const btn = $('homeIconSvgBtn'); if (btn) { btn.disabled = false; btn.textContent = '✨ AI가 그려주기 (SVG 이미지 아이콘)'; }
+    const st = $('homeIconRemakeStatus'); if (st && /SVG|그리는 중|3개/.test(st.textContent || '')) st.textContent = '';
+  };
   window.updateHomeIconNewPreview = function(){
+    const prev = $('homeIconNewPreview'); if (!prev) return;
+    if (window.homeIconSVG) {
+      prev.style.background = 'transparent';
+      prev.innerHTML = '<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:14px">' + window.homeIconSVG + '</div>';
+      return;
+    }
     const emoji = ($('homeIconNewEmoji')?.value || '🏠').trim() || '🏠';
     const color = ($('homeIconNewColorHex')?.value || '#111111').trim() || '#111111';
-    const prev = $('homeIconNewPreview'); if (prev) { prev.style.background = color; prev.textContent = emoji; }
+    prev.style.background = color; prev.innerHTML = ''; prev.textContent = emoji;
+  };
+  window.renderHomeIconSvgCandidates = function(){
+    const box = $('homeIconSvgCandidates'); if (!box) return;
+    const list = Array.isArray(window.homeIconSvgCandidates) ? window.homeIconSvgCandidates : [];
+    if (!list.length) { box.innerHTML = ''; return; }
+    box.innerHTML = list.map(function(c, idx){
+      const isCur = (idx === window.homeIconSvgSelectedIdx);
+      return '<button type="button" onclick="selectHomeIconSvgCandidate(' + idx + ')" class="flex-1 p-1.5 rounded-xl border text-center" style="border-color:' + (isCur ? '#f97316' : 'var(--line)') + ';background:' + c.color + '"><div style="width:36px;height:36px;margin:0 auto;display:flex;align-items:center;justify-content:center">' + c.svg + '</div><div class="text-[9px] opacity-70 mt-1">' + (isCur ? '선택됨' : '후보 ' + (idx + 1)) + '</div></button>';
+    }).join('');
+  };
+  window.selectHomeIconSvgCandidate = function(idx){
+    try{
+      const c = (window.homeIconSvgCandidates || [])[idx]; if (!c || !c.svg) return;
+      window.homeIconSvgSelectedIdx = idx;
+      window.homeIconSVG = c.svg;
+      if (c.color) { if ($('homeIconNewColor')) $('homeIconNewColor').value = c.color; if ($('homeIconNewColorHex')) $('homeIconNewColorHex').value = c.color; }
+      updateHomeIconNewPreview();
+      renderHomeIconSvgCandidates();
+      const st = $('homeIconRemakeStatus'); if (st) st.textContent = '🎨 SVG 후보 ' + (idx + 1) + ' 선택됨. [이 아이콘으로 교체하기]를 누르면 SVG 그림으로 바껴요.';
+    }catch(e){}
+  };
+  window.generateHomeIconSVG = async function(){
+    const desc = ($('homeIconNewDesc')?.value || '').trim() || (currentRepo || '앱');
+    const btn = $('homeIconSvgBtn'); if (btn) { btn.disabled = true; btn.textContent = '🎨 AI가 3개 그리는 중...'; }
+    const status = $('homeIconRemakeStatus'); if (status) status.textContent = 'AI가 색도 내용도 다른 3개를 한 번에 그리는 중... 잠깐만요.';
+    try{
+      const prompt = '너는 앱 아이콘 디자이너다. 아래 기획을 보고 SVG 아이콘 3개를 한 번에 만들어줘.\n앱 기획: ' + desc + '\n\n[무조건 지켜야 할 다름 규칙]\n- 색 3개는 모두 달라야 해. 1개는 파란 계열(#2563eb 같은), 1개는 주황/노랑 계열(#f97316 같은), 1개는 보라/청록 계열(#7c3aed 또는 #0891b2 같은). 같은 초록/같은 색 2번 반복 절대 금지.\n- 내용 3개도 모두 달라야 해. 관점 3개로 나눠: (1) 대상 물건, (2) 혜택/행동, (3) 데이터/알림. 같은 집 모양 3번, 같은 열쇠 3번 반복 절대 금지. 기획에 맞게 바꿔.\n- 각 SVG: viewBox 0 0 512 512, 배경은 둥근 사각형(반경 100) + 위에서 정한 그 아이콘만의 색, 중앙에 플랫 아이콘 1개만, 텍스트/글자 절대 금지, 선 굵고 단순하게.\n\n[출력 형식 - 이 형식만, 설명 절대 붙이지 마]\nCOLOR: #2563eb\nCONCEPT: 집+레이더\n<svg ...>...</svg>\n===NEXT===\nCOLOR: #f97316\nCONCEPT: 열쇠+핀\n<svg ...>...</svg>\n===NEXT===\nCOLOR: #7c3aed\nCONCEPT: 건물+종\n<svg ...>...</svg>';
+      const res = await callGeminiAPI(prompt, 0.9, false);
+      let text = (typeof res === 'string') ? res : (res && res.text ? res.text : '');
+      text = String(text || '').replace(/```[a-z]*\n?/gi, '').replace(/```/g, '').trim();
+      let chunks = text.split(/===NEXT===/i).map(function(s){ return s.trim(); }).filter(Boolean);
+      if (chunks.length < 3) {
+        const svgs = text.match(/<svg[\s\S]*?<\/svg>/gi) || [];
+        if (svgs.length >= 1) {
+          chunks = svgs.map(function(s, i){
+            const cm = text.match(/COLOR:\s*(#[0-9a-fA-F]{6})/gi) || [];
+            const col = cm[i] ? (cm[i].match(/#[0-9a-fA-F]{6}/)[0]) : '';
+            return (col ? 'COLOR: ' + col + '\n' : '') + s;
+          });
+        }
+      }
+      if (chunks.length === 0) throw new Error('SVG가 안 왔어요');
+      const palette = ['#2563eb', '#f97316', '#7c3aed'];
+      const parsed = [];
+      const usedColors = new Set();
+      for (let i = 0; i < Math.min(3, chunks.length); i++) {
+        const ch = chunks[i];
+        const svgM = ch.match(/<svg[\s\S]*?<\/svg>/i);
+        if (!svgM) continue;
+        let svg = svgM[0].replace(/<script[\s\S]*?<\/script>/gi, '').trim();
+        if (svg.indexOf('width=') === -1) svg = svg.replace('<svg', '<svg width="100%" height="100%"');
+        let colM = ch.match(/COLOR:\s*(#[0-9a-fA-F]{6})/i);
+        let color = colM ? colM[1] : palette[i];
+        if (usedColors.has(color.toLowerCase())) {
+          const alt = palette.find(function(c){ return !usedColors.has(c.toLowerCase()); }) || palette[(i + 1) % 3];
+          color = alt;
+        }
+        usedColors.add(color.toLowerCase());
+        parsed.push({ color: color, emoji: '🎨', svg: svg });
+      }
+      if (parsed.length < 2) throw new Error('3개 중 ' + parsed.length + '개만 왔어요. 다시 눌러주세요.');
+      window.homeIconSvgCandidates = parsed;
+      window.homeIconSvgSelectedIdx = 0;
+      window.homeIconSVG = parsed[0].svg;
+      if (parsed[0].color) { if ($('homeIconNewColor')) $('homeIconNewColor').value = parsed[0].color; if ($('homeIconNewColorHex')) $('homeIconNewColorHex').value = parsed[0].color; }
+      updateHomeIconNewPreview();
+      renderHomeIconSvgCandidates();
+      if (status) status.textContent = '3개 다 왔어요! 원하는 걸 터치해서 고르고 [이 아이콘으로 교체하기]를 눌러주세요.';
+      showToast('🎨 3개 다르게 그렸어요!', 'ok');
+    }catch(e){
+      if (status) status.textContent = '❌ SVG 그리기 실패: ' + e.message + ' (이모지로 돌아가면 돼요)';
+      showToast('SVG 그리기 실패: ' + e.message + ' - 이모지로 해주세요.', 'err');
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '✨ AI가 그려주기 (SVG 이미지 아이콘)'; }
+    }
   };
   window.syncHomeIconColorFromPicker = function(){
     const c = $('homeIconNewColor')?.value; if (c && $('homeIconNewColorHex')) $('homeIconNewColorHex').value = c;
@@ -6992,6 +7086,7 @@ ${contextConstraint}`;
       if (res && typeof res === 'object' && res.emoji) data = res;
       else if (typeof res === 'string') { const m = res.match(/\{[^}]*\}/); if (m) { try{ data = JSON.parse(m[0]); }catch(e){} } }
       if (!data || !data.emoji) throw new Error('AI 응답 형식이 올바르지 않음');
+      try{ if (typeof clearHomeIconSVG === 'function') clearHomeIconSVG(); }catch(e){}
       if ($('homeIconNewEmoji')) $('homeIconNewEmoji').value = data.emoji;
       if (data.color) { if ($('homeIconNewColor')) $('homeIconNewColor').value = data.color; if ($('homeIconNewColorHex')) $('homeIconNewColorHex').value = data.color; }
       updateHomeIconNewPreview();
@@ -7004,26 +7099,32 @@ ${contextConstraint}`;
   };
   window.replaceHomeIcon = async function(){
     // v9.1.1: 검증 먼저 -> 통과 후에만 버튼 잠금 (검증 실패 때 버튼이 영원히 잠기는 버그 방지)
+    // v9.4.4: SVG 있으면 SVG로, 없으면 이모지로. setupPWA가 전역 aiIconSVG도 보니까, 이모지일 때 묵은 SVG가 새지 않게 저장/복원.
     const emoji = ($('homeIconNewEmoji')?.value || '').trim();
     const color = ($('homeIconNewColorHex')?.value || '').trim();
     const appName = ($('homeIconNewAppName')?.value || '').trim() || (currentRepo || '');
-    if (!emoji) return showToast('이모지를 입력해 주세요.', 'err');
+    const hasSvg = !!window.homeIconSVG;
+    if (!hasSvg && !emoji) return showToast('이모지를 입력해 주세요.', 'err');
     if (!/^#[0-9a-fA-F]{6}$/.test(color)) return showToast('색상은 #RRGGBB 형태로 입력해 주세요. (예: #f59e0b)', 'err');
-    if (!confirm('[' + (currentRepo || '') + '] 아이콘을 ' + emoji + ' ' + color + ', 앱 이름을 [' + appName + '] (으)로 교체할까요?\n아이콘 + 앱 이름이 바뀝니다.')) return;
+    if (!confirm('[' + (currentRepo || '') + '] 아이콘을 ' + (hasSvg ? 'SVG 그림' : emoji) + ' ' + color + ', 앱 이름을 [' + appName + '] (으)로 교체할까요?\n아이콘 + 앱 이름이 바뀝니다.')) return;
     const btnEl = document.querySelector('button[onclick="replaceHomeIcon()"]');
     if (btnEl && btnEl.disabled) return;
     if (btnEl) { btnEl.disabled = true; btnEl.textContent = '⏳ 교체 중...'; }
     const status = $('homeIconRemakeStatus'); if (status) status.textContent = '🔄 GitHub에 새 아이콘 푸시 중...';
     window._skipPwaConfirmOnce = true;
+    const _savedAiSvg = window.aiIconSVG;
+    const _savedAiOpts = window.aiIconOptions;
     try{
-      await setupPWA(null, { color: color, emoji: emoji, appName: appName });
+      if (hasSvg) { window.aiIconSVG = window.homeIconSVG; window.aiIconOptions = { color: color, emoji: '🎨', svg: window.homeIconSVG }; }
+      else { window.aiIconSVG = null; window.aiIconOptions = { color: color, emoji: emoji, svg: null }; }
+      await setupPWA(null, { color: color, emoji: emoji, appName: appName, svg: hasSvg ? window.homeIconSVG : null });
       if (status) status.textContent = '✅ 교체 완료! 앱 이름 [' + appName + '] + 새 아이콘 확인해 보세요. 아이폰 홈버튼은 기존 것 삭제 후 다시 추가해야 이름·아이콘이 같이 바뀝니다.';
       try{ checkHomeIcon(); }catch(e){}
       scrollHomeIconToTop();
     }catch(e){
       if (status) status.textContent = '❌ 교체 실패: ' + e.message;
       showToast('교체 실패: ' + e.message, 'err');
-    } finally { window._skipPwaConfirmOnce = false; if (btnEl) { btnEl.disabled = false; btnEl.textContent = '✅ 이 아이콘으로 교체하기'; } }
+    } finally { window.aiIconSVG = _savedAiSvg; window.aiIconOptions = _savedAiOpts; window._skipPwaConfirmOnce = false; if (btnEl) { btnEl.disabled = false; btnEl.textContent = '✅ 이 아이콘으로 교체하기'; } }
   };
 
   /* v9.1.5 NEW: 이름만 바꾸기 - 아이콘 파일은 건드리지 않고 <title> + apple-mobile-web-app-title + manifest name만 변경 */
