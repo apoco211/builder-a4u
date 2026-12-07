@@ -5783,14 +5783,15 @@ ${contextConstraint}`;
       summary = String(s.body || '').replace(/[#*`>]/g, ' ').replace(/\s+/g, ' ').trim();
       if (summary.length > 300) summary = summary.slice(0, 300) + '…';
     }
-    if (!summary) summary = s.title || '';
-    return '🌿 ' + bpSelLabel(s) + ' 불러오기\n· 브랜치: ' + (s.ref || '-') + ' → ' + (s.base || 'main') + '\n· 요약: ' + summary;
+    if (!summary && s.title && s.title !== s.ref) summary = s.title;
+    if (!summary) summary = '변경 요약 없음 (Diff 보기에서 확인)';
+    return bpSelLabel(s) + ' 불러오기\n· 브랜치: ' + (s.ref || '-') + ' → ' + (s.base || 'main') + '\n· 요약: ' + summary;
   }
 
   async function bpLoadIntoBuilder() {
     var s = bpState.sel;
     if (!s || !s.ref) return showToast('PR 또는 브랜치를 먼저 선택하세요', 'err');
-    if (!confirm('🌿 ' + (s.title || s.ref) + '\n\n[' + s.ref + '] 브랜치 코드를 편집기로 불러옵니다.\n\n· 지금 편집기 내용은 덮어써집니다 (현재 코드는 로컬 드래프트 기록에 백업돼요).\n· 빌드 요약 메모에 PR 번호와 변경 요약이 채워집니다.\n· 불러온 뒤 바로 미리보기까지 실행합니다.\n\n계속할까요?')) return;
+    if (!confirm(bpSelLabel(s) + (s.title && s.title !== s.ref ? '\n' + s.title : '') + '\n\n[' + s.ref + '] 브랜치 코드를 편집기로 불러옵니다.\n\n· 지금 편집기 내용은 덮어써집니다 (현재 코드는 로컬 드래프트 기록에 백업돼요).\n· 빌드 요약 메모에 PR 번호와 변경 요약이 채워집니다.\n· 불러온 뒤 바로 미리보기까지 실행합니다.\n\n계속할까요?')) return;
     bpStatus('⏳ 브랜치 코드를 가져오는 중...');
     try {
       var got = await bpFetchBranchCode(s.ref);
@@ -5799,7 +5800,7 @@ ${contextConstraint}`;
       var noteEl = $('updateNoteInput');
       if (noteEl) noteEl.value = bpBuildNote(s);
       try { saveDraftCustom(got.text, '🌿 ' + bpSelLabel(s) + ' 불러오기'); } catch (e) {}
-      if (typeof showLivePreviewCurrent === 'function') showLivePreviewCurrent(got.text, '🌿 ' + bpSelLabel(s) + ' 미리보기');
+      if (typeof showLivePreviewCurrent === 'function') showLivePreviewCurrent(got.text, bpSelLabel(s) + ' 미리보기');
       log('📥 [' + currentRepo + '] ' + bpSelLabel(s) + ' 코드 불러옴 (' + got.text.length.toLocaleString() + '자, ' + got.path + ')', 'ok');
       bpStatus('✅ 편집기로 불러왔어요 · <b>' + escapeHtmlStar(got.path) + '</b> (' + got.text.length.toLocaleString() + '자) · 빌드 요약 메모에 PR 번호·변경 요약을 채웠어요 · 미리보기 실행됨', 'ok');
       showToast('📥 불러오기 완료 - 미리보기까지 실행했어요', 'ok');
