@@ -23,7 +23,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.5.1</title>
+  <title>Builder-a4u v9.5.2</title>
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -75,9 +75,9 @@
   <script id="gsi-client-script" src="https://accounts.google.com/gsi/client" async="" defer="" onload="window._gisLoaded=true; if(typeof initGis==='function') initGis();">
   </script>
   
-  <link rel="manifest" href="./manifest.json?v=9.5.1">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.5.1">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.5.1">
+  <link rel="manifest" href="./manifest.json?v=9.5.2">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.5.2">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.5.2">
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=9.1.20">
   
   <style>
@@ -501,7 +501,7 @@ window.__perfToggle = function(){
 <body class="" style="">
 <div id="gateOverlay" style="display: block; position: fixed; inset: 0px; z-index: 9999; background: rgb(255, 255, 255); color: rgb(17, 17, 17); color-scheme: light; padding: 20px; overflow: auto;">
   <!-- BUILD_VERSION: 첫로그인 버전라벨. <title>의 버전에서 자동 동기화됨. 앞으로 버전 올릴 땐 title + 아래 h1만 바꾸면 라벨도 따라감 -->
-  <h2 style="font-size:16px;font-weight:900;">빌더 입장 <span id="gateVersionLabel" style="font-size:11px;font-weight:600;color:#888;">(v9.5.1)</span></h2>
+  <h2 style="font-size:16px;font-weight:900;">빌더 입장 <span id="gateVersionLabel" style="font-size:11px;font-weight:600;color:#888;">(v9.5.2)</span></h2>
   <script>(function(){try{var m=(document.title||"").match(/v\d+\.\d+\.\d+/);var el=document.getElementById("gateVersionLabel");if(m&&el)el.textContent="("+m[0]+")";}catch(e){}})();</script>
   <p id="gateMsg" style="font-size:13px;margin:10px 0;">Google 계정으로 로그인하면, 검증된 이메일로 입장 여부를 확인합니다.</p>
   <div style="display:flex;flex-direction:column;gap:8px;max-width:480px;">
@@ -521,7 +521,7 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.5.1</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.5.2</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
@@ -5215,7 +5215,7 @@ ${contextConstraint}`;
        그대로 두고, 이 블록에서만 GitHub API를 호출해 브랜치 조회 → 미리보기 →
        임시 테스트 배포 → 최종 승인(병합)을 처리한다.
      ============================================================ */
-  var bpState = { prs: [], branches: [], sel: null, loadedAt: 0 };
+  var bpState = { prs: [], branches: [], sel: null, loadedAt: 0, hiddenMerged: 0 };  /* v9.5.2: hiddenMerged = 이미 합쳐져서 목록에서 숨긴 브랜치 수 */
 
   function bpRepoSeg() { return '/repos/' + encodeURIComponent(GITHUB_USER) + '/' + encodeURIComponent(currentRepo); }
 
@@ -5276,6 +5276,45 @@ ${contextConstraint}`;
       throw e;
     }
     return { text: bpDecodeB64(data.content), sha: data.sha, path: data.path || path };
+  }
+
+  /* ---- v9.5.2: 병합된 작업 브랜치 자동 삭제 · 이미 합쳐진 브랜치 숨기기 ---- */
+  async function bpDeleteBranch(name) {
+    var enc = encodeURIComponent(name);
+    try {
+      await bpApi(bpRepoSeg() + '/git/refs/heads/' + enc, { method: 'DELETE' });
+      return true;
+    } catch (e) {
+      // 이름에 '/'가 들어간 브랜치는 %2F 인코딩이 안 받는 경우가 있어 한 번 더 시도
+      if (String(name).indexOf('/') === -1) throw e;
+      await bpApi(bpRepoSeg() + '/git/refs/heads/' + bpEncRef(name), { method: 'DELETE' });
+      return true;
+    }
+  }
+
+  // 병합 완료된 PR(head.ref) 모으기 — 최근 닫힌 PR 30개 중 merged_at이 있는 것
+  async function bpMergedHeadRefs() {
+    var heads = {};
+    try {
+      var closed = await bpApi(bpRepoSeg() + '/pulls?state=closed&per_page=30&sort=updated&direction=desc');
+      (Array.isArray(closed) ? closed : []).forEach(function(pr) {
+        if (pr && pr.merged_at && pr.head && pr.head.ref) heads[pr.head.ref] = pr.number;
+      });
+    } catch (e) {}
+    return heads;
+  }
+
+  // PR 기록에 없어도 compare main...branch의 ahead_by === 0 이면 브랜치에 main에 없는 커밋이 없다 = 이미 합쳐진 브랜치
+  async function bpMarkFullyMerged(list, heads) {
+    var targets = (Array.isArray(list) ? list : []).filter(function(b) { return b && b.name && !heads[b.name]; }).slice(0, 10);
+    if (!targets.length) return heads;
+    await Promise.all(targets.map(async function(b) {
+      try {
+        var cmp = await bpApi(bpRepoSeg() + '/compare/main...' + bpEncRef(b.name));
+        if (cmp && typeof cmp.ahead_by === 'number' && cmp.ahead_by === 0) heads[b.name] = 1;
+      } catch (e) {}
+    }));
+    return heads;
   }
 
   async function bpReadDraft(ref) {
@@ -5441,7 +5480,8 @@ ${contextConstraint}`;
       html += '</optgroup>';
     }
     if (!bpState.prs.length && !only.length) {
-      html += '<optgroup label="조회 결과"><option value="">열린 PR도 작업 브랜치도 없습니다</option></optgroup>';
+      var emptyTxt = bpState.hiddenMerged ? ('이미 병합돼 숨긴 브랜치 ' + bpState.hiddenMerged + '개뿐입니다') : '열린 PR도 작업 브랜치도 없습니다';
+      html += '<optgroup label="조회 결과"><option value="">' + emptyTxt + '</option></optgroup>';
     }
     sel.innerHTML = html;
     if (prev) {
@@ -5461,12 +5501,19 @@ ${contextConstraint}`;
       ]);
       bpState.prs = Array.isArray(out[0]) ? out[0] : [];
       var rawBranches = Array.isArray(out[1]) ? out[1] : [];
-      bpState.branches = rawBranches.filter(function(b) { return b && b.name && b.name !== 'main' && b.name !== 'gh-pages'; });
+      var branchList = rawBranches.filter(function(b) { return b && b.name && b.name !== 'main' && b.name !== 'gh-pages'; });
+      // v9.5.2: 이미 main에 병합된 브랜치는 드롭다운에서 숨긴다 (병합 완료 PR head.ref → 없으면 compare로 확인)
+      var mergedHeads = {};
+      try { mergedHeads = await bpMergedHeadRefs(); } catch (e) { mergedHeads = {}; }
+      try { await bpMarkFullyMerged(branchList, mergedHeads); } catch (e) {}
+      bpState.branches = branchList.filter(function(b) { return !mergedHeads[b.name]; });
+      bpState.hiddenMerged = branchList.length - bpState.branches.length;
       bpState.loadedAt = Date.now();
       bpSyncTestLink();
       bpRenderOptions();
-      bpSetPill('열린 PR ' + bpState.prs.length + ' · 브랜치 ' + bpState.branches.length);
-      if (!silent) log('🌿 [' + currentRepo + '] 열린 PR ' + bpState.prs.length + '개 · 작업 브랜치 ' + bpState.branches.length + '개 조회 완료', 'ok');
+      var mergedTail = bpState.hiddenMerged ? ' (병합 완료 ' + bpState.hiddenMerged + '개 숨김)' : '';
+      bpSetPill('열린 PR ' + bpState.prs.length + ' · 브랜치 ' + bpState.branches.length + mergedTail);
+      if (!silent) log('🌿 [' + currentRepo + '] 열린 PR ' + bpState.prs.length + '개 · 작업 브랜치 ' + bpState.branches.length + '개 조회 완료' + mergedTail, 'ok');
       var cur = bpState.sel;
       if (cur) {
         var still = null;
@@ -5769,7 +5816,7 @@ ${contextConstraint}`;
     var pat = '';
     try { pat = (typeof getGitHubPat === 'function' ? getGitHubPat() : '') || ''; } catch (e) { pat = ''; }
     if (!pat) return showToast('GitHub PAT가 필요합니다 (병합 권한 필요)', 'err');
-    if (!confirm('✅ 최종 승인 - main에 병합\n\nPR #' + s.number + ' · ' + (s.title || '') + '\n' + (s.ref || '') + ' → ' + (s.base || 'main') + '\n\n· 병합 커밋 제목 맨 앞에 빌드번호(' + bpBuildVersion(s) + ')가 붙어 타임머신 목록에 그대로 보여요.\n· 병합하면 GitHub Pages(main) 배포가 자동으로 시작돼요.\n· 병합 후 되돌리려면 revert 커밋이 필요합니다.\n\n정말 병합할까요?')) return;
+    if (!confirm('✅ 최종 승인 - main에 병합\n\nPR #' + s.number + ' · ' + (s.title || '') + '\n' + (s.ref || '') + ' → ' + (s.base || 'main') + '\n\n· 병합 커밋 제목 맨 앞에 빌드번호(' + bpBuildVersion(s) + ')가 붙어 타임머신 목록에 그대로 보여요.\n· 병합하면 GitHub Pages(main) 배포가 자동으로 시작돼요.\n· 병합 후 되돌리려면 revert 커밋이 필요합니다.\n· 병합이 끝나면 이 작업 브랜치(' + (s.ref || '') + ')는 원격에서 자동 삭제돼요.\n\n정말 병합할까요?')) return;
     bpStatus('⏳ main에 병합 중...');
     try {
       var bver = bpBuildVersion(s);
@@ -5785,7 +5832,20 @@ ${contextConstraint}`;
         }
       });
       var msha = (res && res.sha) ? res.sha.slice(0, 7) : '';
-      bpStatus('✅ main 병합 완료' + (msha ? ' (merge ' + msha + ')' : '') + ' · 병합 커밋 제목 앞에 ' + bver + ' 기록됨' + '<br>· GitHub Pages가 main 기준으로 1~2분 안에 자동 배포돼요.<br>· 최신 코드를 편집기에 반영하려면 아래 버튼을 눌러 주세요. <button class="btn btn-sm text-[9.5px] py-0.5 px-2 mt-1" onclick="bpSyncMainCode()">🔄 main 최신 코드 가져오기</button>', 'ok');
+      // v9.5.2: 병합 성공 후 이미 합쳐진 작업 브랜치를 원격에서 자동 삭제 (권한 부족·보호 브랜치로 실패해도 병합 성공 흐름은 막지 않음)
+      var headBranch = String((s && s.ref) || '').trim();
+      var cleanNote = '';
+      if (headBranch && headBranch !== 'main' && headBranch !== 'gh-pages') {
+        try {
+          await bpDeleteBranch(headBranch);
+          cleanNote = ' · 🌿 병합된 브랜치 자동 삭제 (' + escapeHtmlStar(headBranch) + ')';
+          log('🧹 PR #' + s.number + ' 병합 후 작업 브랜치 삭제 완료: ' + headBranch, 'ok');
+        } catch (e) {
+          cleanNote = ' · ⚠️ 브랜치 자동 삭제는 건너뜀 (' + escapeHtmlStar(e.message || '권한 부족·보호 브랜치') + ')';
+          log('⚠️ 병합 후 브랜치 삭제 실패 (병합은 완료됨): ' + headBranch + ' - ' + (e.message || ''), 'warn');
+        }
+      }
+      bpStatus('✅ main 병합 완료' + (msha ? ' (merge ' + msha + ')' : '') + ' · 병합 커밋 제목 앞에 ' + bver + ' 기록됨' + cleanNote + '<br>· GitHub Pages가 main 기준으로 1~2분 안에 자동 배포돼요.<br>· 최신 코드를 편집기에 반영하려면 아래 버튼을 눌러 주세요. <button class="btn btn-sm text-[9.5px] py-0.5 px-2 mt-1" onclick="bpSyncMainCode()">🔄 main 최신 코드 가져오기</button>', 'ok');
       log('✅ PR #' + s.number + ' main 병합 완료' + (msha ? ' (' + msha + ')' : '') + ' · ' + bver, 'ok');
       showToast('✅ 병합 완료 - Pages 자동 배포 중', 'ok');
       bpState.sel = null;
