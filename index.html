@@ -254,7 +254,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.3.9</title>
+  <title>Builder-a4u v9.4.1</title>
   
   <script src="https://cdn.tailwindcss.com">
   // v9.0.42: 대상 폴더 변경 시 실시간 경로 미리보기
@@ -302,9 +302,9 @@
   <!-- 미리보기 화면 캡처용 html2canvas 라이브러리 -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   
-  <link rel="manifest" href="./manifest.json?v=9.3.9">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.3.9">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.3.9">
+  <link rel="manifest" href="./manifest.json?v=9.4.1">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.4.1">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.4.1">
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=9.1.20">
   
   <style>
@@ -729,7 +729,7 @@ window.__perfToggle = function(){
 <body class="" style="">
 <div id="gateOverlay" style="display: block; position: fixed; inset: 0px; z-index: 9999; background: rgb(255, 255, 255); color: rgb(17, 17, 17); color-scheme: light; padding: 20px; overflow: auto;">
   <!-- BUILD_VERSION: 첫로그인 버전라벨. <title>의 버전에서 자동 동기화됨. 앞으로 버전 올릴 땐 title + 아래 h1만 바꾸면 라벨도 따라감 -->
-  <h2 style="font-size:16px;font-weight:900;">빌더 입장 <span id="gateVersionLabel" style="font-size:11px;font-weight:600;color:#888;">(v9.3.9)</span></h2>
+  <h2 style="font-size:16px;font-weight:900;">빌더 입장 <span id="gateVersionLabel" style="font-size:11px;font-weight:600;color:#888;">(v9.4.1)</span></h2>
   <script>(function(){try{var m=(document.title||"").match(/v\d+\.\d+\.\d+/);var el=document.getElementById("gateVersionLabel");if(m&&el)el.textContent="("+m[0]+")";}catch(e){}})();</script>
   <p id="gateMsg" style="font-size:13px;margin:10px 0;">Google 계정으로 로그인하면, 검증된 이메일로 입장 여부를 확인합니다.</p>
   <div style="display:flex;flex-direction:column;gap:8px;max-width:480px;">
@@ -749,7 +749,7 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.3.9</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.4.1</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
@@ -782,7 +782,7 @@ window.__perfToggle = function(){
         <button id="openLiveSiteBtn" onclick="openLiveSite()" class="btn btn-sm text-[10px] py-1 px-2 w-full sm:w-auto" style="background:#e0f2fe;color:#0369a1;border-color:#bae6fd">🌐 라이브 오픈</button>
         <button onclick="copyLiveSiteUrl()" class="btn btn-sm text-[10px] py-1 px-2 w-full sm:w-auto" style="background:#f3e8ff;color:#6b21a8;border-color:#e9d5ff">🔗 주소 복사</button>
         <button onclick="setupPWA()" class="btn btn-sm text-[10px] py-1 px-2 w-full sm:w-auto" style="background:#fef3c7;color:#92400e;border-color:#fde68a">✨ PWA 세팅</button>
-        <div class="col-span-2 w-full flex gap-1.5" style="margin-top:1px"><button onclick="copyPWAInstallGuide('ios')" class="btn btn-sm text-[10px] py-1 px-2 flex-1" style="background:#e0f2fe;color:#0369a1;border-color:#bae6fd">📱 아이폰 설치법 복사</button><button onclick="copyPWAInstallGuide('android')" class="btn btn-sm text-[10px] py-1 px-2 flex-1" style="background:#e0f2fe;color:#075985;border-color:#bae6fd">🤖 안드로이드 설치법 복사</button><button onclick="copyPWAInstallGuide('both')" class="btn btn-sm text-[10px] py-1 px-2 flex-1" style="background:#fef3c7;color:#92400e;border-color:#fde68a">📋 둘 다 복사</button></div>
+        <div class="col-span-2 w-full flex flex-col gap-1.5" style="margin-top:1px"><button id="pwaGuideMainBtn" onclick="togglePWAInstallGuide()" class="btn btn-sm text-[10px] py-1 px-2 w-full" style="background:#e0f2fe;color:#0369a1;border-color:#bae6fd">📱 PWA 설치법</button><div id="pwaGuideSubBtns" style="display:none" class="w-full flex gap-1.5"><button onclick="copyPWAInstallGuide('ios')" class="btn btn-sm text-[10px] py-1 px-2 flex-1" style="background:#e0f2fe;color:#0369a1;border-color:#bae6fd">📱 아이폰 설치법 복사</button><button onclick="copyPWAInstallGuide('android')" class="btn btn-sm text-[10px] py-1 px-2 flex-1" style="background:#e0f2fe;color:#075985;border-color:#bae6fd">🤖 안드로이드 설치법 복사</button><button onclick="copyPWAInstallGuide('both')" class="btn btn-sm text-[10px] py-1 px-2 flex-1" style="background:#fef3c7;color:#92400e;border-color:#fde68a">📋 둘 다 복사</button></div></div>
         <button onclick="openHomeIconCheckModal()" class="btn btn-sm text-[10px] py-1 px-2 w-full sm:w-auto" style="background:#dbeafe;color:#1e40af;border-color:#bfdbfe">🏠 홈아이콘 확인</button>
         <button id="firstCommandBtn" onclick="openFirstCommandModal()" class="btn btn-sm text-[10px] py-1 px-2 w-full sm:w-auto" style="background:#fef9c3;color:#854d0e;border-color:#fde047">📝 첫명령 프롬프트</button>
         <button onclick="downloadCodeAsTextDoc()" class="btn btn-sm text-[10px] py-1 px-2 w-full sm:w-auto" style="background:#f0fdf4;color:#166534;border-color:#bbf7d0">💾 코드 다운</button>
@@ -966,7 +966,7 @@ window.__perfToggle = function(){
         <h2 class="font-bold text-[11.5px] text-blue-600 dark:text-blue-400 flex items-center gap-1"><span class="animate-pulse">📡</span> 실시간 빌드 로그</h2>
         <button id="clearLogBtn" class="btn text-[9px] py-0.5 px-2 border-gray-300">지우기</button>
       </div>
-      <div id="logArea" class="log h-[210px] bg-white dark:bg-[#0a0c10] shadow-inner text-[11px]"><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 2:08:44] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 2:08:44] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 2:08:46] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 4:26:31] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 4:26:31] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 4:26:33] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:31:57] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:31:57] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:31:59] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:58:35] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:58:35] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:58:37] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:49:26] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:49:26] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:49:28] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 6:12:21] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 6:12:21] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 6:12:22] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:44:18] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:44:18] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:44:20] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오전 11:00:02] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오전 11:00:02] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 11:36:09] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 11:36:09] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 11:36:11] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:52:09] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:52:09] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:52:11] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:03:10] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:03:10] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:03:12] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 9:43:38] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 9:43:38] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 12:50:10] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 12:50:10] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 12:50:12] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div></div>
+      <div id="logArea" class="log h-[210px] bg-white dark:bg-[#0a0c10] shadow-inner text-[11px]"><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 2:08:44] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 2:08:44] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 2:08:46] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 4:26:31] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 4:26:31] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 4:26:33] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:31:57] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:31:57] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:31:59] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:58:35] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:58:35] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:58:37] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:49:26] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:49:26] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:49:28] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 6:12:21] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 6:12:21] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 6:12:22] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:44:18] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:44:18] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 7:44:20] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오전 11:00:02] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오전 11:00:02] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 11:36:09] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 11:36:09] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 11:36:11] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:52:09] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:52:09] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 8:52:11] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:03:10] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:03:10] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 5:03:12] 🤖 AI 스마트 라우터 활성화 v8.9.64 (한글 별칭 수정)</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 9:43:38] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 9:43:38] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div><div class="text-blue-600 dark:text-blue-400 font-semibold mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 1:04:27] 📦 PAT 없음 - 캐시된 레포 1개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)</div><div class="text-gray-700 dark:text-gray-300 mb-0.5 border-b border-gray-100 dark:border-gray-800 pb-0.5 last:border-0">[오후 1:04:27] ⚠️ syncLatestSourceFromGithub 오류: Load failed [builder-a4u/index.html]</div></div>
     </div>
   </div>
 </div>
@@ -1018,6 +1018,7 @@ window.__perfToggle = function(){
       <button onclick="pasteIdeaImageFromClipboard()" class="btn btn-sm py-1.5 px-2 text-[10.5px] w-full" style="background:#ecfdf5;color:#047857;border-color:#a7f3d0">📋 사진붙여넣기</button>
       <button onclick="copyMergedImagesToClipboard()" class="btn btn-sm py-1.5 px-2 text-[10.5px] w-full btn-yellow">🖼️ 사진 통합 복사</button>
       <button onclick="saveRepoIdea(event)" class="btn btn-sm py-1.5 px-2 text-[10.5px] w-full col-span-2" style="background:#e9d5ff;color:#581c87;border-color:#d8b4fe">💾 변경사항 수동 저장</button>
+      <button onclick="forceRestoreIdeasFromDrive()" class="btn btn-sm py-1.5 px-2 text-[10.5px] w-full col-span-2" style="background:#e0f2fe;color:#0369a1;border-color:#bae6fd">☁️ Drive 백업 강제 복원 (합치기)</button>
     </div>
     <!-- Phase2: One-Click Auto Patch (Track A) -->
     <button id="oneClickPatchBtn" onclick="oneClickAutoPatch()" class="btn btn-emerald w-full py-3 text-[12px] font-black shadow-lg mt-2 animate-pulse" style="background:linear-gradient(135deg,#10b981,#059669)!important;border-color:#047857!important;">
@@ -1059,6 +1060,7 @@ window.__perfToggle = function(){
     <div id="otherIdeaImageContainer" class="idea-img-container mb-3"></div>
     <button onclick="addOtherIdea()" class="btn btn-sm w-full py-2.5 text-[11px] border-dashed border-2 rounded-xl" style="background:var(--bg);color:var(--muted);border-color:var(--line)">➕ 새 아이디어 추가</button>
     <button onclick="saveOtherIdea(event)" class="btn btn-sm w-full py-2.5 mt-2 text-[11px] font-bold rounded-xl" style="background:#e9d5ff;color:#581c87;border-color:#d8b4fe">💾 변경사항 수동 저장 (미분류)</button>
+    <button onclick="forceRestoreOtherIdeasFromDrive()" class="btn btn-sm w-full py-2.5 mt-2 text-[11px] font-bold rounded-xl" style="background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd">☁️ Drive 백업 강제 복원 (합치기)</button>
   </div>
 
   <div class="card mb-4">
@@ -1894,7 +1896,7 @@ window.__perfToggle = function(){
 규칙:
 - 여러 곳 수정 시 블록 여러 개 출력
 - SEARCH는 원본에 100% 존재하는 코드만
-- 마지막에 [빌드 넘버: v9.3.9] [요약: ...] 형식 한 줄 추가
+- 마지막에 [빌드 넘버: v9.4.1] [요약: ...] 형식 한 줄 추가
 
 [아이디어 목록]
 ${ideaText}
@@ -3196,7 +3198,8 @@ window.downloadCodeAsTextDoc = function(autoMode = false) {
     renderOtherIdeas(); saveOtherIdea(false);
   };
 
-  window.saveOtherIdea = async function(btnEvent, triggerDrive = true) {
+  window.saveOtherIdea = async function(btnEvent, triggerDrive = true, allowEmptyDriveOverwrite = false) {
+    // v9.4.1: 빈 리스트가 Drive 백업을 덮지 않음 - 미분류도 동일 보호.
     if (typeof btnEvent === 'boolean') { triggerDrive = btnEvent; btnEvent = null; }
     const val = stringifyIdeasData(currentOtherIdeas);
     let ok1 = safeSetLocalStorage('repo_idea_기타', val);
@@ -3213,6 +3216,13 @@ window.downloadCodeAsTextDoc = function(autoMode = false) {
         const originalText = btn ? btn.innerHTML : '';
         if (btn) btn.innerHTML = '☁️ 백업 중...';
         const perIdeaImages = []; currentOtherIdeas.forEach(it => { (it.images || []).forEach(im => perIdeaImages.push(im)); });
+        /* v9.4.1: 빈 리스트 Drive 덮어쓰기 차단 */
+        if (currentOtherIdeas.length === 0 && !allowEmptyDriveOverwrite) {
+          if (btn) btn.innerHTML = originalText;
+          showToast('🛡️ 빈 리스트라 Drive 덮어쓰기 차단됨 - Drive 백업이 지켜졌어요.', 'info');
+          log('🛡️ [미분류] 빈 아이디어 Drive 덮어쓰기 차단 (v9.4.1)', 'warn');
+          return;
+        }
         const success = await saveDataToDrive('[기타]_idea_backup.json', { text: val, images: currentOtherIdeaImages, perIdeaImages: perIdeaImages, lastSavedAt: Date.now() });
         if (btn) btn.innerHTML = originalText;
         if (success) { showToast('☁️ [미분류] 구글 드라이브에도 동기화 완료!', 'ok'); log('☁️ [미분류] 드라이브 백업 완료', 'ok'); }
@@ -3233,7 +3243,7 @@ window.downloadCodeAsTextDoc = function(autoMode = false) {
   window.clearCheckedOtherIdeas = function() {
     if(confirm('체크된 항목들을 삭제하시겠습니까?')) {
       currentOtherIdeas = currentOtherIdeas.filter(i => !i.checked);
-      renderOtherIdeas(); saveOtherIdea(true); showToast('선택 삭제 완료', 'ok');
+      renderOtherIdeas(); saveOtherIdea(null, true, true); showToast('선택 삭제 완료', 'ok');
     }
   };
 
@@ -3430,7 +3440,8 @@ window.downloadCodeAsTextDoc = function(autoMode = false) {
     renderIdeaImages(); renderOtherIdeaImages(); updateFullContextBox(); renderAITargets();
   }
   
-  window.saveRepoIdea = async function(btnEvent, triggerDrive = true) {
+  window.saveRepoIdea = async function(btnEvent, triggerDrive = true, allowEmptyDriveOverwrite = false) {
+    // v9.4.1: 빈 리스트가 Drive 백업을 덮지 않음 - 로컬이 비어 보인다고 저장 눌러도 Drive는 지켜짐. 의도적 전체삭제는 clearRepoIdea / clearCheckedRepoIdeas에서만 허용.
     const textVal = stringifyIdeasData(currentRepoIdeas);
     let ok1 = safeSetLocalStorage(getIdeaKey(), textVal);
     const ok2 = safeSetLocalStorage(getIdeaImagesKey(), JSON.stringify(currentIdeaImages));
@@ -3448,6 +3459,13 @@ window.downloadCodeAsTextDoc = function(autoMode = false) {
         if (btn) btn.innerHTML = '☁️ 백업 중...';
         /* v9.1.5: Drive에 아이디어별 사진도 명시 - text 안에만 숨어 있으면 복원 때 빠짐 */
         const perIdeaImages = []; currentRepoIdeas.forEach(it => { (it.images || []).forEach(im => perIdeaImages.push(im)); });
+        /* v9.4.1: 빈 리스트 Drive 덮어쓰기 차단 - [전체 지우기]로 확정한 경우만 allowEmptyDriveOverwrite=true로 통과 */
+        if (currentRepoIdeas.length === 0 && !allowEmptyDriveOverwrite) {
+          if (btn) btn.innerHTML = originalText;
+          showToast('🛡️ 빈 리스트라 Drive 덮어쓰기 차단됨 - Drive 백업이 지켜졌어요. 지우려면 [전체 지우기]를 쓰세요.', 'info');
+          log(`🛡️ [${currentRepo}] 빈 아이디어 Drive 덮어쓰기 차단 (v9.4.1)`, 'warn');
+          return;
+        }
         const success = await saveDataToDrive(`[${currentRepo}]_idea_backup.json`, { text: textVal, images: currentIdeaImages, perIdeaImages: perIdeaImages, lastSavedAt: Date.now() });
         if (btn) btn.innerHTML = originalText;
         if (success) { showToast(`☁️ 구글 드라이브(백업 파일)에도 안전하게 동기화되었습니다!`, 'ok'); log(`☁️ [${currentRepo}] 아이디어 드라이브 영구 백업 완료`, 'ok'); }
@@ -3472,10 +3490,83 @@ window.downloadCodeAsTextDoc = function(autoMode = false) {
     const msg = doneCount > 0 ? `빌드완료/검토중 ${doneCount}개 포함, 체크된 ${checkedCount}개 항목을 삭제하시겠습니까?` : `체크된 ${checkedCount}개 항목을 삭제하시겠습니까?`;
     if (confirm(msg)) {
       currentRepoIdeas = currentRepoIdeas.filter(i => !i.checked);
-      renderRepoIdeas(); saveRepoIdea(null, true); showToast('☑️ 선택된 항목 삭제 완료', 'ok');
+      renderRepoIdeas(); saveRepoIdea(null, true, true); showToast('☑️ 선택된 항목 삭제 완료', 'ok');
     }
   };
   
+  /* v9.4.1: Drive 백업 강제 복원 - id 기준 합치기. 로컬은 절대 지우지 않고, Drive에만 있는 것만 추가함. 빈 Drive로는 덮지 않음. */
+  window.forceRestoreIdeasFromDrive = async function() {
+    if (!isGoogleLoggedIn()) return showToast('Google 로그인이 필요합니다.', 'err');
+    if (!confirm(`[${currentRepo}] Drive 백업을 로컬과 합쳐서 복원할까요?\n로컬에 없는 Drive 아이디어만 추가돼요. 로컬 아이디어는 지워지지 않아요.`)) return;
+    try {
+      showToast('☁️ Drive 백업 가져오는 중...', 'info');
+      const fileName = `[${currentRepo}]_idea_backup.json`;
+      const q = `trashed=false and name='${fileName}'`;
+      const searchRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id,driveId)&pageSize=5&supportsAllDrives=true&includeItemsFromAllDrives=true&corpora=allDrives`, { headers: { Authorization: "Bearer " + accessToken }, cache: 'no-cache' });
+      const searchData = await searchRes.json();
+      const fileId = searchData.files && searchData.files[0] ? searchData.files[0].id : null;
+      if (!fileId) return showToast('Drive에 백업 파일이 없어요.', 'err');
+      const res = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media&supportsAllDrives=true`, { headers: { Authorization: "Bearer " + accessToken } });
+      if (!res.ok) return showToast('Drive 파일 읽기 실패', 'err');
+      const data = await res.json();
+      let driveArr = [];
+      try { const parsed = JSON.parse(data.text || '[]'); if (Array.isArray(parsed)) driveArr = parsed; } catch(e) { driveArr = []; }
+      if (driveArr.length === 0) return showToast('Drive 백업도 비어있어요. Drive에서 파일 버전 기록(이전 버전)을 확인해 보세요.', 'err');
+      const seen = new Set(currentRepoIdeas.map(x => x.id));
+      let added = 0;
+      driveArr.forEach(d => { if (d && d.id != null && !seen.has(d.id)) { currentRepoIdeas.push(d); seen.add(d.id); added++; } });
+      // Drive 사진도 합치기 (중복 제외)
+      try {
+        const mergedImgs = Array.isArray(currentIdeaImages) ? [...currentIdeaImages] : [];
+        (data.images || []).forEach(im => { if (im && !mergedImgs.includes(im)) mergedImgs.push(im); });
+        (data.perIdeaImages || []).forEach(im => { if (im && !mergedImgs.includes(im)) mergedImgs.push(im); });
+        currentIdeaImages = mergedImgs;
+        safeSetLocalStorage(getIdeaImagesKey(), JSON.stringify(currentIdeaImages));
+      } catch(e) {}
+      renderRepoIdeas(); renderIdeaImages();
+      safeSetLocalStorage(getIdeaKey(), stringifyIdeasData(currentRepoIdeas));
+      const perIdeaImages = []; currentRepoIdeas.forEach(it => { (it.images || []).forEach(im => perIdeaImages.push(im)); });
+      await saveDataToDrive(fileName, { text: stringifyIdeasData(currentRepoIdeas), images: currentIdeaImages, perIdeaImages: perIdeaImages, lastSavedAt: Date.now() });
+      updateFullContextBox(); updateSmartPackageModeBadge();
+      showToast(`✅ Drive 복원 완료 - ${added}개 추가됨 (전체 ${currentRepoIdeas.length}개)`, 'ok');
+      log(`☁️ [${currentRepo}] Drive 강제 복원 완료: +${added}개 (v9.4.1)`, 'ok');
+    } catch(e) { showToast('복원 실패: ' + e.message, 'err'); }
+  };
+  window.forceRestoreOtherIdeasFromDrive = async function() {
+    if (!isGoogleLoggedIn()) return showToast('Google 로그인이 필요합니다.', 'err');
+    if (!confirm('[미분류] Drive 백업을 로컬과 합쳐서 복원할까요?\n로컬에 없는 Drive 아이디어만 추가돼요.')) return;
+    try {
+      showToast('☁️ Drive 백업 가져오는 중...', 'info');
+      const fileName = '[기타]_idea_backup.json';
+      const q = `trashed=false and name='${fileName}'`;
+      const searchRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id,driveId)&pageSize=5&supportsAllDrives=true&includeItemsFromAllDrives=true&corpora=allDrives`, { headers: { Authorization: "Bearer " + accessToken }, cache: 'no-cache' });
+      const searchData = await searchRes.json();
+      const fileId = searchData.files && searchData.files[0] ? searchData.files[0].id : null;
+      if (!fileId) return showToast('Drive에 백업 파일이 없어요.', 'err');
+      const res = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media&supportsAllDrives=true`, { headers: { Authorization: "Bearer " + accessToken } });
+      if (!res.ok) return showToast('Drive 파일 읽기 실패', 'err');
+      const data = await res.json();
+      let driveArr = [];
+      try { const parsed = JSON.parse(data.text || '[]'); if (Array.isArray(parsed)) driveArr = parsed; } catch(e) { driveArr = []; }
+      if (driveArr.length === 0) return showToast('Drive 백업도 비어있어요. Drive 버전 기록을 확인해 보세요.', 'err');
+      const seen = new Set(currentOtherIdeas.map(x => x.id));
+      let added = 0;
+      driveArr.forEach(d => { if (d && d.id != null && !seen.has(d.id)) { currentOtherIdeas.push(d); seen.add(d.id); added++; } });
+      try {
+        const mergedImgs = Array.isArray(currentOtherIdeaImages) ? [...currentOtherIdeaImages] : [];
+        (data.images || []).forEach(im => { if (im && !mergedImgs.includes(im)) mergedImgs.push(im); });
+        (data.perIdeaImages || []).forEach(im => { if (im && !mergedImgs.includes(im)) mergedImgs.push(im); });
+        currentOtherIdeaImages = mergedImgs;
+        safeSetLocalStorage('repo_idea_images_기타', JSON.stringify(currentOtherIdeaImages));
+      } catch(e) {}
+      renderOtherIdeas(); renderOtherIdeaImages();
+      safeSetLocalStorage('repo_idea_기타', stringifyIdeasData(currentOtherIdeas));
+      const perIdeaImages = []; currentOtherIdeas.forEach(it => { (it.images || []).forEach(im => perIdeaImages.push(im)); });
+      await saveDataToDrive(fileName, { text: stringifyIdeasData(currentOtherIdeas), images: currentOtherIdeaImages, perIdeaImages: perIdeaImages, lastSavedAt: Date.now() });
+      showToast(`✅ [미분류] Drive 복원 완료 - ${added}개 추가됨 (전체 ${currentOtherIdeas.length}개)`, 'ok');
+      log(`☁️ [미분류] Drive 강제 복원 완료: +${added}개 (v9.4.1)`, 'ok');
+    } catch(e) { showToast('복원 실패: ' + e.message, 'err'); }
+  };
   window.markBuildingAsDone = function() {
     currentRepoIdeas.forEach(i => { if (i.status === 'building') i.status = 'done'; });
     renderRepoIdeas(); saveRepoIdea(null, false);
@@ -4468,7 +4559,7 @@ ${contextConstraint}`;
     return currentDraft || '';
   }
   
-  // v9.3.9 레포 즐겨찾기 + ABC + 폰/PC 양방향 동기화 (Drive builder_fav_repos.json)
+  // v9.4.0 레포 즐겨찾기 + ABC + 폰/PC 양방향 동기화 (Drive builder_fav_repos.json)
   // 원리: 로컬은 builder_fav_repos(목록) 그대로, 동기화용으로 added/removed 시각 메타를 따로 저장.
   // 하트 추가/삭제마다 added/removed 중 최신 시각만 남기고, 양쪽 메타를 합칠 때 이름별로 최신 시각이 이김.
   // 그래서 폰에서 A 추가 + PC에서 B 추가를 동시에 해도 둘 다 살아남고, 삭제도 최신 삭제가 이김. 단순 덮어쓰기가 아님.
@@ -6782,6 +6873,7 @@ ${contextConstraint}`;
     if (kind === 'android') return and;
     return ios + '\n\n' + and;
   };
+  window.togglePWAInstallGuide = function(){ var el = document.getElementById('pwaGuideSubBtns'); if(!el) return; el.style.display = (el.style.display === 'none' || !el.style.display) ? 'flex' : 'none'; };
   window.copyPWAInstallGuide = async function(kind){
     const txt = window.getPWAInstallGuideText(kind);
     const label = kind === 'ios' ? '아이폰 설치법' : (kind === 'android' ? '안드로이드 설치법' : 'PWA 설치법(둘 다)');
