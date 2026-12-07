@@ -5649,6 +5649,7 @@ ${contextConstraint}`;
     }
     var badge = s.type === 'pr' ? ('PR #' + s.number) : '🌿 브랜치';
     var bodyTxt = String(s.body || '').trim();
+    bodyTxt = bodyTxt.replace(/^#{1,6}\s*/gm, '').replace(/\*\*/g, '').replace(/`/g, '').replace(/\n{3,}/g, '\n\n');
     if (bodyTxt.length > 420) bodyTxt = bodyTxt.slice(0, 420) + '…';
     var draftTxt = bpFormatDraft(s.draft);
     var html = '';
