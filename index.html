@@ -23,7 +23,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.5.3</title>
+  <title>Builder-a4u v9.5.4</title>
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -75,9 +75,9 @@
   <script id="gsi-client-script" src="https://accounts.google.com/gsi/client" async="" defer="" onload="window._gisLoaded=true; if(typeof initGis==='function') initGis();">
   </script>
   
-  <link rel="manifest" href="./manifest.json?v=9.5.3">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.5.3">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.5.3">
+  <link rel="manifest" href="./manifest.json?v=9.5.4">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.5.4">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.5.4">
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=9.1.20">
   
   <style>
@@ -501,7 +501,7 @@ window.__perfToggle = function(){
 <body class="" style="">
 <div id="gateOverlay" style="display: block; position: fixed; inset: 0px; z-index: 9999; background: rgb(255, 255, 255); color: rgb(17, 17, 17); color-scheme: light; padding: 20px; overflow: auto;">
   <!-- BUILD_VERSION: 첫로그인 버전라벨. <title>의 버전에서 자동 동기화됨. 앞으로 버전 올릴 땐 title + 아래 h1만 바꾸면 라벨도 따라감 -->
-  <h2 style="font-size:16px;font-weight:900;">빌더 입장 <span id="gateVersionLabel" style="font-size:11px;font-weight:600;color:#888;">(v9.5.3)</span></h2>
+  <h2 style="font-size:16px;font-weight:900;">빌더 입장 <span id="gateVersionLabel" style="font-size:11px;font-weight:600;color:#888;">(v9.5.4)</span></h2>
   <script>(function(){try{var m=(document.title||"").match(/v\d+\.\d+\.\d+/);var el=document.getElementById("gateVersionLabel");if(m&&el)el.textContent="("+m[0]+")";}catch(e){}})();</script>
   <p id="gateMsg" style="font-size:13px;margin:10px 0;">Google 계정으로 로그인하면, 검증된 이메일로 입장 여부를 확인합니다.</p>
   <div style="display:flex;flex-direction:column;gap:8px;max-width:480px;">
@@ -521,7 +521,7 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.5.3</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.5.4</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
@@ -3408,7 +3408,7 @@ window.downloadCodeAsTextDoc = function(autoMode = false) {
     const d = new Date();
     const stamp = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
     const lines = [];
-    lines.push('> 마지막 업데이트: ' + stamp + ' (KST) · Builder-a4u v9.5.3 · ' + GITHUB_USER + '/' + currentRepo);
+    lines.push('> 마지막 업데이트: ' + stamp + ' (KST) · Builder-a4u v9.5.4 · ' + GITHUB_USER + '/' + currentRepo);
     lines.push('');
     items.forEach((it) => {
       const body = String(it.text || '').replace(/\r/g, '').trim().split('\n').map(l => l.replace(/\s+$/, '')).join('\n  ');
@@ -5633,6 +5633,25 @@ ${contextConstraint}`;
     }
   }
 
+  /* v9.5.4 P0-1: 저장소를 바꿨을 때 이전 저장소의 PR/브랜치 카드가 남지 않도록 카드를 비우고 새 저장소 기준으로 다시 조회 */
+  function bpOnRepoChange() {
+    try {
+      bpState.prs = [];
+      bpState.branches = [];
+      bpState.sel = null;
+      bpState.hiddenMerged = 0;
+      bpState.loadedAt = 0;
+      bpState.lastDeploy = null;
+      bpRenderOptions();
+      bpSetButtons(false);
+      bpRenderSummary();
+      var d = $('bpDiffBox'); if (d) { d.classList.add('hidden'); d.innerHTML = ''; }
+      bpTestLinkIdle();
+      bpSetPill('[' + currentRepo + '] 불러오는 중...');
+    } catch (e) {}
+    return bpRefreshPulls(true);
+  }
+
   function bpRenderSummary(loadingText) {
     var box = $('bpSummary');
     if (!box) return;
@@ -5981,6 +6000,7 @@ ${contextConstraint}`;
   }
 
   window.bpRefreshPulls = bpRefreshPulls;
+  window.bpOnRepoChange = bpOnRepoChange;
   window.bpOnSelectChange = bpOnSelectChange;
   window.bpLoadIntoBuilder = bpLoadIntoBuilder;
   window.bpPreviewBranch = bpPreviewBranch;
@@ -6698,12 +6718,14 @@ ${contextConstraint}`;
 
 
   // v9.0.19: GitHub Pages 자동 활성화 함수 - API로 Pages ON
-  async function ensureGitHubPagesEnabled() {
+  // v9.5.4 P0-2: targetRepo를 넘기면 그 저장소 기준으로 동작 (신규 프로젝트 생성 직후엔 currentRepo가 아직 이전 저장소라서 필요)
+  async function ensureGitHubPagesEnabled(targetRepo) {
     const pat = getGitHubPat();
     if (!pat) return;
     const headers = { 'Accept': 'application/vnd.github.v3+json', 'Authorization': 'Bearer ' + pat, 'Content-Type': 'application/json' };
-    const repo = currentRepo;
+    const repo = targetRepo || currentRepo;
     const owner = GITHUB_USER;
+    if (!repo) return;
     try {
       const getRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/pages`, { headers, cache: 'no-store' });
       if (getRes.ok) {
@@ -8103,6 +8125,14 @@ if ('serviceWorker' in navigator) {
             throw new Error(`ref 업데이트 실패: ${tt.slice(0,200)}`);
           }
           bulkOk = true;
+          /* v9.5.4 P0-2: 신규 프로젝트도 첫 '🚀 최종 빌드' 전에 GitHub Pages가 켜지도록 PWA 세팅 직후 자동 활성화.
+             실패(권한 부족 등)해도 생성 흐름은 중단되지 않는다. */
+          try {
+            log(`🌐 [${targetPwaRepo}] GitHub Pages 자동 활성화 확인 중...`, 'info');
+            await ensureGitHubPagesEnabled(targetPwaRepo);
+          } catch(pagesErr) {
+            log(`⚠️ Pages 자동 활성화 실패 (첫 최종 빌드에서 다시 시도): ${pagesErr.message}`, 'warn');
+          }
           // v9.3.7 FIX: 기존 레포 PWA도 폴링 시작해서 배포중 잠금 자동 해제. 안 하면 무한 배포중.
           try{ if(typeof startLiveOpenPoll==='function') startLiveOpenPoll(targetPwaRepo); }catch(e){ try{ if(typeof setLiveOpenDeploying==='function') setLiveOpenDeploying(targetPwaRepo, false); }catch(e2){} }
           showToast(`🎉 PWA 세팅 완료! ${centerEmoji} ${fileMap.size}개 파일`, 'ok');
@@ -8147,6 +8177,8 @@ if ('serviceWorker' in navigator) {
           await new Promise(r=>setTimeout(r, 500));
         }
         showToast('🎉 PWA 개별 푸시로 완료', 'ok');
+        /* v9.5.4 P0-2: 개별 파일 푸시 폴백으로 성공한 경우에도 Pages를 자동 활성화 (실패해도 흐름 유지) */
+        try { await ensureGitHubPagesEnabled(targetPwaRepo); } catch(pagesErr) { log(`⚠️ Pages 자동 활성화 실패 (첫 최종 빌드에서 다시 시도): ${pagesErr.message}`, 'warn'); }
         try{ if(typeof startLiveOpenPoll==='function') startLiveOpenPoll(targetPwaRepo); }catch(e){ try{ if(typeof setLiveOpenDeploying==='function') setLiveOpenDeploying(targetPwaRepo, false); }catch(e2){} }
       } catch(e2) {
         showToast('PWA 완전 실패: ' + e2.message, 'err');
@@ -8834,6 +8866,8 @@ function setupEventListeners() {
       currentRepo = e.target.value; localStorage.setItem('current_repo', currentRepo);
       updateActiveRepoDisplay(); mainFile = localStorage.getItem('main_file_' + currentRepo) || 'index.html';
       if ($('mainFileInput')) $('mainFileInput').value = mainFile;
+      /* v9.5.4 P0-1: 저장소를 바꾸면 브랜치/PR 카드도 새 저장소 기준으로 즉시 갱신 (이전 저장소 목록 잔존 방지) */
+      try { if (typeof bpOnRepoChange === 'function') bpOnRepoChange(); else if (typeof bpTestLinkIdle === 'function') bpTestLinkIdle(); } catch(bpErr) { console.warn('bpOnRepoChange', bpErr); }
       loadRepoDocuments(); loadRepoIdea(); scanRepoFileTree(); await autoRestoreDocsFromDrive();
       await syncLatestSourceFromGithub(true); updateFullContextBox(); loadGitHubCommitHistory();
     });
