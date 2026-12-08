@@ -23,7 +23,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.5.4</title>
+  <title>Builder-a4u v9.5.5</title>
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -75,9 +75,9 @@
   <script id="gsi-client-script" src="https://accounts.google.com/gsi/client" async="" defer="" onload="window._gisLoaded=true; if(typeof initGis==='function') initGis();">
   </script>
   
-  <link rel="manifest" href="./manifest.json?v=9.5.4">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.5.4">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.5.4">
+  <link rel="manifest" href="./manifest.json?v=9.5.5">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=9.5.5">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=9.5.5">
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=9.1.20">
   
   <style>
@@ -501,7 +501,7 @@ window.__perfToggle = function(){
 <body class="" style="">
 <div id="gateOverlay" style="display: block; position: fixed; inset: 0px; z-index: 9999; background: rgb(255, 255, 255); color: rgb(17, 17, 17); color-scheme: light; padding: 20px; overflow: auto;">
   <!-- BUILD_VERSION: 첫로그인 버전라벨. <title>의 버전에서 자동 동기화됨. 앞으로 버전 올릴 땐 title + 아래 h1만 바꾸면 라벨도 따라감 -->
-  <h2 style="font-size:16px;font-weight:900;">빌더 입장 <span id="gateVersionLabel" style="font-size:11px;font-weight:600;color:#888;">(v9.5.4)</span></h2>
+  <h2 style="font-size:16px;font-weight:900;">빌더 입장 <span id="gateVersionLabel" style="font-size:11px;font-weight:600;color:#888;">(v9.5.5)</span></h2>
   <script>(function(){try{var m=(document.title||"").match(/v\d+\.\d+\.\d+/);var el=document.getElementById("gateVersionLabel");if(m&&el)el.textContent="("+m[0]+")";}catch(e){}})();</script>
   <p id="gateMsg" style="font-size:13px;margin:10px 0;">Google 계정으로 로그인하면, 검증된 이메일로 입장 여부를 확인합니다.</p>
   <div style="display:flex;flex-direction:column;gap:8px;max-width:480px;">
@@ -521,7 +521,7 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.5.4</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.5.5</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
@@ -3408,7 +3408,7 @@ window.downloadCodeAsTextDoc = function(autoMode = false) {
     const d = new Date();
     const stamp = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
     const lines = [];
-    lines.push('> 마지막 업데이트: ' + stamp + ' (KST) · Builder-a4u v9.5.4 · ' + GITHUB_USER + '/' + currentRepo);
+    lines.push('> 마지막 업데이트: ' + stamp + ' (KST) · Builder-a4u v9.5.5 · ' + GITHUB_USER + '/' + currentRepo);
     lines.push('');
     items.forEach((it) => {
       const body = String(it.text || '').replace(/\r/g, '').trim().split('\n').map(l => l.replace(/\s+$/, '')).join('\n  ');
@@ -8458,14 +8458,14 @@ if ('serviceWorker' in navigator) {
     const q3Empty = !q3Raw;
     // v9.3.1 FIX: 이어붙이기만 하던 걸 AI 다듬기로 바꿈. fallback도 placeholder 없이, 빌더용 규칙 2줄 빼고 고친 버전으로.
     const buildFallback = function(q3ForFallback){
-      return '[새 앱 첫명령 v1.0 - 단일 HTML 한 번에]\n\n앱 생각: ' + idea + '\n레포: ' + repo + '\nQ1 주로 어디서 쓸까: ' + q1 + '\nQ2 저장/로그인: ' + q2 + '\nQ3 첫 화면에 꼭 있어야 할 것: ' + q3ForFallback + '\nQ4 디자인 느낌: ' + q4 + '\n\n이걸로 ' + repo + ' 앱을 단일 HTML 파일 하나로 한 번에 만들어줘.\n규칙:\n- 단일 HTML 한 번에, 외부 파일 나누지 마.\n- 채팅탭/채팅 FAB/대화하면서 빌드 기능 절대 포함 금지.\n- 전체 코드는 복사박스에 한 번에 줘.\n- 마지막에 빌드번호와 빌드요약 복사박스를 꼭 넣어줘.\n  빌드번호 형식: v1.0\n  빌드요약: 바뀐 거 3줄 이내로.';
+      return '[새 앱 첫명령 v1.0 - 단일 HTML 한 번에]\n\n앱 생각: ' + idea + '\n레포: ' + repo + '\nQ1 주로 어디서 쓸까: ' + q1 + '\nQ2 저장/로그인: ' + q2 + '\nQ3 첫 화면에 꼭 있어야 할 것: ' + q3ForFallback + '\nQ4 디자인 느낌: ' + q4 + '\n\n이걸로 ' + repo + ' 앱을 단일 HTML 파일 하나로 한 번에 만들어줘.\n규칙:\n- 단일 HTML 한 번에, 외부 파일 나누지 마.\n- iPhone 사파리 기준 터치/클릭 정상 동작, 모든 버튼·토글에 실제 기능 연결, 모호한 요구는 구현 전 한 번 되묻기.\n- 요청하지 않은 AI 챗봇·부가 탭 추가 금지, 핵심 기능만.\n- 전체 코드는 복사박스에 한 번에 주되, 너무 길어 잘릴 것 같으면 단일 HTML 파일 다운로드로 줘도 됨.\n- 마지막에 빌드번호와 빌드요약 복사박스를 꼭 넣어줘.\n  빌드번호 형식: v1.0\n  빌드요약: 바뀐 거 3줄 이내로.';
     };
     const btn = $('firstCmdBuildBtn'); const btnOrig = btn ? btn.textContent : '';
     const st = $('firstCmdStatus'); const ta = $('firstCmdOutput');
     if(btn){ btn.disabled=true; btn.textContent='🤖 AI가 다듬는 중...'; }
     if(st) st.textContent='🤖 AI가 생각 + 답변을 다듬는 중...';
     try{
-      const aiPrompt = '너는 새 앱 첫명령 프롬프트 작성자다. 아래 재료로 AI에 바로 붙여넣을 수 있는 첫명령 프롬프트 하나만 만들어줘. 설명이나 해설은 절대 붙이지 마. 프롬프트 본문만 출력해.\n\n[재료]\n앱 생각: ' + idea + '\n레포: ' + repo + '\nQ1 주로 어디서 쓸까: ' + q1 + '\nQ2 저장/로그인: ' + q2 + '\nQ3 첫 화면에 꼭 있어야 할 것: ' + (q3Empty ? '(비워둠 - 앱 생각에서 가장 중요한 첫 화면 기능 1개를 네가 구체적으로 추측해서 채워줘. 절대 "첫 화면 핵심 기능 1개" 같은 placeholder 문구를 그대로 쓰지 마.)' : q3Raw) + '\nQ4 디자인 느낌: ' + q4 + '\n\n[만들 프롬프트 형식]\n[새 앱 첫명령 v1.0 - 단일 HTML 한 번에] 로 시작\n앱 생각 / 레포 / Q1~Q4를 다듬어서 넣고, Q3가 비어있었으면 추측한 구체적인 기능을 넣었음을 티내지 말고 자연스럽게 적어\n그 다음 "이걸로 ' + repo + ' 앱을 단일 HTML 파일 하나로 한 번에 만들어줘." 흐름 3~4단계로 적어 (예: 경험 쓰기 -> 힌트 보기 -> 컨셉 고르기 -> 저장)\n규칙은 딱 이 4개만:\n- 단일 HTML 한 번에, 외부 파일 나누지 마.\n- 채팅탭/채팅 FAB/대화하면서 빌드 기능 절대 포함 금지.\n- 전체 코드는 복사박스에 한 번에 줘.\n- 마지막에 빌드번호와 빌드요약 복사박스를 꼭 넣어줘. 빌드번호 형식 v1.0, 빌드요약 3줄 이내.\n주의: "기존 UI를 바꾸지 마" 같은 기존 앱 수정용 규칙은 새 앱이라서 절대 넣지 마. "긴 코드를 채팅창에 타이핑하지 마" 같은 문장도 넣지 마. 대신 복사박스로 달라고 해.\n외부 API가 필요한지 재료에서 판단해서, 필요 없으면 "API 없이 로컬로" 라고 한 줄 넣어.';
+      const aiPrompt = '너는 새 앱 첫명령 프롬프트 작성자다. 아래 재료로 AI에 바로 붙여넣을 수 있는 첫명령 프롬프트 하나만 만들어줘. 설명이나 해설은 절대 붙이지 마. 프롬프트 본문만 출력해.\n\n[재료]\n앱 생각: ' + idea + '\n레포: ' + repo + '\nQ1 주로 어디서 쓸까: ' + q1 + '\nQ2 저장/로그인: ' + q2 + '\nQ3 첫 화면에 꼭 있어야 할 것: ' + (q3Empty ? '(비워둠 - 앱 생각에서 가장 중요한 첫 화면 기능 1개를 네가 구체적으로 추측해서 채워줘. 절대 "첫 화면 핵심 기능 1개" 같은 placeholder 문구를 그대로 쓰지 마.)' : q3Raw) + '\nQ4 디자인 느낌: ' + q4 + '\n\n[만들 프롬프트 형식]\n[새 앱 첫명령 v1.0 - 단일 HTML 한 번에] 로 시작\n앱 생각 / 레포 / Q1~Q4를 다듬어서 넣고, Q3가 비어있었으면 추측한 구체적인 기능을 넣었음을 티내지 말고 자연스럽게 적어\n그 다음 "이걸로 ' + repo + ' 앱을 단일 HTML 파일 하나로 한 번에 만들어줘." 흐름 3~4단계로 적어 (예: 경험 쓰기 -> 힌트 보기 -> 컨셉 고르기 -> 저장)\n규칙은 딱 이 5개만:\n- 단일 HTML 한 번에, 외부 파일 나누지 마.\n- iPhone 사파리 기준 터치/클릭 정상 동작, 모든 버튼·토글에 실제 기능 연결, 모호한 요구는 구현 전 한 번 되묻기.\n- 요청하지 않은 AI 챗봇·부가 탭 추가 금지, 핵심 기능만.\n- 전체 코드는 복사박스에 한 번에 주되, 너무 길어 잘릴 것 같으면 단일 HTML 파일 다운로드로 줘도 됨.\n- 마지막에 빌드번호와 빌드요약 복사박스를 꼭 넣어줘. 빌드번호 형식 v1.0, 빌드요약 3줄 이내.\n주의: "기존 UI를 바꾸지 마" 같은 기존 앱 수정용 규칙은 새 앱이라서 절대 넣지 마. "긴 코드를 채팅창에 타이핑하지 마" 같은 문장도 넣지 마. 대신 복사박스로 달라고 해.\n외부 API가 필요한지 재료에서 판단해서, 필요 없으면 "API 없이 로컬로" 라고 한 줄 넣어.';
       const res = await callGeminiAPI(aiPrompt, 0.3, false);
       let text = (typeof res === 'string') ? res : (res && res.text ? res.text : '');
       text = String(text || '').replace(/```[a-z]*\n?/gi, '').replace(/```/g, '').trim();
