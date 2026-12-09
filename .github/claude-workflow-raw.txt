@@ -1,0 +1,54 @@
+# Claude Code Action — 저장소에서 @claude 로 클로드 코드 부르기
+# 설정 방법: .github/workflows/README-CLAUDE-SETUP.md 를 먼저 읽어 주세요.
+#   (GitHub Settings → Secrets and variables → Actions 에 ANTHROPIC_API_KEY 하나만 등록하면 동작합니다)
+#
+# 이 워크플로는 index.html 등 앱 코드를 건드리지 않습니다. CI 설정 파일만 추가합니다.
+
+name: Claude Code
+
+on:
+  # 이슈/PR 댓글에 @claude 를 쓰면 실행
+  issue_comment:
+    types: [created]
+  # PR 코드 리뷰(특정 줄) 댓글에 @claude 를 쓰면 실행
+  pull_request_review_comment:
+    types: [created]
+  # 소유자가 이슈를 열거나 다른 사람 이슈를 소유자에게 배정했을 때 (본문에 @claude 가 있을 때만)
+  issues:
+    types: [opened, assigned]
+
+jobs:
+  claude:
+    # ── 보안 (공개 저장소 필수) ─────────────────────────────────────────
+    # 이 저장소는 공개라서 누구나 이슈·댓글을 쓸 수 있습니다.
+    # 그래서 "요청을 쓴 사람"과 "이슈를 연 사람"이 모두 소유자(apoco211)일 때만 실행합니다.
+    # 타인이 @claude 를 적어 API 키(=돈)를 쓰게 하는 것을 원천 차단합니다.
+    # (claude-code-action 자체도 쓰기 권한이 없는 사용자의 요청은 무시합니다. 여기서 한 번 더 막습니다.)
+    if: |
+      (github.event.comment.user.login == 'apoco211' || github.event.issue.user.login == 'apoco211')
+      && (contains(github.event.comment.body || '', '@claude') || contains(github.event.issue.body || '', '@claude'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    # 클로드가 브랜치를 만들고 푸시하려면 contents: write 가 필요합니다.
+    # 그 외 권한은 필요한 것만 엽니다.
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: read
+
+    steps:
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+
+      - name: Claude Code 실행
+        uses: anthropics/claude-code-action@v1
+        with:
+          # 저장소 Secret 에 등록한 키를 씁니다. 키를 이 파일에 직접 쓰지 마세요.
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # 요청 1건이 끝도 없이 돌지 않도록 턴 수를 제한합니다(비용 보호).
+          claude_args: |
+            --max-turns 15
