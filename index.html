@@ -23,7 +23,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.5.5</title>
+  <title>Builder-a4u v9.5.6</title>
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -501,7 +501,7 @@ window.__perfToggle = function(){
 <body class="" style="">
 <div id="gateOverlay" style="display: block; position: fixed; inset: 0px; z-index: 9999; background: rgb(255, 255, 255); color: rgb(17, 17, 17); color-scheme: light; padding: 20px; overflow: auto;">
   <!-- BUILD_VERSION: 첫로그인 버전라벨. <title>의 버전에서 자동 동기화됨. 앞으로 버전 올릴 땐 title + 아래 h1만 바꾸면 라벨도 따라감 -->
-  <h2 style="font-size:16px;font-weight:900;">빌더 입장 <span id="gateVersionLabel" style="font-size:11px;font-weight:600;color:#888;">(v9.5.5)</span></h2>
+  <h2 style="font-size:16px;font-weight:900;">빌더 입장 <span id="gateVersionLabel" style="font-size:11px;font-weight:600;color:#888;">(v9.5.6)</span></h2>
   <script>(function(){try{var m=(document.title||"").match(/v\d+\.\d+\.\d+/);var el=document.getElementById("gateVersionLabel");if(m&&el)el.textContent="("+m[0]+")";}catch(e){}})();</script>
   <p id="gateMsg" style="font-size:13px;margin:10px 0;">Google 계정으로 로그인하면, 검증된 이메일로 입장 여부를 확인합니다.</p>
   <div style="display:flex;flex-direction:column;gap:8px;max-width:480px;">
@@ -521,11 +521,12 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.5.5</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.5.6</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
         <span id="currentActiveRepoDisplay" class="text-blue-600 dark:text-blue-400">builder-a4u</span>
+        <span id="dealStatusBadge" onclick="dealJumpToCard(event)" title="수주 상태 · 눌러서 수주·이관 도구 열기" style="cursor:pointer;margin-left:1px;padding:0 5px;border-radius:999px;border:1px solid #cbd5e1;background:#f1f5f9;color:#475569;font-size:8.5px;line-height:15px;font-weight:900;white-space:nowrap;">⚪ 일반</span>
       </div>
     </div>
     <div class="flex gap-1 items-stretch shrink-0">
@@ -585,6 +586,42 @@ window.__perfToggle = function(){
       </div>
     </div>
   
+
+    <!-- v9.5.6 NEW: 📦 수주·이관 도구 카드 (기존 카드 위에 한 칸 추가, 기존 요소는 그대로) -->
+    <div id="dealToolsCard" class="p-3 rounded-[12px] border bg-[var(--bg)] mb-3" style="border-color:#ddd6fe">
+      <div class="flex justify-between items-center mb-2 card-header-mobile-col">
+        <h2 class="font-bold text-[12px]" style="color:#6d28d9">📦 수주·이관 도구 <span id="dealToolsRepoLabel" class="text-[9.5px] font-normal opacity-60">builder-a4u</span></h2>
+        <span class="text-[9px] opacity-60">고객 전달 준비</span>
+      </div>
+
+      <div class="text-[10px] font-bold mb-1">수주 상태 <span class="font-normal opacity-60">(레포별 저장)</span></div>
+      <div id="dealStatusBtns" class="grid grid-cols-4 gap-1 mb-2"></div>
+
+      <div class="p-2 rounded-lg mb-2" style="background:var(--bg);border:1px solid var(--line)">
+        <div class="text-[9.5px] opacity-60 mb-1">GitHub Pages 시연 링크</div>
+        <div id="dealDemoUrlText" class="text-[10px] break-all font-mono mb-1.5 opacity-80">https://apoco211.github.io/builder-a4u/</div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" onclick="dealCopyDemoLink()" class="btn btn-sm py-2 text-[10.5px] w-full" style="background:#f3e8ff;color:#6b21a8;border-color:#e9d5ff">🔗 시연 링크 복사</button>
+          <button type="button" onclick="dealOpenDemoLink()" class="btn btn-sm py-2 text-[10.5px] w-full" style="background:#e0f2fe;color:#0369a1;border-color:#bae6fd">🌐 시연 링크 열기</button>
+        </div>
+      </div>
+
+      <div class="p-2 rounded-lg mb-2" style="background:var(--bg);border:1px solid var(--line)">
+        <div class="flex justify-between items-center gap-1.5">
+          <div class="text-[10px] font-bold">🧪 시연 배너</div>
+          <button type="button" id="dealBannerToggleBtn" onclick="dealToggleBanner()" class="btn btn-sm py-1 px-2 text-[9.5px] shrink-0">⚪ 꺼짐</button>
+        </div>
+        <div class="text-[9px] opacity-60 mt-1 leading-relaxed">켜면 미리보기에 "테스트 시연용 버전입니다" 바가 보여요. 고객 코드에 넣을 때는 아래 [코드에 넣기]를 누르세요.</div>
+        <div class="grid grid-cols-2 gap-1.5 mt-1.5">
+          <button type="button" onclick="dealInsertBanner()" class="btn btn-sm py-2 text-[10px] w-full" style="background:#fffbeb;color:#92400e;border-color:#fde68a">⬇️ 코드에 넣기</button>
+          <button type="button" onclick="dealRemoveBanner()" class="btn btn-sm py-2 text-[10px] w-full" style="background:#ffffff;color:#334155;border-color:#e2e8f0">🧽 코드에서 빼기</button>
+        </div>
+      </div>
+
+      <button type="button" onclick="dealCleanExport()" class="btn w-full py-3 text-[12px] font-black" style="background:#ede9fe;color:#4c1d95;border:1px solid #ddd6fe">📦 클린 내보내기 (고객 전달용)</button>
+      <div class="text-[9px] opacity-60 mt-1 leading-relaxed">토큰·내부 주소를 빼고, GitHub Pages 켜는 순서와 Firebase·API 키 교체 안내가 담긴 README.md를 함께 ZIP으로 내려받아요.</div>
+    </div>
+
     <div class="p-3 rounded-[12px] border bg-[var(--bg)] space-y-2" style="border-color:var(--line)">
       <div class="flex justify-between items-center card-header-mobile-col">
         <span class="font-bold text-[11px] text-blue-600 dark:text-blue-400">📄 이중 백업 구글 문서</span>
@@ -3408,7 +3445,7 @@ window.downloadCodeAsTextDoc = function(autoMode = false) {
     const d = new Date();
     const stamp = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
     const lines = [];
-    lines.push('> 마지막 업데이트: ' + stamp + ' (KST) · Builder-a4u v9.5.5 · ' + GITHUB_USER + '/' + currentRepo);
+    lines.push('> 마지막 업데이트: ' + stamp + ' (KST) · Builder-a4u v9.5.6 · ' + GITHUB_USER + '/' + currentRepo);
     lines.push('');
     items.forEach((it) => {
       const body = String(it.text || '').replace(/\r/g, '').trim().split('\n').map(l => l.replace(/\s+$/, '')).join('\n  ');
@@ -9136,6 +9173,566 @@ function startApp() {
     })();
   }
   window.onload = startApp;
+
+  /* ============================================================
+     v9.5.6: 📦 수주·이관 도구
+       1) 수주 프로젝트 상태 배지(일반/시연중/수정중/이관완료) + 시연 링크 1클릭 복사
+       2) 시연용 테스트 배너 토글 (미리보기 주입 · 코드에 넣기/빼기)
+       3) 고객 이관용 클린 내보내기 (토큰·내부 설정 제거 + README.md 묶음 ZIP)
+     - 기존 기능·디자인은 그대로 두고 이 블록만 덧붙인다.
+     ============================================================ */
+  (function(){
+    'use strict';
+
+    var DEAL_STATES = [
+      { key:'normal',    label:'일반',     emoji:'⚪', color:'#475569', bg:'#f1f5f9', line:'#cbd5e1' },
+      { key:'demo',      label:'시연중',   emoji:'🟢', color:'#065f46', bg:'#ecfdf5', line:'#a7f3d0' },
+      { key:'fixing',    label:'수정중',   emoji:'🟡', color:'#92400e', bg:'#fffbeb', line:'#fde68a' },
+      { key:'delivered', label:'이관완료', emoji:'📦', color:'#1d4ed8', bg:'#eff6ff', line:'#bfdbfe' }
+    ];
+    var BANNER_START = '<!-- builder-demo-banner:start -->';
+    var BANNER_END   = '<!-- builder-demo-banner:end -->';
+    var BANNER_TEXT  = '🧪 테스트 시연용 버전입니다 · 정식 오픈 전 확인용';
+    var LS_PREFIX    = 'deal_';
+    var _payload     = null;   /* 클린 내보내기 미리보기 데이터 */
+
+    function el(id){ return document.getElementById(id); }
+    function repoNamespace(){ try { return currentRepo || 'builder-a4u'; } catch(e){ return 'builder-a4u'; } }
+    function ownerName(){ try { return GITHUB_USER || 'apoco211'; } catch(e){ return 'apoco211'; } }
+    function currentFileName(){
+      try {
+        var v = el('mainFileInput') && el('mainFileInput').value ? el('mainFileInput').value.trim() : '';
+        if (v) return v;
+        return mainFile || 'index.html';
+      } catch(e){ return 'index.html'; }
+    }
+    function toast(msg, type){
+      try { if (typeof showToast === 'function') { showToast(msg, type || 'info'); return; } } catch(e){}
+      try { if (typeof log === 'function') log(msg, type === 'ok' ? 'ok' : (type === 'err' ? 'err' : 'info')); } catch(e){}
+    }
+    function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+    function lsSet(k, v){ try { localStorage.setItem(k, v); return true; } catch(e){ return false; } }
+    function stateOf(key){
+      for (var i = 0; i < DEAL_STATES.length; i++) { if (DEAL_STATES[i].key === key) return DEAL_STATES[i]; }
+      return DEAL_STATES[0];
+    }
+    function getStatus(repo){ var v = lsGet(LS_PREFIX + 'status_' + (repo || repoNamespace())); return stateOf(v).key; }
+    function setStatus(key, repo){
+      var s = stateOf(key);
+      lsSet(LS_PREFIX + 'status_' + (repo || repoNamespace()), s.key);
+      refreshUI();
+      toast('📌 [' + repoNamespace() + '] 수주 상태: ' + s.emoji + ' ' + s.label, 'ok');
+      try { if (typeof log === 'function') log('📌 수주 상태 변경 → ' + s.label + ' (' + repoNamespace() + ')', 'info'); } catch(e){}
+    }
+    function isBannerOn(repo){ return lsGet(LS_PREFIX + 'banner_' + (repo || repoNamespace())) === '1'; }
+    function setBannerOn(on, repo){ lsSet(LS_PREFIX + 'banner_' + (repo || repoNamespace()), on ? '1' : '0'); }
+
+    function demoUrl(repo){ return 'https://' + ownerName() + '.github.io/' + (repo || repoNamespace()) + '/'; }
+
+    function appCode(){
+      try {
+        var ed = el('codeEditor');
+        if (ed && ed.value && ed.value.trim().length > 0) return ed.value;
+        var k = (typeof getDraftCodeKey === 'function') ? getDraftCodeKey() : ('draft_code_' + repoNamespace() + '_' + currentFileName());
+        return lsGet(k) || '';
+      } catch(e){ return ''; }
+    }
+
+    /* ---------- 2) 시연 배너 ---------- */
+    function bannerBlock(){
+      return BANNER_START + '\n' +
+        '<div role="status" style="position:relative;z-index:2147483000;display:block;width:100%;box-sizing:border-box;' +
+        'background:#fbbf24;color:#111827;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,sans-serif;' +
+        'font-size:12px;font-weight:800;line-height:1.35;text-align:center;padding:7px 10px;border-bottom:1px solid #d97706;">' +
+        BANNER_TEXT + '</div>\n' + BANNER_END;
+    }
+    function escapeRe(s){ return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+    function insertBanner(code){
+      if (!code) return code;
+      if (code.indexOf(BANNER_START) !== -1) return code;
+      var block = bannerBlock();
+      if (/<body[^>]*>/i.test(code)) return code.replace(/<body[^>]*>/i, function(m){ return m + '\n' + block; });
+      if (/<\/head>/i.test(code)) return code.replace(/<\/head>/i, '</head>\n' + block);
+      return block + '\n' + code;
+    }
+    function stripBanner(code){
+      if (!code) return code;
+      var re = new RegExp(escapeRe(BANNER_START) + '[\\s\\S]*?' + escapeRe(BANNER_END), 'g');
+      return code.replace(re, '');
+    }
+    function isBannerInjectable(code){
+      var f = currentFileName().toLowerCase();
+      if (!(f.indexOf('.html') !== -1 || f.indexOf('.htm') !== -1)) return false;
+      return /<body|<html|<!doctype/i.test(code || '');
+    }
+
+    window.dealSetStatus = function(key){ setStatus(key); };
+
+    window.dealToggleBanner = function(){
+      var on = !isBannerOn();
+      setBannerOn(on);
+      refreshUI();
+      toast(on ? '🧪 시연 배너 ON — 미리보기에 "' + BANNER_TEXT + '" 바가 보여요.'
+               : '🧪 시연 배너 OFF — 미리보기에서 배너를 뺐어요.', on ? 'ok' : 'info');
+    };
+    window.dealInsertBanner = function(){
+      var code = appCode();
+      if (!code || !code.trim()) return toast('에디터에 코드가 없어요. 먼저 코드를 넣어주세요.', 'err');
+      if (!isBannerInjectable(code)) return toast('HTML 파일에서만 배너를 넣을 수 있어요. (현재: ' + currentFileName() + ')', 'err');
+      if (code.indexOf(BANNER_START) !== -1) return toast('이미 시연 배너가 들어 있어요.', 'info');
+      var next = insertBanner(code);
+      applyCodeToEditor(next);
+      toast('⬇️ 현재 코드 맨 위에 시연 배너를 넣었어요. (빼기는 옆 버튼)', 'ok');
+    };
+    window.dealRemoveBanner = function(){
+      var code = appCode();
+      if (!code || !code.trim()) return toast('에디터에 코드가 없어요.', 'err');
+      if (code.indexOf(BANNER_START) === -1) return toast('코드에 시연 배너가 없어요.', 'info');
+      applyCodeToEditor(stripBanner(code));
+      toast('🧽 코드에서 시연 배너를 뺐어요.', 'ok');
+    };
+    function applyCodeToEditor(next){
+      try {
+        var ed = el('codeEditor');
+        if (ed) { ed.value = next; ed.dispatchEvent(new Event('input', { bubbles: true })); }
+        if (typeof saveDraftCustom === 'function') { try { saveDraftCustom(next, '🧪 시연 배너 편집'); } catch(e){} }
+        else { try { lsSet(typeof getDraftCodeKey === 'function' ? getDraftCodeKey() : ('draft_code_' + repoNamespace()), next); } catch(e){} }
+        if (typeof showLivePreviewCurrent === 'function') { try { window._lastPreviewHash = null; showLivePreviewCurrent(next, '🧪 시연 배너 반영'); } catch(e){} }
+      } catch(e){ toast('코드 반영 실패: ' + (e && e.message ? e.message : e), 'err'); }
+    }
+
+    /* ---------- 1) 시연 링크 ---------- */
+    window.dealCopyDemoLink = function(){
+      var repo = repoNamespace(); if (!repo) return toast('저장소가 없어요.', 'err');
+      var url = demoUrl(repo);
+      if (typeof window.copyToClipboard === 'function') { window.copyToClipboard(url, '시연 링크'); return; }
+      try { navigator.clipboard.writeText(url); toast('🔗 시연 링크 복사 완료!', 'ok'); }
+      catch(e){ toast('복사 실패: ' + (e && e.message ? e.message : e), 'err'); }
+    };
+    window.dealOpenDemoLink = function(){
+      var repo = repoNamespace(); if (!repo) return toast('저장소가 없어요.', 'err');
+      window.open(demoUrl(repo), '_blank', 'noopener');
+    };
+
+    /* ---------- 헤더 배지 → 카드로 이동 ---------- */
+    window.dealJumpToCard = function(ev){
+      try { if (ev && ev.stopPropagation) ev.stopPropagation(); } catch(e){}
+      try { if (typeof switchTab === 'function') switchTab('project'); } catch(e){}
+      setTimeout(function(){
+        var card = el('dealToolsCard');
+        if (!card) return;
+        try { card.scrollIntoView({ behavior:'smooth', block:'center' }); } catch(e){ try{ card.scrollIntoView(); }catch(e2){} }
+        var old = card.style.boxShadow;
+        card.style.transition = 'box-shadow .25s';
+        card.style.boxShadow = '0 0 0 3px #c4b5fd';
+        setTimeout(function(){ card.style.boxShadow = old || ''; }, 1200);
+      }, 60);
+    };
+
+    /* ---------- UI 갱신 ---------- */
+    function renderStatusButtons(){
+      var wrap = el('dealStatusBtns');
+      if (!wrap) return;
+      var cur = getStatus();
+      wrap.innerHTML = '';
+      DEAL_STATES.forEach(function(s){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn btn-sm py-2 px-1 text-[10px] font-black w-full';
+        b.style.background = (s.key === cur) ? s.bg : '#ffffff';
+        b.style.color = (s.key === cur) ? s.color : '#64748b';
+        b.style.borderColor = (s.key === cur) ? s.line : '#e2e8f0';
+        b.style.boxShadow = (s.key === cur) ? '0 0 0 2px ' + s.line + ' inset' : 'none';
+        b.textContent = s.emoji + ' ' + s.label;
+        b.setAttribute('data-state', s.key);
+        b.setAttribute('aria-pressed', s.key === cur ? 'true' : 'false');
+        b.onclick = function(){ window.dealSetStatus(s.key); };
+        wrap.appendChild(b);
+      });
+    }
+    window.dealRefreshUI = function(){
+      var repo = repoNamespace();
+      var s = stateOf(getStatus(repo));
+      var badge = el('dealStatusBadge');
+      if (badge) {
+        badge.textContent = s.emoji + ' ' + s.label;
+        badge.style.background = s.bg;
+        badge.style.color = s.color;
+        badge.style.borderColor = s.line;
+        badge.title = '[' + repo + '] 수주 상태 · 눌러서 수주·이관 도구 열기';
+      }
+      var lbl = el('dealToolsRepoLabel');
+      if (lbl) lbl.textContent = repo;
+      var urlEl = el('dealDemoUrlText');
+      if (urlEl) urlEl.textContent = demoUrl(repo);
+      renderStatusButtons();
+      var tb = el('dealBannerToggleBtn');
+      if (tb) {
+        var on = isBannerOn(repo);
+        tb.textContent = on ? '🧪 켜짐 (미리보기 표시)' : '⚪ 꺼짐';
+        tb.style.background = on ? '#fffbeb' : '#ffffff';
+        tb.style.color = on ? '#92400e' : '#64748b';
+        tb.style.borderColor = on ? '#fde68a' : '#e2e8f0';
+      }
+    };
+    var refreshUI = window.dealRefreshUI;
+
+    /* ---------- 3) 클린 내보내기 ---------- */
+    var CLEAN_RULES = [
+      { name:'GitHub 토큰(ghp_/gho_/ghs_/ghu_/ghr_)', re:/\b(gh[pousr]_[A-Za-z0-9]{20,})\b/g, rep:'__GITHUB_TOKEN_REMOVED__' },
+      { name:'GitHub fine-grained 토큰(github_pat_)',  re:/\b(github_pat_[A-Za-z0-9_]{20,})\b/g, rep:'__GITHUB_TOKEN_REMOVED__' },
+      { name:'Google API 키(AIza…)',                   re:/\b(AIza[0-9A-Za-z_\-]{30,})\b/g, rep:'__GOOGLE_API_KEY__' },
+      { name:'OpenAI 형식 키(sk-…)',                   re:/\b(sk-[A-Za-z0-9_\-]{20,})\b/g, rep:'__API_KEY__' },
+      { name:'Slack 토큰(xox…)',                       re:/\b(xox[baprs]-[A-Za-z0-9\-]{10,})\b/g, rep:'__SLACK_TOKEN_REMOVED__' },
+      { name:'AWS 액세스 키(AKIA…)',                   re:/\b(AKIA[0-9A-Z]{16})\b/g, rep:'__AWS_ACCESS_KEY__' },
+      { name:'Bearer 인증 토큰',                       re:/(Bearer\s+)([A-Za-z0-9\-._~+\/]{24,})/g, rep:'$1__YOUR_TOKEN__' },
+      { name:'서비스 계정 private_key',                re:/("private_key"\s*:\s*")[^"]{20,}(")/g, rep:'$1__PRIVATE_KEY_REPLACED__$2' },
+      { name:'PEM 개인키 블록',                        re:/(-----BEGIN [A-Z ]*PRIVATE KEY-----)[\s\S]*?(-----END [A-Z ]*PRIVATE KEY-----)/g, rep:'$1__PRIVATE_KEY_REPLACED__$2' },
+      { name:'Google Apps Script 배포 URL',            re:/https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_\-]{20,}\/exec/g, rep:'__YOUR_GAS_EXEC_URL__' }
+    ];
+
+    function maskSample(str){
+      var s = String(str);
+      if (s.length <= 14) return s.slice(0, 4) + '…';
+      return s.slice(0, 6) + '…' + s.slice(-4);
+    }
+    function uniq(arr){
+      var out = [], seen = {};
+      arr.forEach(function(v){ if (!seen[v]) { seen[v] = 1; out.push(v); } });
+      return out;
+    }
+
+    function buildCleanPayload(){
+      var code = appCode();
+      if (!code || !code.trim()) return null;
+      var originalLen = code.length;
+      var cleaned = stripBanner(code);
+      var bannerRemoved = cleaned.length !== originalLen;
+      var findings = [];
+      CLEAN_RULES.forEach(function(r){
+        var m = cleaned.match(r.re);
+        if (m && m.length) {
+          cleaned = cleaned.replace(r.re, r.rep);
+          findings.push({ name: r.name, count: m.length, samples: m.slice(0, 3).map(maskSample) });
+        }
+      });
+      var warns = [];
+      var emails = uniq((cleaned.match(/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/g) || [])
+        .filter(function(e){ return !/example\.com|__|your|noreply/i.test(e); }));
+      if (emails.length) warns.push('코드 안에 이메일 주소 ' + emails.length + '개가 남아 있어요: ' + emails.slice(0, 5).join(', ') + (emails.length > 5 ? ' 외' : ''));
+      if (/firebaseConfig|initializeApp\s*\(/i.test(cleaned)) warns.push('Firebase 설정이 들어 있어요. 고객은 새 Firebase 프로젝트 값으로 바꿔야 해요(README 안내 포함).');
+      if (/supabase/i.test(cleaned)) warns.push('Supabase 설정이 들어 있어요. 프로젝트 URL/anon key도 고객 계정 값으로 바꿔야 해요.');
+      if (/script\.google\.com\/macros/i.test(code) && !/script\.google\.com\/macros/i.test(cleaned)) warns.push('내부 Apps Script 배포 주소는 __YOUR_GAS_EXEC_URL__ 로 바꿔 두었어요. 고객 주소로 교체가 필요해요.');
+      if (bannerRemoved) warns.push('시연용 배너는 내보내기에서 자동으로 뺐어요.');
+
+      var target = currentFileName().replace(/^[\/\\]+/, '');
+      var isHtml = /\.html?$/i.test(target);
+      var appFileName = isHtml ? target : (target.split('/').pop() || 'app.js');
+      var readme = buildReadme({ appFileName: appFileName, isHtml: isHtml, findings: findings, warns: warns, bannerRemoved: bannerRemoved, originalLen: originalLen, cleanedLen: cleaned.length });
+      return { code: cleaned, appFileName: appFileName, isHtml: isHtml, readme: readme, findings: findings, warns: warns, bannerRemoved: bannerRemoved, originalLen: originalLen, cleanedLen: cleaned.length };
+    }
+
+    function pad2(n){ return (n < 10 ? '0' : '') + n; }
+    function stampNow(){
+      var d = new Date();
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    }
+
+    function buildReadme(meta){
+      var repo = repoNamespace();
+      var L = [];
+      var __sec = 0;
+      function sec(title){ __sec++; L.push('## ' + __sec + '. ' + title); L.push(''); }
+      L.push('# ' + repo + ' — 고객 전달 패키지');
+      L.push('');
+      L.push('이 패키지는 요청하신 앱 소스와 함께 전달드리는 안내 문서입니다.');
+      L.push('- 내보낸 시각: ' + stampNow() + ' (KST)');
+      L.push('- 구성: ' + meta.appFileName + ' (앱 소스) + README.md (이 문서)');
+      L.push('- 앱 크기: ' + Number(meta.cleanedLen).toLocaleString() + '자');
+      L.push('');
+      L.push('> 이 패키지에는 개인 토큰·내부 배포 주소가 포함되어 있지 않습니다. 앱을 공개하기 전에 아래 2번(키 교체)을 먼저 확인해 주세요.');
+      L.push('');
+      sec('GitHub Pages로 공개하는 방법');
+      L.push('1. github.com 에 로그인한 뒤 오른쪽 위 `+` → **New repository** 를 누릅니다.');
+      L.push('2. Repository name 에 영문 소문자·하이픈으로 이름을 적고(예: `' + repo + '`), Public 을 선택한 뒤 **Create repository** 를 누릅니다.');
+      L.push('3. 저장소 화면에서 **Add file → Upload files** 를 누르고 `' + meta.appFileName + '` 와 `README.md` 를 끌어다 놓은 뒤 **Commit changes** 를 누릅니다.');
+      L.push('   - 파일 이름은 반드시 `index.html` 이어야 첫 화면으로 열립니다. 다른 이름이면 `index.html` 로 바꿔 주세요.');
+      L.push('4. 저장소의 **Settings → 왼쪽 메뉴 Pages** 로 갑니다.');
+      L.push('5. **Source: Deploy from a branch**, **Branch: main / (root)** 를 고르고 **Save** 를 누릅니다.');
+      L.push('6. 1~2분 뒤 `https://<내깃허브아이디>.github.io/<저장소이름>/` 주소로 열립니다. (아이디·저장소 이름은 본인 것으로 바뀝니다.)');
+      L.push('7. 처음엔 404가 보일 수 있습니다. 최대 10분 정도 기다렸다가 새로고침해 보세요.');
+      L.push('');
+      L.push('### 아이폰 홈 화면 앱처럼 쓰기');
+      L.push('Safari로 위 주소를 연 뒤 하단 **공유 → 홈 화면에 추가** 를 누르면 앱처럼 실행됩니다. (카톡 인앱 브라우저에서는 추가가 안 됩니다.)');
+      L.push('');
+      sec('Firebase / API 키 교체 (공개 전 필수)');
+      L.push('이 패키지에는 안전을 위해 아래 자리표시자가 들어 있습니다. 실제 서비스 값을 발급받아 바꿔 주세요.');
+      L.push('');
+      L.push('| 자리표시자 | 무엇으로 바꾸나 |');
+      L.push('| --- | --- |');
+      L.push('| `__GOOGLE_API_KEY__` | Google Cloud Console → API 및 서비스 → 사용자 인증 정보 → 새 API 키 발급 |');
+      L.push('| `__API_KEY__` | 사용하는 AI·외부 서비스 콘솔에서 새 키 발급 |');
+      L.push('| `__YOUR_TOKEN__` | 서버 호출용 토큰(직접 발급) |');
+      L.push('| `__YOUR_GAS_EXEC_URL__` | 내 Google Apps Script 웹앱 배포 URL |');
+      L.push('| `__GITHUB_TOKEN_REMOVED__` | 필요하면 본인 GitHub 토큰(공개 파일에는 넣지 마세요) |');
+      L.push('');
+      L.push('### Firebase를 쓰는 경우');
+      L.push('1. Firebase 콘솔에서 새 프로젝트를 만들고 웹 앱을 추가합니다.');
+      L.push('2. 프로젝트 설정 → 내 앱 → SDK 설정 및 구성에서 `firebaseConfig` 값을 복사합니다.');
+      L.push('3. 소스 안의 `firebaseConfig` 에서 `apiKey`, `authDomain`, `projectId`, `storageBucket`, `messagingSenderId`, `appId` 를 모두 새 값으로 바꿉니다.');
+      L.push('4. Authentication(로그인 방식), Firestore/Storage 보안 규칙, 사용량 한도는 새 프로젝트 기준으로 다시 설정해야 합니다. 예전 프로젝트 규칙은 따라오지 않습니다.');
+      L.push('5. API 키는 HTML에 그대로 두면 누구나 볼 수 있습니다. 가능하면 서버(프록시)를 거쳐 호출하고, Cloud Console에서 키 사용 제한(HTTP 리퍼러 제한)을 걸어 주세요.');
+      L.push('');
+      L.push('### Google Apps Script를 쓰는 경우');
+      L.push('스프레드시트 등에 연결된 스크립트라면, 고객 계정으로 스크립트를 복사한 뒤 **배포 → 새 배포 → 웹 앱** 으로 다시 배포하고, 액세스 권한을 "모든 사용자"로 두고 나온 `/exec` 주소를 넣어 주세요.');
+      L.push('');
+      if (meta.findings.length) {
+        sec('내보낼 때 자동으로 지운 항목');
+        L.push('| 항목 | 개수 | 예시(가림 처리) |');
+        L.push('| --- | --- | --- |');
+        meta.findings.forEach(function(f){
+          L.push('| ' + f.name + ' | ' + f.count + ' | ' + (f.samples.join(', ') || '-') + ' |');
+        });
+        L.push('');
+      } else {
+        sec('내보낼 때 자동으로 지운 항목');
+        L.push('없음 — 코드에서 개인 토큰·내부 주소를 찾지 못했습니다.');
+        L.push('');
+      }
+      if (meta.warns.length) {
+        sec('전달 전에 확인해 주세요');
+        meta.warns.forEach(function(w){ L.push('- ' + w); });
+        L.push('');
+      }
+      sec('내 PC·휴대폰에서 먼저 열어보기');
+      if (meta.isHtml) {
+        L.push('- PC: 내려받은 `' + meta.appFileName + '` 파일을 더블클릭하면 브라우저에서 바로 열립니다.');
+        L.push('- 아이폰: 파일 앱에서 파일을 길게 눌러 **공유 → Safari로 열기** 를 선택합니다.');
+      } else {
+        L.push('- 이 파일은 빌드가 필요한 소스입니다. Node.js 설치 후 `npm install` → `npm run dev` 로 확인하거나, 담당 개발자에게 빌드를 요청해 주세요.');
+      }
+      L.push('- 처음 열었을 때 데이터가 비어 있는 것은 정상입니다. (예전 데이터는 넘어오지 않습니다.)');
+      L.push('');
+      sec('문의');
+      L.push('사용 중 막히는 부분은 전달드린 연락처로 알려 주세요. 화면 캡처와 함께 "어떤 버튼을 눌렀을 때" 알려주시면 더 빨리 확인할 수 있습니다.');
+      L.push('');
+      return L.join('\n');
+    }
+
+    window.dealCleanExport = function(){
+      var p = null;
+      try { p = buildCleanPayload(); } catch(e){ toast('내보내기 준비 실패: ' + (e && e.message ? e.message : e), 'err'); return; }
+      if (!p) return toast('내보낼 코드가 없어요. 에디터나 저장된 초안을 확인해 주세요.', 'err');
+      _payload = p;
+      renderCleanModal();
+      var m = el('dealCleanModal');
+      if (m) { m.style.display = 'flex'; try { document.body.classList.add('modal-open'); } catch(e){} }
+    };
+    window.closeDealCleanModal = function(){
+      var m = el('dealCleanModal'); if (m) m.style.display = 'none';
+      try { document.body.classList.remove('modal-open'); } catch(e){}
+    };
+
+    function renderCleanModal(){
+      var box = el('dealCleanSummary');
+      if (!box || !_payload) return;
+      var p = _payload;
+      var html = '';
+      html += '<div style="font-weight:900;font-size:11.5px;margin-bottom:4px;">📦 ' + escapeMini(p.appFileName) + ' + README.md</div>';
+      html += '<div style="opacity:.7;margin-bottom:6px;">앱 크기 ' + Number(p.cleanedLen).toLocaleString() + '자' +
+              (p.bannerRemoved ? ' · 시연 배너 제거됨' : '') + '</div>';
+      if (p.findings.length) {
+        html += '<div style="font-weight:800;margin:6px 0 2px;color:#b45309;">🔒 자동 제거한 항목</div>';
+        p.findings.forEach(function(f){
+          html += '<div style="font-size:10px;line-height:1.5;">· ' + escapeMini(f.name) + ' <b>' + f.count + '개</b> <span style="opacity:.6;">(' + escapeMini(f.samples.join(', ')) + ')</span></div>';
+        });
+      } else {
+        html += '<div style="color:#047857;font-size:10px;margin-top:4px;">✅ 개인 토큰·내부 주소를 찾지 못했어요.</div>';
+      }
+      if (p.warns.length) {
+        html += '<div style="font-weight:800;margin:8px 0 2px;color:#1d4ed8;">ℹ️ 전달 전 확인</div>';
+        p.warns.forEach(function(w){ html += '<div style="font-size:10px;line-height:1.5;">· ' + escapeMini(w) + '</div>'; });
+      }
+      html += '<div style="margin-top:8px;font-size:9.5px;opacity:.6;line-height:1.5;">README.md 에 GitHub Pages 켜는 순서와 Firebase·API 키 교체 안내가 들어 있어요.</div>';
+      box.innerHTML = html;
+    }
+    function escapeMini(s){
+      return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
+        return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' })[c];
+      });
+    }
+
+    /* ---------- ZIP (무압축 store, 순수 JS) ---------- */
+    function crc32(u8){
+      var crc = 0xFFFFFFFF;
+      for (var i = 0; i < u8.length; i++) {
+        crc ^= u8[i];
+        for (var k = 0; k < 8; k++) crc = (crc & 1) ? ((crc >>> 1) ^ 0xEDB88320) : (crc >>> 1);
+      }
+      return (crc ^ 0xFFFFFFFF) >>> 0;
+    }
+    function zipFiles(files){
+      var enc = new TextEncoder();
+      var parts = [], central = [], offset = 0;
+      var d = new Date();
+      var dosTime = ((d.getHours() << 11) | (d.getMinutes() << 5) | Math.floor(d.getSeconds() / 2)) & 0xFFFF;
+      var dosDate = (((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()) & 0xFFFF;
+      files.forEach(function(f){
+        var nameU8 = enc.encode(f.name);
+        var data = f.data;
+        var crc = crc32(data);
+        var lh = new Uint8Array(30 + nameU8.length);
+        var dv = new DataView(lh.buffer);
+        dv.setUint32(0, 0x04034b50, true);
+        dv.setUint16(4, 20, true);
+        dv.setUint16(6, 0x0800, true);
+        dv.setUint16(8, 0, true);
+        dv.setUint16(10, dosTime, true);
+        dv.setUint16(12, dosDate, true);
+        dv.setUint32(14, crc, true);
+        dv.setUint32(18, data.length, true);
+        dv.setUint32(22, data.length, true);
+        dv.setUint16(26, nameU8.length, true);
+        dv.setUint16(28, 0, true);
+        lh.set(nameU8, 30);
+        parts.push(lh, data);
+
+        var ch = new Uint8Array(46 + nameU8.length);
+        var cv = new DataView(ch.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, dosTime, true);
+        cv.setUint16(14, dosDate, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, data.length, true);
+        cv.setUint32(24, data.length, true);
+        cv.setUint16(28, nameU8.length, true);
+        cv.setUint32(42, offset, true);
+        ch.set(nameU8, 46);
+        central.push(ch);
+        offset += lh.length + data.length;
+      });
+      var centralSize = central.reduce(function(a, b){ return a + b.length; }, 0);
+      var end = new Uint8Array(22);
+      var ev = new DataView(end.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(8, files.length, true);
+      ev.setUint16(10, files.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      return new Blob(parts.concat(central, [end]), { type:'application/zip' });
+    }
+
+    function downloadBlob(blob, filename){
+      try {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.rel = 'noopener';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        try { a.click(); } catch(e){ window.open(url, '_blank'); }
+        setTimeout(function(){
+          try { document.body.removeChild(a); } catch(e){}
+          URL.revokeObjectURL(url);
+        }, 5000);
+        return true;
+      } catch(e){
+        toast('다운로드 실패: ' + (e && e.message ? e.message : e), 'err');
+        return false;
+      }
+    }
+    function zipName(){
+      var d = new Date();
+      var day = '' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+      return repoNamespace() + '_' + day + '_고객전달.zip';
+    }
+
+    window.dealDownloadZip = function(){
+      if (!_payload) return toast('먼저 클린 내보내기를 준비해 주세요.', 'err');
+      try {
+        var enc = new TextEncoder();
+        var blob = zipFiles([
+          { name: _payload.appFileName, data: enc.encode(_payload.code) },
+          { name: 'README.md', data: enc.encode(_payload.readme) }
+        ]);
+        if (downloadBlob(blob, zipName())) {
+          toast('📦 ZIP 다운로드 시작 — 앱 + README.md', 'ok');
+          try { if (typeof log === 'function') log('📦 클린 내보내기 ZIP: ' + zipName() + ' (제거 ' + _payload.findings.length + '종)', 'ok'); } catch(e){}
+        }
+      } catch(e){ toast('ZIP 생성 실패: ' + (e && e.message ? e.message : e) + ' — [앱만]으로 받아보세요.', 'err'); }
+    };
+    window.dealDownloadHtmlOnly = function(){
+      if (!_payload) return toast('먼저 클린 내보내기를 준비해 주세요.', 'err');
+      var enc = new TextEncoder();
+      downloadBlob(new Blob([enc.encode(_payload.code)], { type:'text/html;charset=utf-8' }), _payload.appFileName);
+      toast('📄 앱 소스 다운로드 — ' + _payload.appFileName, 'ok');
+    };
+    window.dealDownloadReadmeOnly = function(){
+      if (!_payload) return toast('먼저 클린 내보내기를 준비해 주세요.', 'err');
+      var enc = new TextEncoder();
+      downloadBlob(new Blob([enc.encode(_payload.readme)], { type:'text/markdown;charset=utf-8' }), 'README.md');
+      toast('📝 README.md 다운로드', 'ok');
+    };
+    window.dealCopyReadme = function(){
+      if (!_payload) return toast('먼저 클린 내보내기를 준비해 주세요.', 'err');
+      if (typeof window.copyToClipboard === 'function') { window.copyToClipboard(_payload.readme, 'README'); return; }
+      try { navigator.clipboard.writeText(_payload.readme); toast('📋 README 복사 완료!', 'ok'); } catch(e){ toast('복사 실패', 'err'); }
+    };
+
+    /* ---------- 미리보기에 배너 주입 (기존 함수는 그대로 두고 앞에서만 감싼다) ---------- */
+    function patchPreviewForBanner(){
+      if (typeof window.showLivePreviewCurrent !== 'function' || window._dealPreviewPatched) return;
+      var orig = window.showLivePreviewCurrent;
+      window._dealPreviewPatched = true;
+      window.showLivePreviewCurrent = function(customCode, customTitle){
+        try {
+          if (isBannerOn() && !window._perfPaused) {
+            var code = (typeof customCode === 'string' && customCode.length) ? customCode : appCode();
+            if (code && code.indexOf(BANNER_START) === -1 && isBannerInjectable(code)) {
+              return orig.call(this, insertBanner(code), customTitle);
+            }
+          }
+        } catch(e){}
+        return orig.apply(this, arguments);
+      };
+    }
+
+    function initDealTools(){
+      try { patchPreviewForBanner(); } catch(e){}
+      try { refreshUI(); } catch(e){}
+      try {
+        var rs = el('repoSelect');
+        if (rs && !rs._dealHooked) {
+          rs._dealHooked = true;
+          rs.addEventListener('change', function(){
+            setTimeout(function(){ try{ refreshUI(); }catch(e){} }, 30);
+            setTimeout(function(){ try{ refreshUI(); }catch(e){} }, 900);
+          });
+        }
+      } catch(e){}
+      try {
+        if (typeof window.updateActiveRepoDisplay === 'function' && !window._dealUARDPatched) {
+          var origU = window.updateActiveRepoDisplay;
+          window._dealUARDPatched = true;
+          window.updateActiveRepoDisplay = function(){
+            var r = origU.apply(this, arguments);
+            try { refreshUI(); } catch(e){}
+            return r;
+          };
+        }
+      } catch(e){}
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initDealTools);
+    else initDealTools();
+    window.addEventListener('load', function(){
+      try { patchPreviewForBanner(); refreshUI(); } catch(e){}
+    });
+  })();
 </script>
   <!-- v9.0.32: 빌드 내용 확인 팝업 - 중요 -->
   <div id="buildConfirmModal" class="fixed inset-0 z-[10002] hidden" style="display:none">
@@ -9150,6 +9747,30 @@ function startApp() {
       <div class="p-3 bg-gray-50 dark:bg-gray-800 border-t flex gap-2 justify-end">
         <button onclick="closeBuildConfirmModal(false)" class="btn flex-1 py-3 text-[12px] font-bold">🚫 취소</button>
         <button id="buildConfirmOkBtn" onclick="closeBuildConfirmModal(true)" class="btn btn-yellow flex-1 py-3 text-[12px] font-black">✅ 확인 - 빌드 진행</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- v9.5.6 NEW: 📦 클린 내보내기 확인 모달 -->
+  <div id="dealCleanModal" class="drive-modal" style="display:none;">
+    <div class="drive-modal-content" style="max-width:520px;">
+      <div class="drive-modal-header border-b border-gray-200 dark:border-gray-700">
+        <div class="font-bold text-[13px]">📦 클린 내보내기 (고객 전달용)</div>
+        <button type="button" onclick="closeDealCleanModal()" class="btn text-[12px] py-1 px-2">✕</button>
+      </div>
+      <div class="p-3 flex flex-col gap-2 drive-modal-body">
+        <div id="dealCleanSummary" class="text-[10.5px] leading-relaxed"></div>
+        <div class="grid grid-cols-1 gap-1.5 mt-1">
+          <button type="button" onclick="dealDownloadZip()" class="btn btn-emerald py-3 text-[12px] font-black w-full">⬇️ ZIP 다운로드 (앱 + README)</button>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" onclick="dealDownloadHtmlOnly()" class="btn py-2.5 text-[11px] w-full">📄 앱 소스만</button>
+            <button type="button" onclick="dealDownloadReadmeOnly()" class="btn py-2.5 text-[11px] w-full">📝 README만</button>
+          </div>
+          <button type="button" onclick="dealCopyReadme()" class="btn py-2.5 text-[11px] w-full" style="background:#f8fafc;color:#334155;border-color:#e2e8f0">📋 README 복사 (카톡·메일로 바로 전달)</button>
+        </div>
+        <div class="text-[9.5px] opacity-60 leading-relaxed">ZIP이 열리지 않으면 [앱 소스만]으로 HTML을 받고 README는 복사해서 함께 보내주세요. 원본 코드는 이 화면에서 바뀌지 않아요.</div>
+        <button type="button" onclick="closeDealCleanModal()" class="btn w-full py-2.5 text-[11px]">닫기</button>
       </div>
     </div>
   </div>
