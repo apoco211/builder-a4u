@@ -8309,7 +8309,8 @@ ${contextConstraint}`;
     if (!box) return;
     const pat = getGitHubPat();
     if (!pat || pat.length < 10) {
-      box.innerHTML = '<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px;">⚠️ 설정 탭에 GitHub PAT가 없습니다. 토큰을 저장한 뒤 [🔄 다시 확인]을 눌러 주세요.</div>';
+      box.innerHTML = '<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px;line-height:1.55;">⚠️ 설정 탭에 GitHub PAT가 없습니다. 토큰을 저장한 뒤 [🔄 다시 확인]을 눌러 주세요.'
+        + '<br><span style="opacity:.75">미리보기 화면에서는 폰에 저장된 토큰을 읽을 수 없어 이 경고가 뜹니다. 실제 앱(라이브)에서 열면 바로 확인됩니다.</span></div>';
       return;
     }
     box.innerHTML = '⏳ 토큰 권한을 확인하는 중…';
@@ -8378,7 +8379,7 @@ ${contextConstraint}`;
       ownerSel.innerHTML = '<option value="">PAT 없음</option>';
       repoSel.innerHTML = '<option value="">PAT 없음</option>';
       const info = $('aiwPackInfo');
-      if (info) info.innerHTML = '<span style="color:#b45309">⚠️ 설정 탭에서 GitHub PAT를 먼저 저장해 주세요.</span>';
+      if (info) info.innerHTML = '<span style="color:#b45309">⚠️ 설정 탭에서 GitHub PAT를 먼저 저장해 주세요. (미리보기 화면에서는 토큰을 읽지 못해 비어 보입니다)</span>';
       return;
     }
     try {
