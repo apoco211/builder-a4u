@@ -65,24 +65,13 @@ jobs:
           COMMENT_BODY: ${{ github.event.comment.body || inputs.comment_body }}
         run: |
           python3 - << 'PY'
-          import json, os, sys, urllib.request, urllib.error
+          import json, os, sys, urllib.request
 
-          # ── 상수 (엔드포인트·모델명은 서비스가 바뀌면 여기만 고치면 됩니다) ──
-          OR_MODELS_URL = "https://openrouter.ai/api/v1/models"
-          OR_CHAT_URL = "https://openrouter.ai/api/v1/chat/completions"
-          CF_RUN_URL = "https://api.cloudflare.com/client/v4/accounts/{acct}/ai/run/{model}"
-          # Cloudflare Workers AI 텍스트 모델 — llama-3.1-8b 계열은 2026-11-20 deprecated 라서
-          # 현재 카탈로그(developers.cloudflare.com/workers-ai/models)의 비-deprecated 소형 모델을 씁니다.
-          # 무료 한도: 하루 10,000 뉴런 / 분당 300회. 모델이 사라지면 이 줄만 교체하세요.
-          CF_MODELS = (
-              "@cf/meta/llama-4-scout-17b-16e-instruct",
-              "@cf/google/gemma-4-26b-a4b-it",
-          )
-
-          attempts = []  # 각 제공자 시도 결과(코드) — 맨 끝에 로그로 남깁니다
-
-          def code_of(e):
-              return getattr(e, "code", None) or getattr(e, "errno", None) or type(e).__name__
+          # 체인 정의는 .github/scripts/free_ai.py 한 곳에만 둡니다(워크플로 안에 복사본 없음).
+          # 예전에는 같은 체인이 이 파일에 인라인으로 복사돼 있어, UA 추가(PR #19)와
+          # 채팅 모델 우선 정렬(PR #21) 같은 수정이 @worker 쪽에 빠지는 드리프트가 있었습니다.
+          sys.path.insert(0, os.path.join(os.getcwd(), ".github", "scripts"))
+          from free_ai import ask, attempts_line
 
           title = os.environ.get("ISSUE_TITLE", "")
           body = os.environ.get("ISSUE_BODY", "")
@@ -92,212 +81,14 @@ jobs:
               f"[이슈 제목]\n{title}\n\n[이슈 본문]\n{body[:3000]}\n\n[요청 댓글]\n{comment[:2000]}"
           )
 
-          answer = None
-          used = None
-          failed = False
+          # Gemini → Groq → OpenRouter(:free) → Cloudflare → Pollinations 순서, 키 없는 단계는 건너뜀
+          answer, used, attempts = ask(prompt, max_tokens=4000, temperature=0.2)
+          print("각 제공자 시도 결과:", attempts_line(attempts))
 
-          # 1. Gemini 무료 티어 — 키로 쓸 수 있는 모델을 조회해 고른다 (모델명이 바뀌어도 계속 동작)
-          g_key = os.environ.get("GEMINI_API_KEY", "").strip()
-          g_err = ""
-          if g_key and not answer:
-              candidates = []
-              try:
-                  url = f"https://generativelanguage.googleapis.com/v1beta/models?key={g_key}"
-                  with urllib.request.urlopen(url, timeout=30) as r:
-                      data = json.loads(r.read().decode())
-                  candidates = [
-                      m["name"].split("/")[-1]
-                      for m in data.get("models", [])
-                      if "generateContent" in (m.get("supportedGenerationMethods") or [])
-                  ]
-                  candidates.sort(key=lambda n: (0 if ("flash-lite" in n or "hydrogen" in n) else 1 if "flash" in n else 2, n))
-              except Exception as e:
-                  print("Gemini model list failed:", e)
-                  candidates = ["gemini-3.5-flash-lite", "gemini-4-hydrogen", "gemini-3.6-flash"]
-              for mid in candidates[:4]:
-                  try:
-                      req = urllib.request.Request(
-                          f"https://generativelanguage.googleapis.com/v1beta/models/{mid}:generateContent?key={g_key}",
-                          data=json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode(),
-                          headers={"Content-Type": "application/json"},
-                      )
-                      with urllib.request.urlopen(req, timeout=45) as r:
-                          res = json.loads(r.read().decode())
-                          answer = res["candidates"][0]["content"]["parts"][0]["text"]
-                          used = f"Gemini {mid} (무료 티어)"
-                          break
-                  except Exception as e:
-                      g_err = f"{type(e).__name__} {code_of(e)}"
-                      print(f"Gemini {mid} failed:", e)
-              attempts.append(("Gemini", "성공" if used and used.startswith("Gemini") else (g_err or "실패")))
-          elif not g_key:
-              attempts.append(("Gemini", "키 없음(건너뜀)"))
-
-          # 2. Groq 무료 티어 — 키로 모델 목록을 조회해 첫 모델 사용
-          q_key = os.environ.get("GROQ_API_KEY", "").strip()
-          q_err = ""
-          if q_key and not answer:
-              try:
-                  req = urllib.request.Request(
-                      "https://api.groq.com/openai/v1/models",
-                      headers={"Authorization": f"Bearer {q_key}"},
-                  )
-                  with urllib.request.urlopen(req, timeout=30) as r:
-                      models = [m["id"] for m in json.loads(r.read().decode()).get("data", [])]
-                  models.sort(key=lambda n: (0 if ("llama" in n and "70b" in n) else 1 if "llama" in n else 2, n))
-                  for mid in models[:3]:
-                      try:
-                          req = urllib.request.Request(
-                              "https://api.groq.com/openai/v1/chat/completions",
-                              data=json.dumps({
-                                  "model": mid,
-                                  "messages": [{"role": "user", "content": prompt}],
-                              }).encode(),
-                              headers={"Content-Type": "application/json", "Authorization": f"Bearer {q_key}"},
-                          )
-                          with urllib.request.urlopen(req, timeout=45) as r:
-                              res = json.loads(r.read().decode())
-                              answer = res["choices"][0]["message"]["content"]
-                              used = f"Groq {mid} (무료 티어)"
-                              break
-                      except Exception as e:
-                          q_err = f"{type(e).__name__} {code_of(e)}"
-                          print(f"Groq {mid} failed:", e)
-              except Exception as e:
-                  q_err = f"{type(e).__name__} {code_of(e)}"
-                  print("Groq failed:", e)
-              attempts.append(("Groq", "성공" if used and used.startswith("Groq") else (q_err or "실패")))
-          elif not q_key:
-              attempts.append(("Groq", "키 없음(건너뜀)"))
-
-          # 3. OpenRouter 무료 모델(:free) — 키로 모델 목록을 조회해 무료 모델을 골라 호출
-          #    무료 한도: 분당 20회, 하루 50회($10 이상 충전 이력이 있으면 1,000회)
-          #    키가 없으면 조용히 건너뛰고 다음 단계로 넘어갑니다.
-          or_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
-          or_err = ""
-          if or_key and not answer:
-              try:
-                  req = urllib.request.Request(
-                      OR_MODELS_URL,
-                      headers={"Authorization": f"Bearer {or_key}"},
-                  )
-                  with urllib.request.urlopen(req, timeout=30) as r:
-                      or_models = json.loads(r.read().decode()).get("data", [])
-                  free = [
-                      m for m in or_models
-                      if m.get("id", "").endswith(":free")
-                      and "text" in ((m.get("architecture") or {}).get("output_modalities") or ["text"])
-                  ]
-                  if not free:
-                      # :free 표기가 없어진 경우 — 가격이 0인 모델로 대체
-                      free = [
-                          m for m in or_models
-                          if str((m.get("pricing") or {}).get("prompt")) in ("0", "0.0")
-                          and str((m.get("pricing") or {}).get("completion")) in ("0", "0.0")
-                      ]
-                  free.sort(key=lambda m: (
-                      0 if any(k in m["id"] for k in ("gpt-oss", "llama", "qwen", "gemma", "mistral")) else 1,
-                      -(m.get("context_length") or 0),
-                      m["id"],
-                  ))
-                  or_err = "무료 모델 없음"
-                  for m in free[:3]:
-                      try:
-                          req = urllib.request.Request(
-                              OR_CHAT_URL,
-                              data=json.dumps({
-                                  "model": m["id"],
-                                  "messages": [{"role": "user", "content": prompt}],
-                              }).encode(),
-                              headers={
-                                  "Content-Type": "application/json",
-                                  "Authorization": f"Bearer {or_key}",
-                                  "HTTP-Referer": "https://github.com/apoco211/builder-a4u",
-                                  "X-Title": "builder-a4u free worker",
-                              },
-                          )
-                          with urllib.request.urlopen(req, timeout=40) as r:
-                              res = json.loads(r.read().decode())
-                          text = ((res.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
-                          if text.strip():
-                              answer = text
-                              used = f"OpenRouter {m['id']} (무료 모델)"
-                              break
-                          or_err = "빈 응답"
-                          print(f"OpenRouter {m['id']} empty answer")
-                      except Exception as e:
-                          if code_of(e) in (402, 429):
-                              or_err = f"한도 초과 HTTP {code_of(e)}"
-                              print(f"OpenRouter {m['id']} quota:", e)
-                              break
-                          or_err = f"{type(e).__name__} {code_of(e)}"
-                          print(f"OpenRouter {m['id']} failed:", e)
-              except Exception as e:
-                  or_err = f"{type(e).__name__} {code_of(e)}"
-                  print("OpenRouter failed:", e)
-              attempts.append(("OpenRouter", "성공" if used and used.startswith("OpenRouter") else or_err))
-          elif not or_key:
-              attempts.append(("OpenRouter", "키 없음(건너뜀)"))
-
-          # 4. Cloudflare Workers AI — 토큰과 계정 ID 둘 다 있어야 동작, 없으면 이 단계만 건너뜀
-          #    무료 한도: 하루 10,000 뉴런 / 분당 300회
-          cf_token = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
-          cf_acct = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
-          cf_err = ""
-          if cf_token and cf_acct and not answer:
-              for mid in CF_MODELS:
-                  try:
-                      req = urllib.request.Request(
-                          CF_RUN_URL.format(acct=cf_acct, model=mid),
-                          data=json.dumps({
-                              "messages": [{"role": "user", "content": prompt}],
-                              "max_tokens": 2048,
-                          }).encode(),
-                          headers={
-                              "Content-Type": "application/json",
-                              "Authorization": f"Bearer {cf_token}",
-                          },
-                      )
-                      with urllib.request.urlopen(req, timeout=40) as r:
-                          res = json.loads(r.read().decode())
-                      result = res.get("result")
-                      text = result.get("response") if isinstance(result, dict) else result
-                      text = text.strip() if isinstance(text, str) else ""
-                      if text:
-                          answer = text
-                          used = f"Cloudflare Workers AI {mid} (무료 1만 뉴런/일)"
-                          break
-                      cf_err = "빈 응답"
-                      print(f"Cloudflare {mid} empty answer:", res.get("errors"))
-                  except Exception as e:
-                      cf_err = f"{type(e).__name__} {code_of(e)}"
-                      print(f"Cloudflare {mid} failed:", e)
-              attempts.append(("Cloudflare", "성공" if used and used.startswith("Cloudflare") else cf_err))
-          elif not (cf_token and cf_acct):
-              attempts.append(("Cloudflare", "키 없음(건너뜀)"))
-
-          # 5. 키가 필요 없는 무료 폴백 (Pollinations 익명 티어 — 회원가입·카드 없음)
-          if not answer:
-              try:
-                  req = urllib.request.Request(
-                      "https://text.pollinations.ai/openai",
-                      data=json.dumps({
-                          "model": "openai-fast",
-                          "messages": [{"role": "user", "content": prompt}],
-                      }).encode(),
-                      headers={"Content-Type": "application/json"},
-                  )
-                  with urllib.request.urlopen(req, timeout=60) as r:
-                      res = json.loads(r.read().decode())
-                      answer = res["choices"][0]["message"]["content"]
-                      used = "Pollinations openai-fast (키 불필요·익명 무료)"
-              except Exception as e:
-                  answer = f"무료 워커 호출에 모두 실패했습니다: {e}"
-                  used = "오류"
-                  failed = True
-              attempts.append(("Pollinations", "성공" if used and used.startswith("Pollinations") else "실패"))
-
-          print("각 제공자 시도 결과:", ", ".join(f"{k}={v}" for k, v in attempts))
+          failed = not answer
+          if failed:
+              answer = f"무료 워커 호출에 모두 실패했습니다. ({attempts_line(attempts)})"
+              used = "오류"
 
           comment_out = f"🤖 **{used}**\n\n{answer}"
           issue_num = os.environ["ISSUE_NUMBER"]
@@ -309,6 +100,7 @@ jobs:
                   "Accept": "application/vnd.github+json",
                   "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
                   "Content-Type": "application/json",
+                  "User-Agent": "builder-a4u-worker/1.0",
               },
               method="POST",
           )
