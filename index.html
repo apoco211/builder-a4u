@@ -526,6 +526,7 @@ window.__perfToggle = function(){
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
         <span id="currentActiveRepoDisplay" class="text-blue-600 dark:text-blue-400">builder-a4u</span>
+        <span id="repoFavBadge" title="즐겨찾기 아님" style="margin-left:1px;font-size:8.5px;line-height:15px;white-space:nowrap;color:var(--muted);">♡</span>
         <span id="dealStatusBadge" onclick="dealJumpToCard(event)" title="수주 상태 · 눌러서 수주·이관 도구 열기" style="cursor:pointer;margin-left:1px;padding:0 5px;border-radius:999px;border:1px solid #cbd5e1;background:#f1f5f9;color:#475569;font-size:8.5px;line-height:15px;font-weight:900;white-space:nowrap;">⚪ 일반</span>
       </div>
     </div>
@@ -4630,6 +4631,7 @@ ${contextConstraint}`;
     try{ localStorage.setItem('builder_fav_repos_updatedAt', String(now)); }catch(e){}
     try{ loadRepos(); }catch(e){}
     renderFavRepoManagerList();
+    if (name === currentRepo) updateActiveRepoDisplay();
     showToast(favs.includes(name) ? '♥ ' + name + ' 즐겨찾기 추가됨 - Drive에 저장 중...' : '♡ ' + name + ' 즐겨찾기 해제됨 - Drive에 저장 중...', 'ok');
     if (isGoogleLoggedIn()) { try{ const ok = await pushFavReposToDrive(); if (ok) showToast('☁️ Drive 저장됨 - PC/폰 다른 기기에서도 보여요', 'ok'); }catch(e){} }
     else showToast('💡 로그인하면 다른 기기에도 동기화돼요 - 지금은 이 기기에만 저장됨', 'info');
@@ -8976,6 +8978,13 @@ function setupEventListeners() {
   function updateActiveRepoDisplay() {
     const el = $('currentActiveRepoDisplay');
     if (el) el.textContent = currentRepo || 'builder-a4u';
+    const favBadge = $('repoFavBadge');
+    if (favBadge) {
+      const isFav = getFavRepos().includes(currentRepo || 'builder-a4u');
+      favBadge.textContent = isFav ? '♥' : '♡';
+      favBadge.title = isFav ? '즐겨찾기' : '즐겨찾기 아님';
+      favBadge.style.color = isFav ? '#f59e0b' : 'var(--muted)';
+    }
     // 탭 타이틀도 업데이트
     try {
       const titleEl = document.querySelector('h1');
