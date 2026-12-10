@@ -41,8 +41,20 @@ def _code(e):
     return getattr(e, "code", None) or getattr(e, "errno", None) or type(e).__name__
 
 
+# User-Agent가 없는 요청은 Groq 앞단 Cloudflare WAF가 봇으로 보고 `403 Error 1010`으로 막는다.
+# 모든 요청에 기본 UA를 붙이고, 호출부가 직접 넘긴 UA가 있으면 그 값을 그대로 쓴다.
+DEFAULT_USER_AGENT = "builder-a4u-worker/1.0"
+
+
+def _with_default_ua(headers):
+    h = dict(headers or {})
+    if not any(k.lower() == "user-agent" for k in h):
+        h["User-Agent"] = DEFAULT_USER_AGENT
+    return h
+
+
 def _get_json(url, headers=None, timeout=30):
-    req = urllib.request.Request(url, headers=headers or {})
+    req = urllib.request.Request(url, headers=_with_default_ua(headers))
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode())
 
@@ -50,7 +62,9 @@ def _get_json(url, headers=None, timeout=30):
 def _post_json(url, payload, headers=None, timeout=60):
     h = {"Content-Type": "application/json"}
     h.update(headers or {})
-    req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers=h)
+    req = urllib.request.Request(
+        url, data=json.dumps(payload).encode(), headers=_with_default_ua(h)
+    )
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode())
 
