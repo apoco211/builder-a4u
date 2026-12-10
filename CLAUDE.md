@@ -87,7 +87,8 @@
   `PUT /repos/{owner}/{repo}/contents/...` 로 커밋한다. **배포 원본은 `ai-worker-pack/` 폴더다.**
 - 이 저장소 자신이 쓰는 `.github/`(루트) 사본과 `ai-worker-pack/`이 갈라지면 사용자마다 다른 워커가 깔린다.
   워커 스크립트·워크플로를 고칠 때는 **두 곳을 함께** 맞춘다.
-- 마법사 읽기 순서: `raw.githubusercontent.com`(main) → GitHub Contents API → 폰 `localStorage` 캐시.
+- 마법사 읽기 순서: 폰 캐시(24h) → `raw.githubusercontent.com`(main) → GitHub Contents API → **index.html 내장 사본(gzip)**.
+- 팩을 고치면 `python3 ai-worker-pack/embed_ai_worker_pack.py`로 내장 사본을 다시 굽는다(안 구우면 병합 전 미리보기에서 옛 팩이 나간다).
 - 새 레포 만들기 모달은 `GET /user/orgs`로 개인/조직을 고르고(`POST /user/repos` 또는 `POST /orgs/{org}/repos`),
   체크되어 있으면 레포 생성 직후 워커 6개 파일을 자동 커밋한다.
 - 조직(org) 레포는 **생성 + 워커 설치까지만** 앱에서 자동이다. 앱의 편집·배포 경로는 소유자 = 로그인을
