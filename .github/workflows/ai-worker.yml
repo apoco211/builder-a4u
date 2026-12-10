@@ -1,0 +1,123 @@
+name: Free AI Worker
+
+on:
+  issue_comment:
+    types: [created]
+  issues:
+    types: [opened]
+
+jobs:
+  worker:
+    if: |
+      (github.event.comment.user.login == 'apoco211' || github.event.issue.user.login == 'apoco211')
+      && (contains(github.event.comment.body || '', '@worker') || contains(github.event.issue.body || '', '@worker') || contains(github.event.comment.body || '', '@free') || contains(github.event.issue.body || '', '@free'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+      models: read
+
+    steps:
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: 무료 AI 워커 실행 및 댓글 등록
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
+        run: |
+          python3 - << 'PY'
+          import json, os, urllib.request, urllib.error
+
+          title = os.environ.get("ISSUE_TITLE", "")
+          body = os.environ.get("ISSUE_BODY", "")
+          comment = os.environ.get("COMMENT_BODY", "")
+          prompt = (
+              "당신은 Builder-a4u 저장소의 무료 AI 워커입니다. 한국어로 간결하고 실용적으로 답하세요.\n\n"
+              f"[이슈 제목]\n{title}\n\n[이슈 본문]\n{body[:3000]}\n\n[요청 댓글]\n{comment[:2000]}"
+          )
+
+          answer = None
+          used = None
+
+          # 1. Gemini 무료 티어
+          g_key = os.environ.get("GEMINI_API_KEY", "").strip()
+          if g_key and not answer:
+              try:
+                  url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={g_key}"
+                  req = urllib.request.Request(
+                      url,
+                      data=json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode(),
+                      headers={"Content-Type": "application/json"},
+                  )
+                  with urllib.request.urlopen(req, timeout=45) as r:
+                      res = json.loads(r.read().decode())
+                      answer = res["candidates"][0]["content"]["parts"][0]["text"]
+                      used = "Gemini 2.5 Flash (무료 티어)"
+              except Exception as e:
+                  print("Gemini failed:", e)
+
+          # 2. Groq 무료 티어
+          q_key = os.environ.get("GROQ_API_KEY", "").strip()
+          if q_key and not answer:
+              try:
+                  req = urllib.request.Request(
+                      "https://api.groq.com/openai/v1/chat/completions",
+                      data=json.dumps({
+                          "model": "llama-3.3-70b-versatile",
+                          "messages": [{"role": "user", "content": prompt}],
+                      }).encode(),
+                      headers={"Content-Type": "application/json", "Authorization": f"Bearer {q_key}"},
+                  )
+                  with urllib.request.urlopen(req, timeout=45) as r:
+                      res = json.loads(r.read().decode())
+                      answer = res["choices"][0]["message"]["content"]
+                      used = "Groq Llama 3.3 70B (무료 티어)"
+              except Exception as e:
+                  print("Groq failed:", e)
+
+          # 3. GitHub Models 기본 폴백 (별도 키 불필요)
+          if not answer:
+              try:
+                  req = urllib.request.Request(
+                      "https://models.inference.ai.azure.com/chat/completions",
+                      data=json.dumps({
+                          "model": "gpt-4o-mini",
+                          "messages": [{"role": "user", "content": prompt}],
+                      }).encode(),
+                      headers={"Content-Type": "application/json", "Authorization": f"Bearer {os.environ['GH_TOKEN']}"},
+                  )
+                  with urllib.request.urlopen(req, timeout=45) as r:
+                      res = json.loads(r.read().decode())
+                      answer = res["choices"][0]["message"]["content"]
+                      used = "GitHub Models (gpt-4o-mini, 기본 무료)"
+              except Exception as e:
+                  answer = f"무료 워커 호출에 모두 실패했습니다: {e}"
+                  used = "오류"
+
+          comment_out = f"🤖 **{used}**\n\n{answer}"
+          issue_num = os.environ["ISSUE_NUMBER"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          req = urllib.request.Request(
+              f"https://api.github.com/repos/{repo}/issues/{issue_num}/comments",
+              data=json.dumps({"body": comment_out}).encode(),
+              headers={
+                  "Accept": "application/vnd.github+json",
+                  "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+                  "Content-Type": "application/json",
+              },
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=30) as r:
+              print("Posted comment:", r.status)
+          PY
