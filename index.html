@@ -23,7 +23,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.5.10</title>
+  <title>Builder-a4u v9.6.0</title>
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -501,7 +501,7 @@ window.__perfToggle = function(){
 <body class="" style="">
 <div id="gateOverlay" style="display: block; position: fixed; inset: 0px; z-index: 9999; background: rgb(255, 255, 255); color: rgb(17, 17, 17); color-scheme: light; padding: 20px; overflow: auto;">
   <!-- BUILD_VERSION: 첫로그인 버전라벨. <title>의 버전에서 자동 동기화됨. 앞으로 버전 올릴 땐 title + 아래 h1만 바꾸면 라벨도 따라감 -->
-  <h2 style="font-size:16px;font-weight:900;">빌더 입장 <span id="gateVersionLabel" style="font-size:11px;font-weight:600;color:#888;">(v9.5.10)</span></h2>
+  <h2 style="font-size:16px;font-weight:900;">빌더 입장 <span id="gateVersionLabel" style="font-size:11px;font-weight:600;color:#888;">(v9.6.0)</span></h2>
   <script>(function(){try{var m=(document.title||"").match(/v\d+\.\d+\.\d+/);var el=document.getElementById("gateVersionLabel");if(m&&el)el.textContent="("+m[0]+")";}catch(e){}})();</script>
   <p id="gateMsg" style="font-size:13px;margin:10px 0;">Google 계정으로 로그인하면, 검증된 이메일로 입장 여부를 확인합니다.</p>
   <div style="display:flex;flex-direction:column;gap:8px;max-width:480px;">
@@ -521,13 +521,13 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.5.10</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.6.0</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
         <span id="currentActiveRepoDisplay" class="text-blue-600 dark:text-blue-400">builder-a4u</span>
         <span id="repoFavBadge" title="즐겨찾기 아님" style="margin-left:1px;font-size:8.5px;line-height:15px;white-space:nowrap;color:var(--muted);">♡</span>
-        <span id="dealStatusBadge" onclick="dealJumpToCard(event)" title="수주 상태 · 눌러서 수주·이관 도구 열기" style="cursor:pointer;margin-left:1px;padding:0 5px;border-radius:999px;border:1px solid #cbd5e1;background:#f1f5f9;color:#475569;font-size:8.5px;line-height:15px;font-weight:900;white-space:nowrap;">⚪ 일반</span><span id='aiTierBadge' onclick='openAiStatsModal()' title='📊 AI 작업 통계 · 무료/유료 전환' style='cursor:pointer;margin-left:1px;padding:0 5px;border-radius:999px;border:1px solid #a7f3d0;background:#ecfdf5;color:#065f46;font-size:8.5px;line-height:15px;font-weight:900;white-space:nowrap;'>🆓 무료AI</span><script>function renderAiTierBadge(){var b=document.getElementById('aiTierBadge');if(!b)return;var paid=false;try{paid=localStorage.getItem('builder_ai_tier')==='paid';}catch(e){}b.textContent=paid?'💳 유료AI':'🆓 무료AI';b.style.background=paid?'#eff6ff':'#ecfdf5';b.style.borderColor=paid?'#bfdbfe':'#a7f3d0';b.style.color=paid?'#1d4ed8':'#065f46';}function toggleAiTierBadge(){try{var paid=localStorage.getItem('builder_ai_tier')==='paid';localStorage.setItem('builder_ai_tier',paid?'free':'paid');}catch(e){}renderAiTierBadge();}renderAiTierBadge();</script>
+        <span id="dealStatusBadge" onclick="dealJumpToCard(event)" title="수주 상태 · 눌러서 수주·이관 도구 열기" style="cursor:pointer;margin-left:1px;padding:0 5px;border-radius:999px;border:1px solid #cbd5e1;background:#f1f5f9;color:#475569;font-size:8.5px;line-height:15px;font-weight:900;white-space:nowrap;">⚪ 일반</span><span id='aiWorkerSetupBadge' onclick='openAiWorkerWizard()' title='🤖 AI 워커 세팅 마법사 · @worker/@worker-pr/@claude' style='cursor:pointer;margin-left:1px;padding:0 5px;border-radius:999px;border:1px solid #ddd6fe;background:#f5f3ff;color:#6d28d9;font-size:8.5px;line-height:15px;font-weight:900;white-space:nowrap;'>🤖</span><span id='aiTierBadge' onclick='openAiStatsModal()' title='📊 AI 작업 통계 · 무료/유료 전환' style='cursor:pointer;margin-left:1px;padding:0 5px;border-radius:999px;border:1px solid #a7f3d0;background:#ecfdf5;color:#065f46;font-size:8.5px;line-height:15px;font-weight:900;white-space:nowrap;'>🆓 무료AI</span><script>function renderAiTierBadge(){var b=document.getElementById('aiTierBadge');if(!b)return;var paid=false;try{paid=localStorage.getItem('builder_ai_tier')==='paid';}catch(e){}b.textContent=paid?'💳 유료AI':'🆓 무료AI';b.style.background=paid?'#eff6ff':'#ecfdf5';b.style.borderColor=paid?'#bfdbfe':'#a7f3d0';b.style.color=paid?'#1d4ed8':'#065f46';}function toggleAiTierBadge(){try{var paid=localStorage.getItem('builder_ai_tier')==='paid';localStorage.setItem('builder_ai_tier',paid?'free':'paid');}catch(e){}renderAiTierBadge();}renderAiTierBadge();</script>
       </div>
     </div>
     <div class="flex gap-1 items-stretch shrink-0">
@@ -975,6 +975,10 @@ window.__perfToggle = function(){
           </div>
           <div id="availableModelsBox" class="log mt-1 hidden text-[9px]"></div>
         </div>
+        <div class="col-span-1 md:col-span-2 mt-1">
+          <button onclick="openAiWorkerWizard()" class="btn w-full text-[10.5px] py-2" style="background:#ecfdf5;color:#065f46;border-color:#a7f3d0">🤖 AI 워커 세팅 마법사 · 레포에 @worker · @worker-pr · @claude 설치</button>
+          <div class="text-[8.5px] opacity-60 mt-1 leading-tight">토큰 권한 확인 → 원클릭 설치 → Secrets·Claude App 바로가기까지 한 화면에서.</div>
+        </div>
       </div>
     </div>
   </div>
@@ -1258,7 +1262,78 @@ window.__perfToggle = function(){
             <div id="aiIconCandidateStatus" class="text-[10px] opacity-70 mt-1.5 leading-relaxed"></div>
          </div>
       </div>
+      <div class="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 space-y-2">
+        <div>
+          <label class="text-[10px] font-bold block mb-1 text-gray-700 dark:text-gray-300">4. 만들 곳 (소유자)</label>
+          <div class="flex gap-1.5">
+            <select id="aiRepoOwnerSelect" class="input text-[11px] py-1.5 flex-1" onchange="onAiRepoOwnerChange()">
+              <option value="">개인 계정 (불러오는 중…)</option>
+            </select>
+            <button type="button" onclick="loadAiRepoOwners(true)" class="btn btn-sm text-[10px] py-1 px-2" style="min-height:24px;">🔄</button>
+          </div>
+          <div id="aiRepoOwnerHint" class="text-[9.5px] opacity-65 mt-1 leading-tight">개인 계정 또는 조직을 고르세요. 조직을 고르면 그 조직 아래에 레포가 만들어집니다.</div>
+        </div>
+        <label class="flex items-start gap-1.5 cursor-pointer select-none">
+          <input type="checkbox" id="aiWorkerIncludeChk" class="w-3.5 h-3.5 text-emerald-600 rounded mt-0.5" checked>
+          <span class="text-[10.5px] font-bold text-emerald-700 dark:text-emerald-400">기본 무료 AI 워커(@worker · @worker-pr) + @claude 템플릿 자동 포함</span>
+        </label>
+        <div class="text-[9.5px] opacity-65 leading-tight pl-5">레포를 만든 직후 <b>.github</b> 파일 6개를 커밋합니다. 무료 워커는 키 없이도 답하고, @claude는 ANTHROPIC_API_KEY + Claude GitHub App이 필요합니다.</div>
+      </div>
       <button id="aiFinalCreateBtn" onclick="createNewProjectWithAI()" class="btn btn-emerald w-full mt-2 py-3 text-[13px] font-black shadow-md opacity-50 cursor-not-allowed">🚀 이 설정으로 프로젝트 생성 &amp; 자동 배포</button>
+    </div>
+  </div>
+</div>
+
+<!-- v9.6.0 🤖 AI 워커 세팅 마법사 (무료 AI 워커 팩 원클릭 설치) -->
+<div id="aiWorkerWizardModal" class="drive-modal" style="display: none;">
+  <div class="drive-modal-content" style="max-width: 520px;">
+    <div class="drive-modal-header border-b border-gray-200 dark:border-gray-700">
+      <div class="font-bold flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
+        <span>🤖</span> AI 워커 세팅 마법사
+      </div>
+      <button onclick="closeAiWorkerWizard()" class="btn text-[12px] py-1">✕</button>
+    </div>
+    <div class="p-3 space-y-2.5 drive-modal-body">
+      <div class="text-[10.5px] opacity-70 leading-relaxed">레포에 <b>@worker · @worker-pr · @claude</b>를 한 번에 붙입니다. 무료 워커는 API 키 없이도 동작하고, @claude만 종량제 키가 필요합니다.</div>
+      <!-- STEP 1 -->
+      <div class="p-2.5 rounded-xl" style="border:1px solid var(--line);">
+        <div class="flex items-center justify-between mb-1.5 gap-2">
+          <div class="text-[12px] font-black">1단계 · 토큰 권한 확인</div>
+          <button onclick="aiwCheckScopes()" class="btn btn-sm text-[10px] py-1 px-2" style="min-height:24px;">🔄 다시 확인</button>
+        </div>
+        <div id="aiwScopeBox" class="text-[11px] leading-relaxed">⏳ 토큰 권한 확인 중…</div>
+      </div>
+      <!-- STEP 2 -->
+      <div class="p-2.5 rounded-xl" style="border:1px solid var(--line);">
+        <div class="text-[12px] font-black mb-1.5">2단계 · 레포에 원클릭 설치</div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <div>
+            <label class="text-[10px] font-bold block mb-1">소유자</label>
+            <select id="aiwOwnerSel" class="input text-[11px] py-1.5" onchange="aiwOnOwnerChange()"><option value="">불러오는 중…</option></select>
+          </div>
+          <div>
+            <label class="text-[10px] font-bold block mb-1">레포</label>
+            <div class="flex gap-1">
+              <select id="aiwRepoSel" class="input text-[11px] py-1.5 flex-1" onchange="aiwScanTarget()"><option value="">불러오는 중…</option></select>
+              <button onclick="aiwLoadTargets(true)" class="btn btn-sm text-[10px] py-1 px-1.5" style="min-height:24px;">🔄</button>
+            </div>
+          </div>
+        </div>
+        <div id="aiwPackInfo" class="text-[10px] opacity-70 mt-1.5 leading-tight"></div>
+        <div id="aiwFileState" class="text-[10.5px] mt-1.5 leading-relaxed"></div>
+        <label class="flex items-start gap-1.5 mt-2 cursor-pointer select-none">
+          <input type="checkbox" id="aiwOverwriteChk" class="w-3.5 h-3.5 text-emerald-600 rounded mt-0.5">
+          <span class="text-[10px] font-bold leading-tight">이미 있는 파일도 내 팩으로 덮어쓰기 <span class="font-normal opacity-60">(기본: 기존 파일 유지)</span></span>
+        </label>
+        <button id="aiwInstallBtn" onclick="aiwInstall()" class="btn btn-emerald w-full mt-2 py-2.5 text-[12.5px] font-black shadow-sm">🚀 AI 워커 설치 실행</button>
+        <div id="aiwResultBox" class="text-[10.5px] mt-2 leading-relaxed"></div>
+      </div>
+      <!-- STEP 3 -->
+      <div class="p-2.5 rounded-xl" style="border:1px solid var(--line);">
+        <div class="text-[12px] font-black mb-1.5">3단계 · Secrets · Claude App</div>
+        <div id="aiwSecretsBox" class="text-[10.5px] leading-relaxed">레포를 고르면 자동 확인됩니다.</div>
+        <div id="aiwLinksBox" class="flex flex-col gap-1.5 mt-2"></div>
+      </div>
     </div>
   </div>
 </div>
@@ -1368,6 +1443,8 @@ window.__perfToggle = function(){
       try{ window.aiIconCandidates = []; window.aiIconCustomPhoto = null; if(typeof renderAIIconCandidates==='function') renderAIIconCandidates(); }catch(e){}
       modal.style.display = 'flex';
       document.body.classList.add('modal-open');
+      // v9.6.0: 개인 계정 + 조직 목록을 드롭다운에 채운다(실패해도 모달은 그대로 열림)
+      try{ if(typeof loadAiRepoOwners==='function') loadAiRepoOwners(); }catch(e){}
       // iOS Safari: prevent background scroll
       document.body.style.top = `-${window.scrollY}px`;
     }
@@ -2790,7 +2867,7 @@ window.downloadCodeAsTextDoc = function(autoMode = false) {
   }
   var _aiStatsBusy=false;
 function syncAiStatsTierBtn(){var b=document.getElementById('aiStatsTierBtn');if(!b)return;var paid=false;try{paid=localStorage.getItem('builder_ai_tier')==='paid';}catch(e){}b.textContent=paid?'💳 유료 모드 → 무료로 전환':'🆓 무료 모드 → 유료로 전환';b.style.background=paid?'#eff6ff':'';b.style.color=paid?'#1d4ed8':'';}
-function buildAiStatsModal(){var m=document.createElement('div');m.id='aiStatsModal';m.className='drive-modal';m.style.display='none';m.innerHTML=`<div class='drive-modal-content' style='max-width:460px;'><div class='drive-modal-header'><div style='font-weight:800;'>📊 AI 작업 통계</div><button onclick='closeAiStatsModal()' class='btn text-[12px] py-1'>✕</button></div><div class='drive-modal-body' style='padding:14px 16px;'><div id='aiStatsBody' style='font-size:12.5px;line-height:1.65;'>⏳ 불러오는 중…</div><div style='display:flex;flex-direction:column;gap:8px;margin-top:14px;'><button onclick='loadAiStats()' class='btn w-full text-[12px] py-2'>🔄 새로고침</button><a href='https://platform.claude.com/spending/billing' target='_blank' rel='noopener' class='btn w-full text-[12px] py-2 block text-center' style='text-decoration:none;'>💳 Claude 잔액·사용량 확인</a><button id='aiStatsTierBtn' onclick='toggleAiTierBadge();renderAiTierBadge();syncAiStatsTierBtn();' class='btn w-full text-[12px] py-2'></button></div><div style='margin-top:10px;font-size:10.5px;opacity:.65;'>최근 GitHub Actions 실행 30건 · 무료 워커와 @claude 사용량</div></div></div>`;return m;}
+function buildAiStatsModal(){var m=document.createElement('div');m.id='aiStatsModal';m.className='drive-modal';m.style.display='none';m.innerHTML=`<div class='drive-modal-content' style='max-width:460px;'><div class='drive-modal-header'><div style='font-weight:800;'>📊 AI 작업 통계</div><button onclick='closeAiStatsModal()' class='btn text-[12px] py-1'>✕</button></div><div class='drive-modal-body' style='padding:14px 16px;'><div id='aiStatsBody' style='font-size:12.5px;line-height:1.65;'>⏳ 불러오는 중…</div><div style='display:flex;flex-direction:column;gap:8px;margin-top:14px;'><button onclick='loadAiStats()' class='btn w-full text-[12px] py-2'>🔄 새로고침</button><button onclick='closeAiStatsModal();openAiWorkerWizard()' class='btn w-full text-[12px] py-2' style='background:#ecfdf5;color:#065f46;border-color:#a7f3d0'>🤖 AI 워커 세팅 마법사</button><a href='https://platform.claude.com/spending/billing' target='_blank' rel='noopener' class='btn w-full text-[12px] py-2 block text-center' style='text-decoration:none;'>💳 Claude 잔액·사용량 확인</a><button id='aiStatsTierBtn' onclick='toggleAiTierBadge();renderAiTierBadge();syncAiStatsTierBtn();' class='btn w-full text-[12px] py-2'></button></div><div style='margin-top:10px;font-size:10.5px;opacity:.65;'>최근 GitHub Actions 실행 30건 · 무료 워커와 @claude 사용량</div></div></div>`;return m;}
 function openAiStatsModal(){var m=document.getElementById('aiStatsModal');if(!m){m=buildAiStatsModal();document.body.appendChild(m);}m.style.display='flex';syncAiStatsTierBtn();loadAiStats();}
 function closeAiStatsModal(){var m=document.getElementById('aiStatsModal');if(m)m.style.display='none';}
 async function loadAiStats(){var box=document.getElementById('aiStatsBody');if(!box||_aiStatsBusy)return;var pat='';try{pat=(typeof getGitHubPat==='function'?getGitHubPat():'')||'';}catch(e){pat='';}if(!pat||pat.length<10){box.innerHTML=`<div style='background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;'>⚠️ GitHub 토큰이 없어 실행 통계를 읽을 수 없습니다.<br>설정 탭에서 GitHub PAT를 저장하면 최근 실행 통계가 표시됩니다.</div>`;return;}_aiStatsBusy=true;box.innerHTML='⏳ 최근 실행을 불러오는 중…';try{var data=await bpApi('/repos/'+GITHUB_USER+'/'+(currentRepo||'builder-a4u')+'/actions/runs?per_page=30');var runs=(data&&data.workflow_runs)||[];var fT=0,fOk=0,fFail=0,cT=0,cOk=0,cFail=0,etc=0,last='';runs.forEach(function(r){var n=String(r.name||'');var ok=r.conclusion==='success';var bad=r.conclusion==='failure'||r.conclusion==='timed_out';if(n.indexOf('Free AI')>=0||n.indexOf('AI Worker')>=0){fT++;if(ok)fOk++;else if(bad)fFail++;}else if(n.indexOf('Claude')>=0){cT++;if(ok)cOk++;else if(bad)cFail++;}else{etc++;}if(!last&&r.created_at)last=String(r.created_at).slice(0,16).replace('T',' ');});box.innerHTML=`<div style='display:flex;flex-direction:column;gap:10px;'><div><b>🆓 무료 AI 워커</b> <span style='opacity:.6;font-size:11px;'>Free AI Worker</span><br>실행 ${fT}건 · <span style='color:#059669;font-weight:700;'>성공 ${fOk}</span> · <span style='color:#dc2626;font-weight:700;'>실패 ${fFail}</span></div><div><b>💳 @claude 호출</b> <span style='opacity:.6;font-size:11px;'>Claude Code</span><br>실행 ${cT}건 · <span style='color:#059669;font-weight:700;'>성공 ${cOk}</span> · <span style='color:#dc2626;font-weight:700;'>실패 ${cFail}</span></div><div style='font-size:11px;opacity:.65;'>최근 ${runs.length}건 집계 · 기타 워크플로 ${etc}건${last?' · 최종 '+last+' UTC':''}</div></div>`;}catch(e){box.innerHTML='❌ 통계를 불러오지 못했습니다: '+((e&&(e.status?('HTTP '+e.status):e.message))||'알 수 없는 오류');}finally{_aiStatsBusy=false;}}
@@ -3452,7 +3529,7 @@ function closeArtifactCleanupModal(){
     const d = new Date();
     const stamp = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
     const lines = [];
-    lines.push('> 마지막 업데이트: ' + stamp + ' (KST) · Builder-a4u v9.5.10 · ' + GITHUB_USER + '/' + currentRepo);
+    lines.push('> 마지막 업데이트: ' + stamp + ' (KST) · Builder-a4u v9.6.0 · ' + GITHUB_USER + '/' + currentRepo);
     lines.push('');
     items.forEach((it) => {
       const body = String(it.text || '').replace(/\r/g, '').trim().split('\n').map(l => l.replace(/\s+$/, '')).join('\n  ');
@@ -6770,12 +6847,12 @@ ${contextConstraint}`;
 
   // v9.0.19: GitHub Pages 자동 활성화 함수 - API로 Pages ON
   // v9.5.4 P0-2: targetRepo를 넘기면 그 저장소 기준으로 동작 (신규 프로젝트 생성 직후엔 currentRepo가 아직 이전 저장소라서 필요)
-  async function ensureGitHubPagesEnabled(targetRepo) {
+  async function ensureGitHubPagesEnabled(targetRepo, ownerOverride) {
     const pat = getGitHubPat();
     if (!pat) return;
     const headers = { 'Accept': 'application/vnd.github.v3+json', 'Authorization': 'Bearer ' + pat, 'Content-Type': 'application/json' };
     const repo = targetRepo || currentRepo;
-    const owner = GITHUB_USER;
+    const owner = ownerOverride || GITHUB_USER;
     if (!repo) return;
     try {
       const getRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/pages`, { headers, cache: 'no-store' });
@@ -7880,7 +7957,665 @@ ${contextConstraint}`;
     } finally { if (btnEl) { btnEl.disabled = false; btnEl.textContent = '✏️ 이름만 바꾸기 (아이콘은 그대로)'; } }
   };
 
-  window.setupPWA = async function(presetRepoName = null, presetIconOptions = null, isNewProject = false) {
+  /* ============================================================================
+     v9.6.0 🤖 AI 워커 세팅 마법사 (무료 AI 워커 팩 원클릭 설치)
+     - 팩 원본: 이 레포의 ai-worker-pack/.github/... (raw.githubusercontent.com)
+       → 실패하면 GitHub Contents API → 마지막으로 localStorage 캐시(오프라인 재설치용)
+     - 어떤 브랜치에서 빌더를 켜도 main 기준이라 결과가 같다.
+     - 기존 기능은 건드리지 않고, 새 레포 생성 흐름에 소유자(개인/조직) 선택과
+       '기본 무료 AI 워커 자동 포함' 체크박스만 덧붙인다.
+     ============================================================================ */
+  const AIW_PACK_OWNER = 'apoco211';
+  const AIW_PACK_REPO = 'builder-a4u';
+  const AIW_PACK_DIR = 'ai-worker-pack';
+  const AIW_PACK_REF = 'main';
+  const AIW_PACK_CACHE_KEY = 'builder_ai_worker_pack_v1';
+  const AIW_PACK_CACHE_FRESH_MS = 24 * 60 * 60 * 1000;
+  // 스크립트를 먼저, 워크플로를 나중에 올린다. workflow 권한이 없어 워크플로만 403이 나도
+  // 스크립트는 레포에 남아 재시도할 때 다시 받지 않아도 된다.
+  const AIW_PACK_FILES = [
+    '.github/scripts/free_ai.py',
+    '.github/scripts/worker_answer.py',
+    '.github/scripts/worker_pr.py',
+    '.github/scripts/.gitignore',
+    '.github/workflows/ai-worker.yml',
+    '.github/workflows/claude.yml'
+  ];
+  // 오프라인/미리보기 대비: 팩을 gzip+base64로 index.html에 함께 담아 둔다.
+  // 위 원격(raw·API)이 모두 실패해도 이 사본으로 설치할 수 있다. 갱신은 ai-worker-pack/embed_ai_worker_pack.py.
+  /* AIW_PACK_EMBED_START */
+  const AIW_PACK_EMBED_GZ_B64 = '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';
+  /* AIW_PACK_EMBED_END */
+  const AIW_SECRET_WANT = [
+    { name: 'ANTHROPIC_API_KEY', why: '@claude' },
+    { name: 'GEMINI_API_KEY', why: '무료 워커 1순위' },
+    { name: 'GROQ_API_KEY', why: '무료 워커 2순위' },
+    { name: 'OPENROUTER_API_KEY', why: '무료 워커 3순위' },
+    { name: 'CLOUDFLARE_API_TOKEN', why: '무료 워커 4순위' },
+    { name: 'CLOUDFLARE_ACCOUNT_ID', why: '무료 워커 4순위' }
+  ];
+  window._aiwMeCache = window._aiwMeCache || null;
+
+  function aiwEsc(s){ return (typeof escapeHtmlStar === 'function') ? escapeHtmlStar(s) : String(s == null ? '' : s); }
+
+  function aiwUtf8ToB64(str){
+    const bytes = new TextEncoder().encode(String(str == null ? '' : str));
+    let bin = '';
+    const CH = 0x8000;
+    for (let i = 0; i < bytes.length; i += CH) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+    }
+    return btoa(bin);
+  }
+  function aiwB64ToUtf8(b64){
+    const clean = String(b64 || '').replace(/\s+/g, '');
+    if (!clean) return '';
+    const bin = atob(clean);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+
+  /* ── 팩 불러오기: 캐시 → raw → Contents API ─────────────────────────────── */
+  function aiwPackCacheRead(){
+    try {
+      const raw = localStorage.getItem(AIW_PACK_CACHE_KEY);
+      if (!raw) return null;
+      const obj = JSON.parse(raw);
+      if (!obj || !Array.isArray(obj.files)) return null;
+      const map = {};
+      obj.files.forEach(f => { if (f && f.path && typeof f.content === 'string') map[f.path] = f.content; });
+      const missing = AIW_PACK_FILES.filter(p => !map[p]);
+      if (missing.length) return null;
+      const at = obj.at ? Date.parse(obj.at) : 0;
+      return { files: AIW_PACK_FILES.map(p => ({ path: p, content: map[p] })), at: at, fresh: (Date.now() - at) < AIW_PACK_CACHE_FRESH_MS };
+    } catch (e) { return null; }
+  }
+  function aiwPackCacheWrite(files){
+    try {
+      localStorage.setItem(AIW_PACK_CACHE_KEY, JSON.stringify({
+        at: new Date().toISOString(),
+        files: files.map(f => ({ path: f.path, content: f.content }))
+      }));
+    } catch (e) { log('⚠️ AI 워커 팩 캐시 저장 실패(저장 공간 부족 가능)', 'warn'); }
+  }
+  async function aiwPackFromEmbedded(){
+    if (!AIW_PACK_EMBED_GZ_B64) return null;
+    if (typeof DecompressionStream !== 'function' || typeof Blob !== 'function') return null;
+    try {
+      const bin = atob(AIW_PACK_EMBED_GZ_B64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+      const text = await new Response(stream).text();
+      const obj = JSON.parse(text);
+      if (!obj || !Array.isArray(obj.files)) return null;
+      const map = {};
+      obj.files.forEach(f => { if (f && f.path && typeof f.content === 'string') map[f.path] = f.content; });
+      if (AIW_PACK_FILES.some(p => map[p] === undefined)) return null;
+      return AIW_PACK_FILES.map(p => ({ path: p, content: map[p] }));
+    } catch (e) { return null; }
+  }
+  async function aiwPackFetchRaw(){
+    const base = 'https://raw.githubusercontent.com/' + AIW_PACK_OWNER + '/' + AIW_PACK_REPO + '/' + AIW_PACK_REF + '/' + AIW_PACK_DIR + '/';
+    const out = [];
+    for (const p of AIW_PACK_FILES) {
+      const res = await fetch(base + p, { cache: 'no-store' });
+      if (!res.ok) throw new Error(p + ' → HTTP ' + res.status);
+      const txt = await res.text();
+      if (!txt || txt.length < 10) throw new Error(p + ' → 내용이 비어 있음');
+      out.push({ path: p, content: txt });
+    }
+    return out;
+  }
+  async function aiwPackFetchApi(){
+    const out = [];
+    for (const p of AIW_PACK_FILES) {
+      const data = await bpApi('/repos/' + AIW_PACK_OWNER + '/' + AIW_PACK_REPO + '/contents/' + AIW_PACK_DIR + '/' + p + '?ref=' + AIW_PACK_REF);
+      if (!data || !data.content) throw new Error(p + ' → 내용 없음');
+      out.push({ path: p, content: aiwB64ToUtf8(data.content) });
+    }
+    return out;
+  }
+  async function aiwLoadPack(force){
+    const cached = aiwPackCacheRead();
+    if (cached && !force && cached.fresh) return { source: 'cache', files: cached.files };
+    const errors = [];
+    try {
+      const files = await aiwPackFetchRaw();
+      aiwPackCacheWrite(files);
+      return { source: 'raw', files: files };
+    } catch (e) { errors.push('raw: ' + e.message); }
+    try {
+      const files = await aiwPackFetchApi();
+      aiwPackCacheWrite(files);
+      return { source: 'api', files: files };
+    } catch (e) { errors.push('api: ' + e.message); }
+    try {
+      const files = await aiwPackFromEmbedded();
+      if (files) { aiwPackCacheWrite(files); return { source: 'embedded', files: files }; }
+    } catch (e) { errors.push('embedded: ' + e.message); }
+    if (cached) return { source: 'cache(오래됨)', files: cached.files };
+    const err = new Error('워커 팩을 불러오지 못했어요 (' + errors.join(' / ') + ')');
+    err.aiwDetails = errors;
+    throw err;
+  }
+  function aiwPackSourceLabel(source){
+    if (source === 'raw') return 'GitHub main';
+    if (source === 'api') return 'GitHub API';
+    if (source === 'embedded') return '내장 사본';
+    if (source && source.indexOf('cache') === 0) return '폰 캐시';
+    return source || '-';
+  }
+
+  /* ── 레포/브랜치 확인 ──────────────────────────────────────────────────── */
+  async function aiwGetDefaultBranch(owner, repo){
+    let lastErr = null;
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      try {
+        const info = await bpApi('/repos/' + owner + '/' + repo);
+        return (info && info.default_branch) || 'main';
+      } catch (e) {
+        lastErr = e;
+        if (e.status === 401) throw new Error('PAT가 만료/무효입니다 (401). 설정 탭에서 다시 저장해 주세요.');
+        if (e.status === 404) throw new Error(owner + '/' + repo + ' 레포를 찾을 수 없습니다 (404). 이름·소유자·PAT 권한을 확인해 주세요.');
+        await new Promise(r => setTimeout(r, 900 * attempt));
+      }
+    }
+    throw lastErr || new Error('레포 정보를 읽지 못했습니다');
+  }
+  async function aiwScanRepo(owner, repo){
+    const pat = getGitHubPat();
+    if (!pat || pat.length < 10) throw new Error('GitHub PAT 필요 - 설정 탭에서 입력');
+    const pack = await aiwLoadPack(false);
+    const map = {};
+    pack.files.forEach(f => { map[f.path] = f.content; });
+    const branch = await aiwGetDefaultBranch(owner, repo);
+    const headers = { 'Accept': 'application/vnd.github.v3+json', 'Authorization': 'Bearer ' + pat };
+    const rows = [];
+    for (const p of AIW_PACK_FILES) {
+      try {
+        const r = await fetch('https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + p + '?ref=' + encodeURIComponent(branch), { headers: headers, cache: 'no-store' });
+        if (r.status === 404) { rows.push({ path: p, state: 'new' }); continue; }
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const d = await r.json();
+        const txt = d && d.content ? aiwB64ToUtf8(d.content) : '';
+        rows.push({ path: p, state: txt === map[p] ? 'same' : 'diff' });
+      } catch (e) { rows.push({ path: p, state: 'error', error: e.message }); }
+    }
+    return { owner: owner, repo: repo, branch: branch, source: pack.source, rows: rows };
+  }
+
+  /* ── 설치 실행 (Contents API PUT) ──────────────────────────────────────── */
+  window.installAiWorkerPack = async function(opts){
+    opts = opts || {};
+    const pat = getGitHubPat();
+    if (!pat || pat.length < 10) throw new Error('GitHub PAT 필요 - 설정 탭에서 입력');
+    if (window._aiwInstalling) throw new Error('이미 설치 중입니다. 잠시만 기다려 주세요.');
+    const owner = String(opts.owner || GITHUB_USER || '').trim();
+    const repo = String(opts.repo || currentRepo || '').trim();
+    if (!owner || !repo) throw new Error('대상 레포를 정하지 못했습니다');
+    const overwrite = !!opts.overwrite;
+    const onProgress = (typeof opts.onProgress === 'function') ? opts.onProgress : function(){};
+    const result = { owner: owner, repo: repo, branch: '', source: '', installed: [], updated: [], same: [], kept: [], failed: [], missingWorkflowScope: false };
+    window._aiwInstalling = true;
+    try {
+      const pack = await aiwLoadPack(!!opts.forceRefresh);
+      result.source = pack.source;
+      onProgress({ phase: 'pack', source: pack.source, total: pack.files.length });
+      const branch = opts.branch || await aiwGetDefaultBranch(owner, repo);
+      result.branch = branch;
+      const headers = { 'Accept': 'application/vnd.github.v3+json', 'Authorization': 'Bearer ' + pat, 'Content-Type': 'application/json' };
+      for (const f of pack.files) {
+        onProgress({ phase: 'start', path: f.path });
+        try {
+          let sha = null, existing = null;
+          const cur = await fetch('https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + f.path + '?ref=' + encodeURIComponent(branch), { headers: headers, cache: 'no-store' });
+          if (cur.ok) {
+            const d = await cur.json();
+            sha = d && d.sha ? d.sha : null;
+            existing = (d && d.content) ? aiwB64ToUtf8(d.content) : null;
+          } else if (cur.status !== 404) {
+            throw new Error('기존 파일 확인 실패 HTTP ' + cur.status);
+          }
+          if (existing === f.content) {
+            result.same.push(f.path);
+            onProgress({ phase: 'done', path: f.path, status: 'same' });
+            continue;
+          }
+          if (sha && !overwrite) {
+            result.kept.push(f.path);
+            onProgress({ phase: 'done', path: f.path, status: 'kept' });
+            continue;
+          }
+          const body = {
+            message: (sha ? '🔧 ' : '✨ ') + 'AI 워커 ' + f.path.split('/').pop() + (sha ? ' 업데이트' : ' 설치'),
+            content: aiwUtf8ToB64(f.content),
+            branch: branch
+          };
+          if (sha) body.sha = sha;
+          let lastMsg = '';
+          let ok = false;
+          for (let attempt = 1; attempt <= 3 && !ok; attempt++) {
+            const put = await fetch('https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + f.path, { method: 'PUT', headers: headers, body: JSON.stringify(body) });
+            if (put.ok) { ok = true; break; }
+            const txt = await put.text();
+            try { lastMsg = JSON.parse(txt).message || lastMsg; } catch (e2) { lastMsg = txt.slice(0, 160); }
+            if (put.status === 401) throw new Error('PAT 만료/무효 (401)');
+            if (put.status === 403) {
+              if (f.path.indexOf('.github/workflows/') === 0) {
+                result.missingWorkflowScope = true;
+                throw new Error('workflow 권한 없음 (403) — PAT에 workflow 스코프가 필요합니다');
+              }
+              throw new Error('권한 부족 (403): ' + lastMsg);
+            }
+            if (put.status === 404) {
+              // 방금 만든 레포의 초기 커밋이 아직 안 끝난 경우("Git Repository is empty")만 잠깐 기다렸다 다시 시도
+              if (/empty/i.test(lastMsg)) { await new Promise(r => setTimeout(r, 1500 * attempt)); continue; }
+              throw new Error('레포/브랜치를 찾을 수 없음 (404) — PAT에 contents 쓰기 권한 필요');
+            }
+            if (put.status === 409 || put.status === 422) {
+              // 새 레포의 첫 커밋이 아직 안 끝났거나 HEAD가 움직인 경우 - 잠깐 기다렸다 다시
+              await new Promise(r => setTimeout(r, 1200 * attempt));
+              try {
+                const again = await fetch('https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + f.path + '?ref=' + encodeURIComponent(branch), { headers: headers, cache: 'no-store' });
+                if (again.ok) { const d2 = await again.json(); if (d2 && d2.sha) body.sha = d2.sha; }
+              } catch (e3) {}
+              continue;
+            }
+            throw new Error('HTTP ' + put.status + (lastMsg ? ': ' + lastMsg : ''));
+          }
+          if (!ok) throw new Error('업로드 실패' + (lastMsg ? ': ' + lastMsg : ''));
+          if (sha) result.updated.push(f.path); else result.installed.push(f.path);
+          onProgress({ phase: 'done', path: f.path, status: sha ? 'updated' : 'installed' });
+          await new Promise(r => setTimeout(r, 350));
+        } catch (err) {
+          result.failed.push({ path: f.path, error: err.message, status: err.status || null });
+          onProgress({ phase: 'done', path: f.path, status: 'failed', error: err.message });
+        }
+      }
+      return result;
+    } finally {
+      window._aiwInstalling = false;
+    }
+  };
+
+  /* ── 사용자/조직/레포 목록 ────────────────────────────────────────────── */
+  async function aiwGetMe(force){
+    const c = window._aiwMeCache;
+    if (!force && c && c.login && (Date.now() - c.at) < 5 * 60 * 1000) return c;
+    const me = await bpApi('/user');
+    const cache = { login: (me && me.login) || GITHUB_USER, at: Date.now() };
+    window._aiwMeCache = cache;
+    return cache;
+  }
+  async function aiwGetOrgs(force){
+    if (!force && window._aiwOrgsCache && (Date.now() - window._aiwOrgsCache.at) < 5 * 60 * 1000) return window._aiwOrgsCache.list;
+    const list = await bpApi('/user/orgs?per_page=100');
+    window._aiwOrgsCache = { list: Array.isArray(list) ? list : [], at: Date.now() };
+    return window._aiwOrgsCache.list;
+  }
+
+  /* 새 프로젝트 모달: 소유자(개인/조직) 드롭다운 채우기 */
+  window.loadAiRepoOwners = async function(force){
+    const sel = $('aiRepoOwnerSelect');
+    if (!sel) return;
+    const hint = $('aiRepoOwnerHint');
+    const pat = getGitHubPat();
+    if (!pat || pat.length < 10) {
+      sel.innerHTML = '<option value="">개인 계정 (' + aiwEsc(GITHUB_USER) + ')</option>';
+      if (hint) hint.innerHTML = 'PAT를 저장하면 조직 목록도 함께 불러옵니다.';
+      return;
+    }
+    try {
+      const me = await aiwGetMe(force);
+      let orgs = [];
+      let orgErr = '';
+      try { orgs = await aiwGetOrgs(force); }
+      catch (e) { orgErr = (e.status === 403) ? '토큰에 read:org 권한이 없어 조직 목록을 못 읽었어요.' : ('조직 목록을 못 읽었어요: ' + e.message); }
+      const opts = [{ v: '', label: '개인 계정 (' + me.login + ')' }]
+        .concat(orgs.map(o => ({ v: o.login, label: '조직 (' + o.login + ')' })));
+      const prev = sel.value;
+      sel.innerHTML = opts.map(o => '<option value="' + aiwEsc(o.v) + '">' + aiwEsc(o.label) + '</option>').join('');
+      if (prev && (prev === '' || orgs.some(o => o.login === prev))) sel.value = prev;
+      if (hint) hint.innerHTML = orgErr ? ('⚠️ ' + aiwEsc(orgErr) + ' 개인 계정으로만 만들 수 있어요.')
+        : '개인 계정 또는 조직을 고르세요. 조직을 고르면 그 조직 아래에 레포가 만들어집니다.';
+    } catch (e) {
+      sel.innerHTML = '<option value="">개인 계정 (' + aiwEsc(GITHUB_USER) + ')</option>';
+      if (hint) hint.innerHTML = '⚠️ ' + aiwEsc(e.message);
+    }
+  };
+  window.onAiRepoOwnerChange = function(){
+    const sel = $('aiRepoOwnerSelect');
+    const hint = $('aiRepoOwnerHint');
+    if (!sel || !hint) return;
+    if (!sel.value) {
+      hint.innerHTML = '개인 계정 또는 조직을 고르세요. 조직을 고르면 그 조직 아래에 레포가 만들어집니다.';
+    } else {
+      hint.innerHTML = '🏢 <b>' + aiwEsc(sel.value) + '</b> 아래에 만들어집니다. 생성 + AI 워커 설치까지 자동입니다. (생성 후 이 앱에서 계속 편집·배포하려면 개인 계정 레포를 쓰세요)';
+    }
+  };
+
+  /* ── 마법사 1단계: 토큰 권한 ──────────────────────────────────────────── */
+  function aiwBadge(label, state, detail){
+    // state: 'ok' | 'no' | 'unknown'
+    const color = state === 'ok' ? ['#ecfdf5', '#a7f3d0', '#065f46'] : (state === 'no' ? ['#fef2f2', '#fecaca', '#991b1b'] : ['#fffbeb', '#fde68a', '#92400e']);
+    const icon = state === 'ok' ? '✅' : (state === 'no' ? '❌' : '❔');
+    return '<span style="display:inline-flex;align-items:center;gap:3px;margin:0 4px 4px 0;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:900;border:1px solid ' + color[1] + ';background:' + color[0] + ';color:' + color[2] + ';">' + icon + ' ' + aiwEsc(label) + '</span>'
+      + (detail ? '<div style="font-size:10px;opacity:.7;line-height:1.45;margin:-1px 0 5px 2px;">' + aiwEsc(detail) + '</div>' : '');
+  }
+  window.aiwCheckScopes = async function(){
+    const box = $('aiwScopeBox');
+    if (!box) return;
+    const pat = getGitHubPat();
+    if (!pat || pat.length < 10) {
+      box.innerHTML = '<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px;line-height:1.55;">⚠️ 설정 탭에 GitHub PAT가 없습니다. 토큰을 저장한 뒤 [🔄 다시 확인]을 눌러 주세요.'
+        + '<br><span style="opacity:.75">미리보기 화면에서는 폰에 저장된 토큰을 읽을 수 없어 이 경고가 뜹니다. 실제 앱(라이브)에서 열면 바로 확인됩니다.</span></div>';
+      return;
+    }
+    box.innerHTML = '⏳ 토큰 권한을 확인하는 중…';
+    let scopesHeader = null, login = '', orgsOk = null, reposOk = null, errMsg = '';
+    try {
+      const res = await fetch('https://api.github.com/user', {
+        headers: { 'Authorization': 'Bearer ' + pat, 'Accept': 'application/vnd.github+json' },
+        cache: 'no-store'
+      });
+      scopesHeader = res.headers.get('x-oauth-scopes');   // classic PAT만 값이 있고, App/세밀한 토큰은 비어 있습니다
+      if (res.status === 401) throw new Error('토큰이 만료되었거나 잘못되었습니다 (401)');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const d = await res.json();
+      login = (d && d.login) || '';
+      if (login) window._aiwMeCache = { login: login, at: Date.now() };
+    } catch (e) { errMsg = e.message; }
+    if (!errMsg) {
+      try { await bpApi('/user/orgs?per_page=1'); orgsOk = true; } catch (e) { orgsOk = false; }
+      try { await bpApi('/user/repos?per_page=1'); reposOk = true; } catch (e) { reposOk = false; }
+    }
+    if (errMsg) {
+      box.innerHTML = '<div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px;">❌ ' + aiwEsc(errMsg)
+        + '<br><a href="https://github.com/settings/tokens/new?scopes=repo,workflow,read:org&description=builder-a4u-ai-worker" target="_blank" rel="noopener" style="font-weight:800;color:#0369a1;">🔑 새 PAT 만들기 (repo · workflow · read:org 미리 체크)</a></div>';
+      return;
+    }
+    const list = String(scopesHeader || '').toLowerCase().split(',').map(s => s.trim()).filter(Boolean);
+    const hasScopeHeader = !!(scopesHeader && scopesHeader.trim());
+    const hasRepo = list.indexOf('repo') >= 0;
+    const hasWorkflow = list.indexOf('workflow') >= 0;
+    const hasReadOrg = list.indexOf('read:org') >= 0 || list.indexOf('admin:org') >= 0 || list.indexOf('write:org') >= 0;
+    let html = '';
+    html += '<div style="font-size:10.5px;opacity:.75;margin-bottom:5px;">' + (login ? ('👤 ' + aiwEsc(login) + ' · ') : '') + '토큰 ' + aiwEsc(pat.slice(0, 4)) + '…' + aiwEsc(pat.slice(-4)) + '</div>';
+    if (hasScopeHeader) {
+      html += aiwBadge('repo', hasRepo ? 'ok' : 'no', hasRepo ? '레포 생성·파일 쓰기 가능' : 'repo 없으면 레포/파일 쓰기가 403입니다');
+      html += aiwBadge('workflow', hasWorkflow ? 'ok' : 'no', hasWorkflow ? '.github/workflows 쓰기 가능' : 'workflow 없으면 워크플로 파일만 403 — 토큰 재발급 필요');
+      html += aiwBadge('read:org', hasReadOrg ? 'ok' : 'no', hasReadOrg ? '조직 목록을 읽을 수 있음' : 'read:org 없으면 조직 선택 드롭다운이 비어 보입니다');
+      html += '<div style="font-size:10px;opacity:.65;margin-top:2px;">classic PAT 스코프: ' + (list.length ? aiwEsc(list.join(', ')) : '(없음)') + '</div>';
+    } else {
+      // GitHub App 설치 토큰이나 fine-grained 토큰은 OAuth 스코프 헤더가 없습니다. 실제로 되는지로 판단합니다.
+      html += '<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:7px;font-size:10.5px;line-height:1.5;margin-bottom:5px;">ℹ️ 세밀한 토큰(fine-grained) 또는 GitHub App 연결이라 <b>OAuth 스코프 헤더가 없습니다</b>. 스코프 대신 실제 접근으로 확인했어요.</div>';
+      html += aiwBadge('repo (레포 접근)', reposOk ? 'ok' : 'no', reposOk ? '레포 목록 읽기 확인' : '레포 목록을 못 읽었어요');
+      html += aiwBadge('workflow', 'unknown', '설치할 때 판별됩니다 (워크플로 파일에서 403이 나면 workflow 권한 필요)');
+      html += aiwBadge('read:org', orgsOk ? 'ok' : 'no', orgsOk ? '조직 목록 읽기 확인' : '조직 목록을 못 읽었어요 (조직 사용 시 read:org 필요)');
+    }
+    if ((hasScopeHeader && !hasRepo) || (!hasScopeHeader && !reposOk)) {
+      html += '<div style="margin-top:6px;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px;font-size:10.5px;line-height:1.55;">'
+        + '<b>토큰을 다시 만들어 주세요.</b> 기존에 만든 토큰에 권한이 모자라면 레포 생성이나 워크플로 업로드에서 403이 납니다.<br>'
+        + '<a href="https://github.com/settings/tokens/new?scopes=repo,workflow,read:org&description=builder-a4u-ai-worker" target="_blank" rel="noopener" style="font-weight:800;color:#0369a1;">🔑 새 PAT 만들기 (repo · workflow · read:org 미리 체크)</a> '
+        + '→ 만든 토큰을 설정 탭 GitHub PAT에 저장 → [🔄 다시 확인]</div>';
+    } else if (hasScopeHeader && !hasWorkflow) {
+      html += '<div style="margin-top:6px;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px;font-size:10.5px;line-height:1.55;">'
+        + '<b>workflow 스코프가 없습니다.</b> 스크립트는 설치되지만 워크플로 2개는 403으로 빠집니다. '
+        + '<a href="https://github.com/settings/tokens/new?scopes=repo,workflow,read:org&description=builder-a4u-ai-worker" target="_blank" rel="noopener" style="font-weight:800;color:#0369a1;">🔑 토큰 재발급(workflow 포함)</a></div>';
+    } else {
+      html += '<div style="margin-top:4px;font-size:10.5px;color:#065f46;font-weight:800;">권한 확인 완료 — 2단계로 넘어가세요.</div>';
+    }
+    box.innerHTML = html;
+  };
+
+  /* ── 마법사 2단계: 대상 선택 + 설치 ──────────────────────────────────── */
+  async function aiwLoadTargetsInner(force){
+    const ownerSel = $('aiwOwnerSel'), repoSel = $('aiwRepoSel');
+    if (!ownerSel || !repoSel) return;
+    const pat = getGitHubPat();
+    if (!pat || pat.length < 10) {
+      ownerSel.innerHTML = '<option value="">PAT 없음</option>';
+      repoSel.innerHTML = '<option value="">PAT 없음</option>';
+      const info = $('aiwPackInfo');
+      if (info) info.innerHTML = '<span style="color:#b45309">⚠️ 설정 탭에서 GitHub PAT를 먼저 저장해 주세요. (미리보기 화면에서는 토큰을 읽지 못해 비어 보입니다)</span>';
+      return;
+    }
+    try {
+      const me = await aiwGetMe(force);
+      let orgs = [];
+      try { orgs = await aiwGetOrgs(force); } catch (e) { orgs = []; }
+      const wantedOwner = window._aiwPreselectOwner || ownerSel.value;
+      ownerSel.innerHTML = [{ v: '', label: '개인 계정 (' + me.login + ')' }]
+        .concat(orgs.map(o => ({ v: o.login, label: '조직 (' + o.login + ')' })))
+        .map(o => '<option value="' + aiwEsc(o.v) + '">' + aiwEsc(o.label) + '</option>').join('');
+      const useOwner = (wantedOwner && orgs.some(o => o.login === wantedOwner)) ? wantedOwner : '';
+      ownerSel.value = useOwner;
+      const wantedRepo = window._aiwPreselectRepo || currentRepo || '';
+      window._aiwPreselectOwner = null;
+      window._aiwPreselectRepo = null;
+      await aiwLoadReposForOwner(useOwner || me.login, wantedRepo);
+    } catch (e) {
+      ownerSel.innerHTML = '<option value="">' + aiwEsc(GITHUB_USER) + '</option>';
+      repoSel.innerHTML = '<option value="">불러오기 실패</option>';
+      const info = $('aiwPackInfo');
+      if (info) info.innerHTML = '<span style="color:#dc2626">❌ ' + aiwEsc(e.message) + '</span>';
+    }
+  }
+  async function aiwLoadReposForOwner(owner, preselect){
+    const repoSel = $('aiwRepoSel');
+    if (!repoSel) return;
+    repoSel.innerHTML = '<option value="">⏳…</option>';
+    const me = (window._aiwMeCache && window._aiwMeCache.login) || GITHUB_USER;
+    let repos = [];
+    if (!owner || owner === me) {
+      const list = await bpApi('/user/repos?per_page=100&sort=updated&affiliation=owner,collaborator,organization_member');
+      repos = (Array.isArray(list) ? list : []).filter(r => !owner || (r.owner && r.owner.login === owner));
+    } else {
+      const list = await bpApi('/orgs/' + owner + '/repos?per_page=100&sort=updated');
+      repos = Array.isArray(list) ? list : [];
+    }
+    if (!repos.length) {
+      repoSel.innerHTML = '<option value="">레포가 없습니다</option>';
+      const box = $('aiwFileState');
+      if (box) box.innerHTML = '이 소유자에는 아직 레포가 없어요. [✨ AI 프로젝트 자동 설계소]로 먼저 만들어 주세요.';
+      return;
+    }
+    repoSel.innerHTML = repos.map(r => '<option value="' + aiwEsc(r.name) + '">' + aiwEsc(r.name) + (r.private ? ' 🔒' : '') + '</option>').join('');
+    repoSel.value = repos.some(r => r.name === preselect) ? preselect : repos[0].name;
+    aiwScanTarget();
+  }
+  window.aiwOnOwnerChange = async function(){
+    const ownerSel = $('aiwOwnerSel');
+    if (!ownerSel) return;
+    const me = (window._aiwMeCache && window._aiwMeCache.login) || GITHUB_USER;
+    try { await aiwLoadReposForOwner(ownerSel.value || me, currentRepo); }
+    catch (e) {
+      const box = $('aiwFileState');
+      if (box) box.innerHTML = '<span style="color:#dc2626">❌ ' + aiwEsc(e.message) + '</span>';
+    }
+  };
+  window.aiwLoadTargets = function(force){ return aiwLoadTargetsInner(!!force); };
+  window.aiwRefreshPack = async function(){
+    const box = $('aiwFileState');
+    if (box) box.innerHTML = '⏳ 팩을 새로 받는 중…';
+    try {
+      const pack = await aiwLoadPack(true);
+      log('📦 AI 워커 팩 새로 받음: ' + aiwPackSourceLabel(pack.source) + ' (' + pack.files.length + '개 파일)', 'ok');
+      showToast('📦 워커 팩 새로고침 완료 (' + aiwPackSourceLabel(pack.source) + ')', 'ok');
+    } catch (e) {
+      showToast('팩 새로고침 실패: ' + e.message, 'err');
+    }
+    aiwScanTarget();
+  };
+
+  window.aiwScanTarget = async function(){
+    const box = $('aiwFileState');
+    if (!box) return;
+    const repoSel = $('aiwRepoSel');
+    const ownerSel = $('aiwOwnerSel');
+    const repo = (repoSel && repoSel.value) || '';
+    const me = (window._aiwMeCache && window._aiwMeCache.login) || GITHUB_USER;
+    const owner = (ownerSel && ownerSel.value) || me;
+    const info = $('aiwPackInfo');
+    if (!repo) { box.innerHTML = ''; return; }
+    box.innerHTML = '⏳ 레포 상태 확인 중…';
+    try {
+      const scan = await aiwScanRepo(owner, repo);
+      const n = { new: 0, same: 0, diff: 0, error: 0 };
+      scan.rows.forEach(r => { n[r.state] = (n[r.state] || 0) + 1; });
+      if (info) {
+        info.innerHTML = '📦 워커 팩 ' + AIW_PACK_FILES.length + '개 파일 · 소스 <b>' + aiwEsc(aiwPackSourceLabel(scan.source)) + '</b> · 브랜치 <b>' + aiwEsc(scan.branch) + '</b> · 대상 <b>' + aiwEsc(scan.owner + '/' + scan.repo) + '</b>'
+          + ' <span onclick="aiwRefreshPack()" style="cursor:pointer;text-decoration:underline;color:#0369a1;">팩 새로고침</span>';
+      }
+      const mark = { new: '🆕 신규', same: '✅ 동일', diff: '⚠️ 내용 다름', error: '❌ 확인 실패' };
+      box.innerHTML = '<div style="margin-bottom:3px;font-weight:800;">신규 ' + n.new + ' · 동일 ' + n.same + ' · 다름 ' + n.diff + ' · 확인 실패 ' + n.error + '</div>'
+        + scan.rows.map(r => '<div style="display:flex;gap:5px;align-items:baseline;font-size:10px;opacity:' + (r.state === 'same' ? '.55' : '.9') + ';line-height:1.5;">'
+          + '<span style="flex:0 0 auto;">' + mark[r.state] + '</span><span style="font-family:monospace;word-break:break-all;">' + aiwEsc(r.path) + '</span></div>'
+          + (r.error ? '<div style="font-size:9.5px;color:#dc2626;margin-left:44px;">' + aiwEsc(r.error) + '</div>' : '')).join('')
+        + '<div style="font-size:10px;opacity:.6;margin-top:4px;">⚠️ 다름 = 레포에 이미 다른 내용이 있음. 기본은 <b>기존 파일 유지</b>이고, 덮어쓰려면 아래 체크박스를 켜세요.</div>';
+      aiwRenderLinks(owner, repo, scan.branch);
+      aiwCheckSecrets(owner, repo);
+    } catch (e) {
+      box.innerHTML = '<span style="color:#dc2626">❌ ' + aiwEsc(e.message) + '</span>';
+    }
+  };
+
+  window.aiwInstall = async function(){
+    const btn = $('aiwInstallBtn');
+    const box = $('aiwResultBox');
+    const ownerSel = $('aiwOwnerSel'), repoSel = $('aiwRepoSel');
+    const me = (window._aiwMeCache && window._aiwMeCache.login) || GITHUB_USER;
+    const owner = (ownerSel && ownerSel.value) || me;
+    const repo = (repoSel && repoSel.value) || '';
+    const overwrite = !!($('aiwOverwriteChk') && $('aiwOverwriteChk').checked);
+    if (!repo) return showToast('설치할 레포를 먼저 고르세요', 'err');
+    if (!getGitHubPat()) return showToast('PAT 필요 - 설정 탭에서 입력', 'err');
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ 설치 중… (파일 6개)'; }
+    if (box) box.innerHTML = '⏳ 시작…';
+    const lines = [];
+    const render = () => { if (box) box.innerHTML = lines.join(''); };
+    log('🤖 AI 워커 설치 시작: ' + owner + '/' + repo + (overwrite ? ' (덮어쓰기)' : ' (기존 파일 유지)'), 'info');
+    try {
+      const res = await installAiWorkerPack({
+        owner: owner, repo: repo, overwrite: overwrite,
+        onProgress: function(p){
+          if (p.phase === 'pack') { lines.push('<div style="opacity:.7;font-size:10px;">📦 팩 소스: ' + aiwEsc(aiwPackSourceLabel(p.source)) + '</div>'); render(); }
+          else if (p.phase === 'start') { lines.push('<div style="opacity:.7;font-size:10px;">⏳ ' + aiwEsc(p.path) + '</div>'); render(); }
+          else if (p.phase === 'done') {
+            const icon = p.status === 'installed' ? '✨' : p.status === 'updated' ? '🔧' : p.status === 'same' ? '✅' : p.status === 'kept' ? '⏭️' : '❌';
+            const tail = p.status === 'kept' ? ' (기존 파일 유지)' : p.status === 'same' ? ' (이미 같음)' : p.error ? (' — ' + p.error) : '';
+            lines[lines.length - 1] = '<div style="font-size:10px;line-height:1.5;">' + icon + ' <span style="font-family:monospace;">' + aiwEsc(p.path) + '</span>' + aiwEsc(tail) + '</div>';
+            render();
+          }
+        }
+      });
+      const summary = [];
+      if (res.installed.length) summary.push('✨ 신규 ' + res.installed.length);
+      if (res.updated.length) summary.push('🔧 업데이트 ' + res.updated.length);
+      if (res.same.length) summary.push('✅ 같음 ' + res.same.length);
+      if (res.kept.length) summary.push('⏭️ 유지 ' + res.kept.length);
+      if (res.failed.length) summary.push('❌ 실패 ' + res.failed.length);
+      lines.push('<div style="margin-top:5px;font-weight:900;font-size:11px;">' + (res.failed.length && !res.installed.length && !res.updated.length ? '⚠️' : '🎉') + ' ' + aiwEsc(summary.join(' · ')) + ' <span style="opacity:.6;font-weight:600;">(' + aiwEsc(res.branch) + ' 브랜치)</span></div>');
+      if (res.missingWorkflowScope) {
+        lines.push('<div style="margin-top:5px;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:7px;font-size:10px;line-height:1.5;">⚠️ <b>workflow 권한이 없어 워크플로 2개를 못 올렸어요.</b> 스크립트는 설치됐습니다. '
+          + '<a href="https://github.com/settings/tokens/new?scopes=repo,workflow,read:org&description=builder-a4u-ai-worker" target="_blank" rel="noopener" style="font-weight:800;color:#0369a1;">🔑 workflow 포함 PAT 재발급</a> 후 [🔄 다시 확인] → 설치를 한 번 더 누르면 됩니다.</div>');
+      }
+      if (res.kept.length) lines.push('<div style="margin-top:4px;font-size:10px;opacity:.7;">기존 파일이 달라서 건너뛴 파일: ' + aiwEsc(res.kept.join(', ')) + '<br>덮어쓰려면 체크박스를 켜고 다시 실행하세요.</div>');
+      render();
+      if (res.installed.length || res.updated.length) {
+        showToast('🤖 AI 워커 설치 완료: ' + (res.installed.length + res.updated.length) + '개 파일', 'ok');
+        log('🤖 AI 워커 설치 완료: ' + owner + '/' + repo + ' → ' + summary.join(' · '), 'ok');
+      } else if (res.failed.length) {
+        showToast('AI 워커 설치 실패: ' + (res.failed[0] ? res.failed[0].error : '알 수 없는 오류'), 'err');
+      } else {
+        showToast('이미 최신 상태예요 (변경 없음)', 'info');
+      }
+      aiwRenderLinks(owner, repo, res.branch);
+      aiwCheckSecrets(owner, repo);
+      aiwScanTarget();
+    } catch (e) {
+      if (box) box.innerHTML = lines.join('') + '<div style="color:#dc2626;font-size:10.5px;margin-top:4px;">❌ ' + aiwEsc(e.message) + '</div>';
+      showToast('설치 실패: ' + e.message, 'err');
+      log('❌ AI 워커 설치 실패: ' + e.message, 'err');
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '🚀 AI 워커 설치 실행'; }
+    }
+  };
+
+  /* ── Secrets 상태 + 바로가기 링크 ─────────────────────────────────────── */
+  window.aiwCheckSecrets = async function(ownerArg, repoArg){
+    const box = $('aiwSecretsBox');
+    if (!box) return;
+    const me = (window._aiwMeCache && window._aiwMeCache.login) || GITHUB_USER;
+    const owner = ownerArg || (($('aiwOwnerSel') || {}).value) || me;
+    const repo = repoArg || (($('aiwRepoSel') || {}).value) || '';
+    if (!repo) { box.textContent = '레포를 고르면 Secrets 상태를 확인합니다.'; return; }
+    box.innerHTML = '⏳ Secrets 확인 중…';
+    try {
+      const data = await bpApi('/repos/' + owner + '/' + repo + '/actions/secrets?per_page=100');
+      const have = {};
+      ((data && data.secrets) || []).forEach(s => { have[s.name] = true; });
+      const rows = AIW_SECRET_WANT.map(s => (have[s.name] ? '✅' : '⚪') + ' <b>' + aiwEsc(s.name) + '</b> <span style="opacity:.6">(' + aiwEsc(s.why) + ')</span>');
+      box.innerHTML = rows.join('<br>')
+        + '<div style="margin-top:4px;font-size:10px;opacity:.7;line-height:1.5;">⚪는 아직 없는 키입니다. 키가 하나도 없어도 @worker는 마지막 단계(Pollinations·키 불필요)로 답합니다. @claude는 ANTHROPIC_API_KEY + Claude GitHub App이 있어야 실행됩니다.</div>';
+    } catch (e) {
+      const hint = (e.status === 403 || e.status === 404)
+        ? '토큰에 Secrets 읽기 권한이 없어 목록을 못 읽었어요. 아래 [레포 Secrets] 링크에서 직접 확인해 주세요.'
+        : ('Secrets 목록을 못 읽었어요: ' + e.message);
+      box.innerHTML = '<span style="opacity:.85">ℹ️ ' + aiwEsc(hint) + '</span>';
+    }
+  };
+  function aiwRenderLinks(ownerArg, repoArg, branch){
+    const box = $('aiwLinksBox');
+    if (!box) return;
+    const me = (window._aiwMeCache && window._aiwMeCache.login) || GITHUB_USER;
+    const owner = ownerArg || (($('aiwOwnerSel') || {}).value) || me;
+    const repo = repoArg || (($('aiwRepoSel') || {}).value) || currentRepo || '';
+    const items = [];
+    if (repo) {
+      items.push({ href: 'https://github.com/' + owner + '/' + repo + '/settings/secrets/actions', label: '🔑 레포 Secrets 열기', note: 'ANTHROPIC_API_KEY · GEMINI · GROQ · OPENROUTER (New repository secret)' });
+      items.push({ href: 'https://github.com/' + owner + '/' + repo + '/issues/new?title=' + encodeURIComponent('@worker 첫 테스트') + '&body=' + encodeURIComponent('@worker 이 레포 구조를 3줄로 요약해줘.'), label: '🧪 @worker 테스트 이슈 열기', note: '이슈를 만들면 무료 워커가 답변 댓글을 답니다 (키 없이도 동작)' });
+      items.push({ href: 'https://github.com/' + owner + '/' + repo + '/issues/new?title=' + encodeURIComponent('@worker-pr 첫 테스트') + '&body=' + encodeURIComponent('@worker-pr README 맨 아래에 "AI 워커 연결됨" 한 줄을 추가해줘.'), label: '🛠️ @worker-pr 테스트 이슈 열기', note: '무료 AI가 브랜치·PR까지 만듭니다. 병합은 직접 승인' });
+      items.push({ href: 'https://github.com/' + owner + '/' + repo + '/issues/new?title=' + encodeURIComponent('@claude 첫 테스트') + '&body=' + encodeURIComponent('@claude 이 레포에서 고칠 점 3가지를 제안해줘.'), label: '💳 @claude 테스트 이슈 열기', note: 'ANTHROPIC_API_KEY + Claude App 필요 (종량제)' });
+    }
+    if (owner !== me) {
+      items.push({ href: 'https://github.com/organizations/' + owner + '/settings/secrets/actions', label: '🏢 조직 공용 Secrets', note: '조직 레포 여러 개에 같은 키를 쓸 때' });
+    }
+    items.push({ href: 'https://github.com/apps/claude/installations/new', label: '🤖 Claude GitHub App 설치', note: '@claude 실행에 필요 (레포 선택 후 설치)' });
+    items.push({ href: 'https://console.anthropic.com/settings/keys', label: '💳 Anthropic API 키 만들기', note: '종량제 — 무료 워커만 쓸 거면 필요 없음' });
+    box.innerHTML = items.map(it => '<a href="' + aiwEsc(it.href) + '" target="_blank" rel="noopener" style="display:block;text-decoration:none;border:1px solid var(--line);border-radius:9px;padding:6px 8px;background:var(--card);">'
+      + '<div style="font-size:11px;font-weight:800;color:#0369a1;">' + aiwEsc(it.label) + '</div>'
+      + '<div style="font-size:9.5px;opacity:.65;line-height:1.4;">' + aiwEsc(it.note) + '</div></a>').join('');
+  }
+
+  /* ── 마법사 열기/닫기 ─────────────────────────────────────────────────── */
+  window.openAiWorkerWizard = function(repoName, ownerName){
+    const m = $('aiWorkerWizardModal');
+    if (!m) return;
+    if (repoName) window._aiwPreselectRepo = repoName;
+    if (ownerName) window._aiwPreselectOwner = ownerName;
+    const resultBox = $('aiwResultBox');
+    if (resultBox) resultBox.innerHTML = '';
+    m.style.display = 'flex';
+    try { document.body.classList.add('modal-open'); document.body.style.top = '-' + window.scrollY + 'px'; } catch (e) {}
+    aiwCheckScopes();
+    aiwLoadTargets(true);
+    aiwRenderLinks(GITHUB_USER, currentRepo || '');
+    log('🤖 AI 워커 세팅 마법사 열기', 'info');
+  };
+  window.closeAiWorkerWizard = function(){
+    const m = $('aiWorkerWizardModal');
+    if (m) m.style.display = 'none';
+    let top = '';
+    try { top = document.body.style.top; document.body.classList.remove('modal-open'); document.body.style.top = ''; } catch (e) {}
+    if (top) { try { window.scrollTo(0, parseInt(top || '0') * -1); } catch (e) {} }
+  };
+
+  window.setupPWA = async function(presetRepoName = null, presetIconOptions = null, isNewProject = false, ownerOverride = null) {
+    // v9.6.0: 조직(org) 레포에도 배포할 수 있게 소유자만 갈아 끼운다. 나머지 흐름은 그대로.
+    const __owner = String(ownerOverride || GITHUB_USER || '').trim() || GITHUB_USER;
     const pat = getGitHubPat(); 
     if (!pat || pat.length < 10) return showToast('GitHub PAT 필요 - 설정 탭에서 입력', 'err');
     let targetPwaRepo = presetRepoName || currentRepo;
@@ -8116,17 +8851,17 @@ if ('serviceWorker' in navigator) {
       for (let attempt = 1; attempt <= 3 && !bulkOk; attempt++) {
         try {
           // ref 조회 (매 시도마다 최신 HEAD로 새로 가져옴)
-          let refRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${targetPwaRepo}/git/ref/heads/main`, { headers });
+          let refRes = await fetch(`https://api.github.com/repos/${__owner}/${targetPwaRepo}/git/ref/heads/main`, { headers });
           let branch = 'main';
           if (!refRes.ok) {
-            refRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${targetPwaRepo}/git/ref/heads/master`, { headers });
+            refRes = await fetch(`https://api.github.com/repos/${__owner}/${targetPwaRepo}/git/ref/heads/master`, { headers });
             branch = 'master';
           }
           if (!refRes.ok) throw new Error('브랜치 조회 실패 - 레포가 존재하나요?');
           const refData = await refRes.json();
           const baseSha = refData.object.sha;
           // base commit 조회
-          const commitRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${targetPwaRepo}/git/commits/${baseSha}`, { headers });
+          const commitRes = await fetch(`https://api.github.com/repos/${__owner}/${targetPwaRepo}/git/commits/${baseSha}`, { headers });
           if (!commitRes.ok) throw new Error('base commit 조회 실패');
           const commitData = await commitRes.json();
           const baseTreeSha = commitData.tree.sha;
@@ -8141,7 +8876,7 @@ if ('serviceWorker' in navigator) {
                 return btoa(bin);
               }
             })();
-            const blobRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${targetPwaRepo}/git/blobs`, { method:'POST', headers, body: JSON.stringify({ content: b64, encoding:'base64' }) });
+            const blobRes = await fetch(`https://api.github.com/repos/${__owner}/${targetPwaRepo}/git/blobs`, { method:'POST', headers, body: JSON.stringify({ content: b64, encoding:'base64' }) });
             if (!blobRes.ok) {
               const tt = await blobRes.text();
               throw new Error(`blob 생성 실패 ${path}: ${tt.slice(0,100)}`);
@@ -8151,10 +8886,10 @@ if ('serviceWorker' in navigator) {
             log(`➡️ blob ${path} ${obj.isBinary ? '(binary)' : ''}`, 'info');
           }
           // tree 생성
-          let treeRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${targetPwaRepo}/git/trees`, { method:'POST', headers, body: JSON.stringify({ base_tree: baseTreeSha, tree: treeItems }) });
+          let treeRes = await fetch(`https://api.github.com/repos/${__owner}/${targetPwaRepo}/git/trees`, { method:'POST', headers, body: JSON.stringify({ base_tree: baseTreeSha, tree: treeItems }) });
           if (!treeRes.ok) {
             log('⚠️ tree base_tree 포함 실패, 재시도', 'warn');
-            treeRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${targetPwaRepo}/git/trees`, { method:'POST', headers, body: JSON.stringify({ tree: treeItems }) });
+            treeRes = await fetch(`https://api.github.com/repos/${__owner}/${targetPwaRepo}/git/trees`, { method:'POST', headers, body: JSON.stringify({ tree: treeItems }) });
           }
           if (!treeRes.ok) {
             const tt = await treeRes.text();
@@ -8163,14 +8898,14 @@ if ('serviceWorker' in navigator) {
           const treeData = await treeRes.json();
           // commit 생성
           const commitPayload = { message: `✨ PWA 세팅 ${finalVersion} ${centerEmoji} ${themeColor} - ${fileMap.size} files`, tree: treeData.sha, parents:[baseSha] };
-          const newCommitRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${targetPwaRepo}/git/commits`, { method:'POST', headers, body: JSON.stringify(commitPayload) });
+          const newCommitRes = await fetch(`https://api.github.com/repos/${__owner}/${targetPwaRepo}/git/commits`, { method:'POST', headers, body: JSON.stringify(commitPayload) });
           if (!newCommitRes.ok) {
             const tt = await newCommitRes.text();
             throw new Error(`commit 실패: ${tt.slice(0,200)}`);
           }
           const newCommitData = await newCommitRes.json();
           // ref 업데이트 - 여기서 HEAD가 이미 이동했으면 422 not a fast forward
-          const refUpdateRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${targetPwaRepo}/git/refs/heads/${branch}`, { method:'PATCH', headers, body: JSON.stringify({ sha: newCommitData.sha }) });
+          const refUpdateRes = await fetch(`https://api.github.com/repos/${__owner}/${targetPwaRepo}/git/refs/heads/${branch}`, { method:'PATCH', headers, body: JSON.stringify({ sha: newCommitData.sha }) });
           if (!refUpdateRes.ok) {
             const tt = await refUpdateRes.text();
             throw new Error(`ref 업데이트 실패: ${tt.slice(0,200)}`);
@@ -8180,15 +8915,15 @@ if ('serviceWorker' in navigator) {
              실패(권한 부족 등)해도 생성 흐름은 중단되지 않는다. */
           try {
             log(`🌐 [${targetPwaRepo}] GitHub Pages 자동 활성화 확인 중...`, 'info');
-            await ensureGitHubPagesEnabled(targetPwaRepo);
+            await ensureGitHubPagesEnabled(targetPwaRepo, __owner);
           } catch(pagesErr) {
             log(`⚠️ Pages 자동 활성화 실패 (첫 최종 빌드에서 다시 시도): ${pagesErr.message}`, 'warn');
           }
           // v9.3.7 FIX: 기존 레포 PWA도 폴링 시작해서 배포중 잠금 자동 해제. 안 하면 무한 배포중.
-          try{ if(typeof startLiveOpenPoll==='function') startLiveOpenPoll(targetPwaRepo); }catch(e){ try{ if(typeof setLiveOpenDeploying==='function') setLiveOpenDeploying(targetPwaRepo, false); }catch(e2){} }
+          try{ if(typeof startLiveOpenPoll==='function') startLiveOpenPoll(targetPwaRepo, __owner); }catch(e){ try{ if(typeof setLiveOpenDeploying==='function') setLiveOpenDeploying(targetPwaRepo, false); }catch(e2){} }
           showToast(`🎉 PWA 세팅 완료! ${centerEmoji} ${fileMap.size}개 파일`, 'ok');
           log(`🎉 PWA 세팅 완료: ${targetPwaRepo} / ${themeColor} ${centerEmoji} / ${fileMap.size} files → ${branch}`, 'ok');
-          log(`🌐 https://${GITHUB_USER}.github.io/${targetPwaRepo}/`, 'info');
+          log(`🌐 https://${__owner}.github.io/${targetPwaRepo}/`, 'info');
           try{ setTimeout(()=>{ const hm = document.getElementById('homeIconCheckModal'); if (hm && hm.style.display === 'flex') { if (typeof checkHomeIcon === 'function') checkHomeIcon(); } else if (typeof openHomeIconCheckModal === 'function') openHomeIconCheckModal(); }, 800); }catch(e){}
           if (editorCodeToUpdate && $('codeEditor')) {
             safeSetLocalStorage(getDraftCodeKey(), editorCodeToUpdate);
@@ -8214,13 +8949,13 @@ if ('serviceWorker' in navigator) {
         const headers = { 'Accept': 'application/vnd.github.v3+json', 'Authorization': 'Bearer ' + pat, 'Content-Type': 'application/json' };
         // v9.1.1 FIX: 폴백도 실제 브랜치(main/master) 감지 - main 하드코딩이면 master 레포에서 실패함
         let fallbackBranch = 'main';
-        try { const br = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${targetPwaRepo}/git/ref/heads/main`, { headers }); if (!br.ok) fallbackBranch = 'master'; } catch(e) { fallbackBranch = 'master'; }
+        try { const br = await fetch(`https://api.github.com/repos/${__owner}/${targetPwaRepo}/git/ref/heads/main`, { headers }); if (!br.ok) fallbackBranch = 'master'; } catch(e) { fallbackBranch = 'master'; }
         const pushFile = async (path, content, isBase64) => {
           let encodedContent = isBase64 ? content : btoa(unescape(encodeURIComponent(content)));
           let sha = null;
-          try { const res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${targetPwaRepo}/contents/${path}?ref=${fallbackBranch}`, { headers }); if (res.ok) sha = (await res.json()).sha; } catch(e){}
+          try { const res = await fetch(`https://api.github.com/repos/${__owner}/${targetPwaRepo}/contents/${path}?ref=${fallbackBranch}`, { headers }); if (res.ok) sha = (await res.json()).sha; } catch(e){}
           const payload = { message: `✨ PWA ${path} ${finalVersion}`, content: encodedContent, branch: fallbackBranch }; if (sha) payload.sha = sha;
-          const putRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${targetPwaRepo}/contents/${path}`, { method:'PUT', headers, body: JSON.stringify(payload) });
+          const putRes = await fetch(`https://api.github.com/repos/${__owner}/${targetPwaRepo}/contents/${path}`, { method:'PUT', headers, body: JSON.stringify(payload) });
           if (!putRes.ok) throw new Error(await putRes.text());
         };
         for (let [p, obj] of fileMap.entries()) {
@@ -8229,8 +8964,8 @@ if ('serviceWorker' in navigator) {
         }
         showToast('🎉 PWA 개별 푸시로 완료', 'ok');
         /* v9.5.4 P0-2: 개별 파일 푸시 폴백으로 성공한 경우에도 Pages를 자동 활성화 (실패해도 흐름 유지) */
-        try { await ensureGitHubPagesEnabled(targetPwaRepo); } catch(pagesErr) { log(`⚠️ Pages 자동 활성화 실패 (첫 최종 빌드에서 다시 시도): ${pagesErr.message}`, 'warn'); }
-        try{ if(typeof startLiveOpenPoll==='function') startLiveOpenPoll(targetPwaRepo); }catch(e){ try{ if(typeof setLiveOpenDeploying==='function') setLiveOpenDeploying(targetPwaRepo, false); }catch(e2){} }
+        try { await ensureGitHubPagesEnabled(targetPwaRepo, __owner); } catch(pagesErr) { log(`⚠️ Pages 자동 활성화 실패 (첫 최종 빌드에서 다시 시도): ${pagesErr.message}`, 'warn'); }
+        try{ if(typeof startLiveOpenPoll==='function') startLiveOpenPoll(targetPwaRepo, __owner); }catch(e){ try{ if(typeof setLiveOpenDeploying==='function') setLiveOpenDeploying(targetPwaRepo, false); }catch(e2){} }
       } catch(e2) {
         showToast('PWA 완전 실패: ' + e2.message, 'err');
         try{ if(typeof setLiveOpenDeploying==='function') setLiveOpenDeploying(targetPwaRepo, false); }catch(e){ }
@@ -8306,11 +9041,18 @@ if ('serviceWorker' in navigator) {
       if (!pat) return showToast('PAT 필요 - 설정 탭에서 입력', 'err');
       const iconOpts = window.aiIconOptions || { color: '#10b981', emoji: '✨' };
       if (window.aiIconCustomPhoto) iconOpts.photo = window.aiIconCustomPhoto;
-      log(`🚀 AI 프로젝트 생성: ${repoName} / 아이콘 ${iconOpts.emoji} ${iconOpts.color}`, 'info');
+      // v9.6.0: 개인/조직 선택 + 기본 무료 AI 워커 자동 포함
+      const ownerSelEl = $('aiRepoOwnerSelect');
+      const targetOwner = (ownerSelEl && ownerSelEl.value) ? String(ownerSelEl.value).trim() : '';
+      const includeWorker = !$('aiWorkerIncludeChk') || $('aiWorkerIncludeChk').checked;
+      const ownerLabel = targetOwner || GITHUB_USER;
+      log(`🚀 AI 프로젝트 생성: ${ownerLabel}/${repoName} / 아이콘 ${iconOpts.emoji} ${iconOpts.color}${includeWorker ? ' / 워커 포함' : ''}`, 'info');
       $('aiRepoModal').style.display = 'none';
       try {
           showToast(`🚀 ${repoName} 생성 중...`, 'info');
-          const createRes = await fetch('https://api.github.com/user/repos', {
+          // v9.6.0: 조직을 고르면 POST /orgs/{org}/repos, 개인이면 POST /user/repos
+          const createUrl = targetOwner ? ('https://api.github.com/orgs/' + encodeURIComponent(targetOwner) + '/repos') : 'https://api.github.com/user/repos';
+          const createRes = await fetch(createUrl, {
               method: 'POST',
               headers: { 'Authorization': 'Bearer ' + pat, 'Accept': 'application/vnd.github.v3+json', 'Content-Type': 'application/json' },
               body: JSON.stringify({ name: repoName, private: false, auto_init: true })
@@ -8319,12 +9061,33 @@ if ('serviceWorker' in navigator) {
             const err = await createRes.text();
             throw new Error(`레포 생성 실패: ${err.slice(0,200)}`);
           }
-          log(`✅ 레포 생성 성공: ${repoName}`, 'ok');
+          log(`✅ 레포 생성 성공: ${ownerLabel}/${repoName}`, 'ok');
+          // v9.6.0: 체크되어 있으면 무료 AI 워커 + @claude 템플릿을 레포 생성 직후 커밋
+          if (includeWorker) {
+            try {
+              showToast('🤖 AI 워커 템플릿 설치 중...', 'info');
+              const wres = await installAiWorkerPack({ owner: ownerLabel, repo: repoName, overwrite: false });
+              const wOk = wres.installed.length + wres.updated.length;
+              log(`🤖 AI 워커: 신규 ${wres.installed.length} · 업데이트 ${wres.updated.length} · 실패 ${wres.failed.length}${wres.missingWorkflowScope ? ' (workflow 권한 필요)' : ''}`, wres.failed.length ? 'warn' : 'ok');
+              if (wOk) showToast(`🤖 무료 AI 워커 ${wOk}개 파일 설치 완료`, 'ok');
+              if (wres.failed.length) showToast('⚠️ AI 워커 일부 실패: ' + wres.failed.map(f => f.path.split('/').pop()).join(', '), 'warn');
+            } catch (we) {
+              log(`⚠️ AI 워커 템플릿 설치 실패: ${we.message}`, 'warn');
+              showToast('레포는 만들어졌지만 AI 워커 설치 실패: ' + we.message, 'err');
+            }
+          }
           // v9.0.50 FIX: 아이콘 옵션 전달 (기존 버그: 전달 안 함)
-          await setupPWA(repoName, iconOpts, true);
-          try{ if(typeof startLiveOpenPoll==='function') startLiveOpenPoll(repoName); }catch(e){}
-          showToast(`🎉 ${repoName} 생성 & PWA 세팅 완료!`, 'ok');
-          loadRepos(repoName);
+          await setupPWA(repoName, iconOpts, true, targetOwner || null);
+          try{ if(typeof startLiveOpenPoll==='function') startLiveOpenPoll(repoName, targetOwner || null); }catch(e){}
+          if (targetOwner) {
+            // v9.6.0: 조직 레포는 이 앱의 편집·배포 경로(소유자=로그인 가정) 밖이라 현재 레포로 물지 않는다.
+            showToast(`🎉 ${ownerLabel}/${repoName} 생성 + 워커 설치 완료 (조직 레포는 github.com에서 이어서)`, 'ok');
+            log(`🌐 https://github.com/${ownerLabel}/${repoName}`, 'info');
+            loadRepos();
+          } else {
+            showToast(`🎉 ${repoName} 생성 & PWA 세팅 완료!`, 'ok');
+            loadRepos(repoName);
+          }
           // 에디터에 아이콘 정보 표시
           const editor = $('codeEditor');
           if (editor) {
@@ -8570,14 +9333,15 @@ if ('serviceWorker' in navigator) {
     if(on){ btn.disabled=true; btn.textContent='⏳ 배포 중...'; btn.style.opacity='0.6'; }
     else{ btn.disabled=false; btn.textContent='🌐 라이브 오픈'; btn.style.opacity=''; }
   };
-  window.startLiveOpenPoll = function(repo){
+  window.startLiveOpenPoll = function(repo, ownerOverride){
     const target = repo || currentRepo; if(!target) return;
+    const __pollOwner = String(ownerOverride || GITHUB_USER || '').trim() || GITHUB_USER;
     try{ if(window._livePollTimer) clearInterval(window._livePollTimer); }catch(e){}
     setLiveOpenDeploying(target, true);
     let tries=0;
     window._livePollTimer = setInterval(async ()=>{
       tries++;
-      const url = 'https://' + GITHUB_USER + '.github.io/' + target + '/';
+      const url = 'https://' + __pollOwner + '.github.io/' + target + '/';
       try{
         const res = await fetch(url, { cache:'no-store' });
         if(res && res.ok){ clearInterval(window._livePollTimer); window._livePollTimer=null; setLiveOpenDeploying(target, false); showToast('🌐 라이브 열렸어요!', 'ok'); return; }

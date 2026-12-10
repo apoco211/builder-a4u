@@ -1,0 +1,97 @@
+name: Free AI Worker
+
+# 이슈 본문/댓글에 @worker 를 적으면 답변 댓글을, @worker-pr 을 적으면 코드 수정 PR 을 만듭니다.
+# main 에 직접 커밋하지 않습니다. 병합은 항상 사람이 승인합니다.
+# 저장소 소유자만 트리거할 수 있습니다(github.repository_owner) — 토큰 남용 방지.
+
+on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: "이슈 번호"
+        required: true
+        type: string
+      comment_body:
+        description: "워커에게 보낼 요청(선택)"
+        required: false
+        type: string
+      mode:
+        description: "worker = 답변 댓글 / worker-pr = 코드 수정 PR"
+        required: false
+        default: worker
+        type: choice
+        options: [worker, worker-pr]
+
+env:
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+  OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+  ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+  ISSUE_TITLE: ${{ github.event.issue.title }}
+  ISSUE_BODY: ${{ github.event.issue.body }}
+  COMMENT_BODY: ${{ github.event.comment.body || inputs.comment_body }}
+
+jobs:
+  # ── @worker : 무료 AI 5중 폴백으로 답변 댓글 ───────────────────────────────
+  worker:
+    if: |
+      (github.event_name == 'workflow_dispatch' && inputs.mode != 'worker-pr')
+      || ((github.event.comment.user.login == github.repository_owner
+           || github.event.issue.user.login == github.repository_owner)
+      && (github.event_name != 'issues' || !contains(github.event.issue.body || '', '@worker-pr'))
+      && (github.event_name != 'issue_comment' || !contains(github.event.comment.body || '', '@worker-pr'))
+      && (contains(github.event.comment.body || '', '@worker')
+          || contains(github.event.issue.body || '', '@worker')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: 무료 AI 답변
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/scripts/worker_answer.py
+
+  # ── @worker-pr : 무료 AI가 코드를 고쳐 브랜치·PR까지 ────────────────────────
+  worker-pr:
+    if: |
+      (github.event_name == 'workflow_dispatch' && inputs.mode == 'worker-pr')
+      || ((github.event.comment.user.login == github.repository_owner
+           || github.event.issue.user.login == github.repository_owner)
+      && ((github.event_name == 'issues' && contains(github.event.issue.body || '', '@worker-pr'))
+      || (github.event_name == 'issue_comment' && contains(github.event.comment.body || '', '@worker-pr'))))
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    # 같은 이슈에 요청이 몰려도 브랜치가 겹치지 않게 한 줄로 세운다.
+    concurrency:
+      group: worker-pr-${{ github.event.issue.number || inputs.issue_number }}
+      cancel-in-progress: false
+    permissions:
+      contents: write        # 브랜치 생성·커밋·push
+      pull-requests: write   # PR 생성
+      issues: write          # 진행·실패 결과 댓글
+    steps:
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: true   # push에 GITHUB_TOKEN 사용
+      - name: 검사 도구 확인 (node·python)
+        run: |
+          node --version || echo "node 없음 — JS 문법 검사 단계는 건너뜁니다"
+          python3 --version
+      - name: 무료 AI 자동 PR 실행 (@worker-pr)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/scripts/worker_pr.py
