@@ -81,6 +81,21 @@
 
 ---
 
+## 7. AI 워커 팩 · 세팅 마법사 (v9.6.0)
+
+- 앱의 **🤖 AI 워커 세팅 마법사**는 `ai-worker-pack/.github/` 6개 파일을 읽어 사용자가 고른 레포에
+  `PUT /repos/{owner}/{repo}/contents/...` 로 커밋한다. **배포 원본은 `ai-worker-pack/` 폴더다.**
+- 이 저장소 자신이 쓰는 `.github/`(루트) 사본과 `ai-worker-pack/`이 갈라지면 사용자마다 다른 워커가 깔린다.
+  워커 스크립트·워크플로를 고칠 때는 **두 곳을 함께** 맞춘다.
+- 마법사 읽기 순서: `raw.githubusercontent.com`(main) → GitHub Contents API → 폰 `localStorage` 캐시.
+- 새 레포 만들기 모달은 `GET /user/orgs`로 개인/조직을 고르고(`POST /user/repos` 또는 `POST /orgs/{org}/repos`),
+  체크되어 있으면 레포 생성 직후 워커 6개 파일을 자동 커밋한다.
+- 조직(org) 레포는 **생성 + 워커 설치까지만** 앱에서 자동이다. 앱의 편집·배포 경로는 소유자 = 로그인을
+  가정하므로, 조직 레포를 만들면 현재 레포로 물지 않고 github.com 링크만 남긴다.
+- 토큰은 여전히 폰 `localStorage`에만 둔다. 마법사도 PAT를 화면에 다시 쓰지 않고 `ghp_…`로 가려서 보여준다.
+
+---
+
 ## 작업 전 체크리스트
 
 - [ ] 이 파일을 읽었다
