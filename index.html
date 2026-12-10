@@ -23,7 +23,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.5.9</title>
+  <title>Builder-a4u v9.5.10</title>
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -501,7 +501,7 @@ window.__perfToggle = function(){
 <body class="" style="">
 <div id="gateOverlay" style="display: block; position: fixed; inset: 0px; z-index: 9999; background: rgb(255, 255, 255); color: rgb(17, 17, 17); color-scheme: light; padding: 20px; overflow: auto;">
   <!-- BUILD_VERSION: 첫로그인 버전라벨. <title>의 버전에서 자동 동기화됨. 앞으로 버전 올릴 땐 title + 아래 h1만 바꾸면 라벨도 따라감 -->
-  <h2 style="font-size:16px;font-weight:900;">빌더 입장 <span id="gateVersionLabel" style="font-size:11px;font-weight:600;color:#888;">(v9.5.9)</span></h2>
+  <h2 style="font-size:16px;font-weight:900;">빌더 입장 <span id="gateVersionLabel" style="font-size:11px;font-weight:600;color:#888;">(v9.5.10)</span></h2>
   <script>(function(){try{var m=(document.title||"").match(/v\d+\.\d+\.\d+/);var el=document.getElementById("gateVersionLabel");if(m&&el)el.textContent="("+m[0]+")";}catch(e){}})();</script>
   <p id="gateMsg" style="font-size:13px;margin:10px 0;">Google 계정으로 로그인하면, 검증된 이메일로 입장 여부를 확인합니다.</p>
   <div style="display:flex;flex-direction:column;gap:8px;max-width:480px;">
@@ -521,13 +521,13 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.5.9</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.5.10</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
         <span id="currentActiveRepoDisplay" class="text-blue-600 dark:text-blue-400">builder-a4u</span>
         <span id="repoFavBadge" title="즐겨찾기 아님" style="margin-left:1px;font-size:8.5px;line-height:15px;white-space:nowrap;color:var(--muted);">♡</span>
-        <span id="dealStatusBadge" onclick="dealJumpToCard(event)" title="수주 상태 · 눌러서 수주·이관 도구 열기" style="cursor:pointer;margin-left:1px;padding:0 5px;border-radius:999px;border:1px solid #cbd5e1;background:#f1f5f9;color:#475569;font-size:8.5px;line-height:15px;font-weight:900;white-space:nowrap;">⚪ 일반</span><span id='aiTierBadge' onclick='toggleAiTierBadge()' title='AI 실행 모드 · 눌러서 무료/유료 전환' style='cursor:pointer;margin-left:1px;padding:0 5px;border-radius:999px;border:1px solid #a7f3d0;background:#ecfdf5;color:#065f46;font-size:8.5px;line-height:15px;font-weight:900;white-space:nowrap;'>🆓 무료AI</span><script>function renderAiTierBadge(){var b=document.getElementById('aiTierBadge');if(!b)return;var paid=false;try{paid=localStorage.getItem('builder_ai_tier')==='paid';}catch(e){}b.textContent=paid?'💳 유료AI':'🆓 무료AI';b.style.background=paid?'#eff6ff':'#ecfdf5';b.style.borderColor=paid?'#bfdbfe':'#a7f3d0';b.style.color=paid?'#1d4ed8':'#065f46';}function toggleAiTierBadge(){try{var paid=localStorage.getItem('builder_ai_tier')==='paid';localStorage.setItem('builder_ai_tier',paid?'free':'paid');}catch(e){}renderAiTierBadge();}renderAiTierBadge();</script>
+        <span id="dealStatusBadge" onclick="dealJumpToCard(event)" title="수주 상태 · 눌러서 수주·이관 도구 열기" style="cursor:pointer;margin-left:1px;padding:0 5px;border-radius:999px;border:1px solid #cbd5e1;background:#f1f5f9;color:#475569;font-size:8.5px;line-height:15px;font-weight:900;white-space:nowrap;">⚪ 일반</span><span id='aiTierBadge' onclick='openAiStatsModal()' title='📊 AI 작업 통계 · 무료/유료 전환' style='cursor:pointer;margin-left:1px;padding:0 5px;border-radius:999px;border:1px solid #a7f3d0;background:#ecfdf5;color:#065f46;font-size:8.5px;line-height:15px;font-weight:900;white-space:nowrap;'>🆓 무료AI</span><script>function renderAiTierBadge(){var b=document.getElementById('aiTierBadge');if(!b)return;var paid=false;try{paid=localStorage.getItem('builder_ai_tier')==='paid';}catch(e){}b.textContent=paid?'💳 유료AI':'🆓 무료AI';b.style.background=paid?'#eff6ff':'#ecfdf5';b.style.borderColor=paid?'#bfdbfe':'#a7f3d0';b.style.color=paid?'#1d4ed8':'#065f46';}function toggleAiTierBadge(){try{var paid=localStorage.getItem('builder_ai_tier')==='paid';localStorage.setItem('builder_ai_tier',paid?'free':'paid');}catch(e){}renderAiTierBadge();}renderAiTierBadge();</script>
       </div>
     </div>
     <div class="flex gap-1 items-stretch shrink-0">
@@ -2788,7 +2788,13 @@ window.downloadCodeAsTextDoc = function(autoMode = false) {
     const m = $('artifactCleanupModal'); if(m) m.style.display = 'flex';
     try{ document.body.classList.add('modal-open'); }catch(e){}
   }
-  function closeArtifactCleanupModal(){
+  var _aiStatsBusy=false;
+function syncAiStatsTierBtn(){var b=document.getElementById('aiStatsTierBtn');if(!b)return;var paid=false;try{paid=localStorage.getItem('builder_ai_tier')==='paid';}catch(e){}b.textContent=paid?'💳 유료 모드 → 무료로 전환':'🆓 무료 모드 → 유료로 전환';b.style.background=paid?'#eff6ff':'';b.style.color=paid?'#1d4ed8':'';}
+function buildAiStatsModal(){var m=document.createElement('div');m.id='aiStatsModal';m.className='drive-modal';m.style.display='none';m.innerHTML=`<div class='drive-modal-content' style='max-width:460px;'><div class='drive-modal-header'><div style='font-weight:800;'>📊 AI 작업 통계</div><button onclick='closeAiStatsModal()' class='btn text-[12px] py-1'>✕</button></div><div class='drive-modal-body' style='padding:14px 16px;'><div id='aiStatsBody' style='font-size:12.5px;line-height:1.65;'>⏳ 불러오는 중…</div><div style='display:flex;flex-direction:column;gap:8px;margin-top:14px;'><button onclick='loadAiStats()' class='btn w-full text-[12px] py-2'>🔄 새로고침</button><a href='https://platform.claude.com/spending/billing' target='_blank' rel='noopener' class='btn w-full text-[12px] py-2 block text-center' style='text-decoration:none;'>💳 Claude 잔액·사용량 확인</a><button id='aiStatsTierBtn' onclick='toggleAiTierBadge();renderAiTierBadge();syncAiStatsTierBtn();' class='btn w-full text-[12px] py-2'></button></div><div style='margin-top:10px;font-size:10.5px;opacity:.65;'>최근 GitHub Actions 실행 30건 · 무료 워커와 @claude 사용량</div></div></div>`;return m;}
+function openAiStatsModal(){var m=document.getElementById('aiStatsModal');if(!m){m=buildAiStatsModal();document.body.appendChild(m);}m.style.display='flex';syncAiStatsTierBtn();loadAiStats();}
+function closeAiStatsModal(){var m=document.getElementById('aiStatsModal');if(m)m.style.display='none';}
+async function loadAiStats(){var box=document.getElementById('aiStatsBody');if(!box||_aiStatsBusy)return;var pat='';try{pat=(typeof getGitHubPat==='function'?getGitHubPat():'')||'';}catch(e){pat='';}if(!pat||pat.length<10){box.innerHTML=`<div style='background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;'>⚠️ GitHub 토큰이 없어 실행 통계를 읽을 수 없습니다.<br>설정 탭에서 GitHub PAT를 저장하면 최근 실행 통계가 표시됩니다.</div>`;return;}_aiStatsBusy=true;box.innerHTML='⏳ 최근 실행을 불러오는 중…';try{var data=await bpApi('/repos/'+GITHUB_USER+'/'+(currentRepo||'builder-a4u')+'/actions/runs?per_page=30');var runs=(data&&data.workflow_runs)||[];var fT=0,fOk=0,fFail=0,cT=0,cOk=0,cFail=0,etc=0,last='';runs.forEach(function(r){var n=String(r.name||'');var ok=r.conclusion==='success';var bad=r.conclusion==='failure'||r.conclusion==='timed_out';if(n.indexOf('Free AI')>=0||n.indexOf('AI Worker')>=0){fT++;if(ok)fOk++;else if(bad)fFail++;}else if(n.indexOf('Claude')>=0){cT++;if(ok)cOk++;else if(bad)cFail++;}else{etc++;}if(!last&&r.created_at)last=String(r.created_at).slice(0,16).replace('T',' ');});box.innerHTML=`<div style='display:flex;flex-direction:column;gap:10px;'><div><b>🆓 무료 AI 워커</b> <span style='opacity:.6;font-size:11px;'>Free AI Worker</span><br>실행 ${fT}건 · <span style='color:#059669;font-weight:700;'>성공 ${fOk}</span> · <span style='color:#dc2626;font-weight:700;'>실패 ${fFail}</span></div><div><b>💳 @claude 호출</b> <span style='opacity:.6;font-size:11px;'>Claude Code</span><br>실행 ${cT}건 · <span style='color:#059669;font-weight:700;'>성공 ${cOk}</span> · <span style='color:#dc2626;font-weight:700;'>실패 ${cFail}</span></div><div style='font-size:11px;opacity:.65;'>최근 ${runs.length}건 집계 · 기타 워크플로 ${etc}건${last?' · 최종 '+last+' UTC':''}</div></div>`;}catch(e){box.innerHTML='❌ 통계를 불러오지 못했습니다: '+((e&&(e.status?('HTTP '+e.status):e.message))||'알 수 없는 오류');}finally{_aiStatsBusy=false;}}
+function closeArtifactCleanupModal(){
     const m = $('artifactCleanupModal'); if(m) m.style.display = 'none';
     try{ document.body.classList.remove('modal-open'); }catch(e){}
     saveArtifactCleanupCriteria();
@@ -3446,7 +3452,7 @@ window.downloadCodeAsTextDoc = function(autoMode = false) {
     const d = new Date();
     const stamp = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
     const lines = [];
-    lines.push('> 마지막 업데이트: ' + stamp + ' (KST) · Builder-a4u v9.5.9 · ' + GITHUB_USER + '/' + currentRepo);
+    lines.push('> 마지막 업데이트: ' + stamp + ' (KST) · Builder-a4u v9.5.10 · ' + GITHUB_USER + '/' + currentRepo);
     lines.push('');
     items.forEach((it) => {
       const body = String(it.text || '').replace(/\r/g, '').trim().split('\n').map(l => l.replace(/\s+$/, '')).join('\n  ');
