@@ -5,12 +5,23 @@ on:
     types: [created]
   issues:
     types: [opened]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: "댓글을 달 이슈 번호"
+        required: true
+        type: string
+      comment_body:
+        description: "워커에게 보낼 추가 요청(선택)"
+        required: false
+        type: string
 
 jobs:
   worker:
     if: |
-      (github.event.comment.user.login == 'apoco211' || github.event.issue.user.login == 'apoco211')
-      && (contains(github.event.comment.body || '', '@worker') || contains(github.event.issue.body || '', '@worker') || contains(github.event.comment.body || '', '@free') || contains(github.event.issue.body || '', '@free'))
+      github.event_name == 'workflow_dispatch'
+      || ((github.event.comment.user.login == 'apoco211' || github.event.issue.user.login == 'apoco211')
+      && (contains(github.event.comment.body || '', '@worker') || contains(github.event.issue.body || '', '@worker') || contains(github.event.comment.body || '', '@free') || contains(github.event.issue.body || '', '@free')))
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -31,13 +42,13 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_BODY: ${{ github.event.issue.body }}
-          COMMENT_BODY: ${{ github.event.comment.body }}
+          COMMENT_BODY: ${{ github.event.comment.body || inputs.comment_body }}
         run: |
           python3 - << 'PY'
-          import json, os, urllib.request, urllib.error
+          import json, os, sys, urllib.request, urllib.error
 
           title = os.environ.get("ISSUE_TITLE", "")
           body = os.environ.get("ISSUE_BODY", "")
@@ -49,61 +60,90 @@ jobs:
 
           answer = None
           used = None
+          failed = False
 
-          # 1. Gemini 무료 티어
+          # 1. Gemini 무료 티어 — 키로 쓸 수 있는 모델을 조회해 고른다 (모델명이 바뀌어도 계속 동작)
           g_key = os.environ.get("GEMINI_API_KEY", "").strip()
           if g_key and not answer:
+              candidates = []
               try:
-                  url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={g_key}"
-                  req = urllib.request.Request(
-                      url,
-                      data=json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode(),
-                      headers={"Content-Type": "application/json"},
-                  )
-                  with urllib.request.urlopen(req, timeout=45) as r:
-                      res = json.loads(r.read().decode())
-                      answer = res["candidates"][0]["content"]["parts"][0]["text"]
-                      used = "Gemini 2.5 Flash (무료 티어)"
+                  url = f"https://generativelanguage.googleapis.com/v1beta/models?key={g_key}"
+                  with urllib.request.urlopen(url, timeout=30) as r:
+                      data = json.loads(r.read().decode())
+                  candidates = [
+                      m["name"].split("/")[-1]
+                      for m in data.get("models", [])
+                      if "generateContent" in (m.get("supportedGenerationMethods") or [])
+                  ]
+                  candidates.sort(key=lambda n: (0 if ("flash-lite" in n or "hydrogen" in n) else 1 if "flash" in n else 2, n))
               except Exception as e:
-                  print("Gemini failed:", e)
+                  print("Gemini model list failed:", e)
+                  candidates = ["gemini-3.5-flash-lite", "gemini-4-hydrogen", "gemini-3.6-flash"]
+              for mid in candidates[:4]:
+                  try:
+                      req = urllib.request.Request(
+                          f"https://generativelanguage.googleapis.com/v1beta/models/{mid}:generateContent?key={g_key}",
+                          data=json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode(),
+                          headers={"Content-Type": "application/json"},
+                      )
+                      with urllib.request.urlopen(req, timeout=45) as r:
+                          res = json.loads(r.read().decode())
+                          answer = res["candidates"][0]["content"]["parts"][0]["text"]
+                          used = f"Gemini {mid} (무료 티어)"
+                          break
+                  except Exception as e:
+                      print(f"Gemini {mid} failed:", e)
 
-          # 2. Groq 무료 티어
+          # 2. Groq 무료 티어 — 키로 모델 목록을 조회해 첫 모델 사용
           q_key = os.environ.get("GROQ_API_KEY", "").strip()
           if q_key and not answer:
               try:
                   req = urllib.request.Request(
-                      "https://api.groq.com/openai/v1/chat/completions",
-                      data=json.dumps({
-                          "model": "llama-3.3-70b-versatile",
-                          "messages": [{"role": "user", "content": prompt}],
-                      }).encode(),
-                      headers={"Content-Type": "application/json", "Authorization": f"Bearer {q_key}"},
+                      "https://api.groq.com/openai/v1/models",
+                      headers={"Authorization": f"Bearer {q_key}"},
                   )
-                  with urllib.request.urlopen(req, timeout=45) as r:
-                      res = json.loads(r.read().decode())
-                      answer = res["choices"][0]["message"]["content"]
-                      used = "Groq Llama 3.3 70B (무료 티어)"
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      models = [m["id"] for m in json.loads(r.read().decode()).get("data", [])]
+                  models.sort(key=lambda n: (0 if ("llama" in n and "70b" in n) else 1 if "llama" in n else 2, n))
+                  for mid in models[:3]:
+                      try:
+                          req = urllib.request.Request(
+                              "https://api.groq.com/openai/v1/chat/completions",
+                              data=json.dumps({
+                                  "model": mid,
+                                  "messages": [{"role": "user", "content": prompt}],
+                              }).encode(),
+                              headers={"Content-Type": "application/json", "Authorization": f"Bearer {q_key}"},
+                          )
+                          with urllib.request.urlopen(req, timeout=45) as r:
+                              res = json.loads(r.read().decode())
+                              answer = res["choices"][0]["message"]["content"]
+                              used = f"Groq {mid} (무료 티어)"
+                              break
+                      except Exception as e:
+                          print(f"Groq {mid} failed:", e)
               except Exception as e:
                   print("Groq failed:", e)
 
-          # 3. GitHub Models 기본 폴백 (별도 키 불필요)
+          # 3. 키가 필요 없는 무료 폴백 (Pollinations 익명 티어 — 회원가입·카드 없음)
           if not answer:
               try:
                   req = urllib.request.Request(
-                      "https://models.inference.ai.azure.com/chat/completions",
+                      "https://text.pollinations.ai/openai",
                       data=json.dumps({
-                          "model": "gpt-4o-mini",
+                          "model": "openai-fast",
                           "messages": [{"role": "user", "content": prompt}],
                       }).encode(),
-                      headers={"Content-Type": "application/json", "Authorization": f"Bearer {os.environ['GH_TOKEN']}"},
+                      headers={"Content-Type": "application/json"},
                   )
-                  with urllib.request.urlopen(req, timeout=45) as r:
+                  with urllib.request.urlopen(req, timeout=60) as r:
                       res = json.loads(r.read().decode())
                       answer = res["choices"][0]["message"]["content"]
-                      used = "GitHub Models (gpt-4o-mini, 기본 무료)"
+                      used = "Pollinations openai-fast (키 불필요·익명 무료)"
               except Exception as e:
                   answer = f"무료 워커 호출에 모두 실패했습니다: {e}"
                   used = "오류"
+                  failed = True
 
           comment_out = f"🤖 **{used}**\n\n{answer}"
           issue_num = os.environ["ISSUE_NUMBER"]
@@ -120,4 +160,6 @@ jobs:
           )
           with urllib.request.urlopen(req, timeout=30) as r:
               print("Posted comment:", r.status)
+          if failed:
+              sys.exit(1)
           PY
