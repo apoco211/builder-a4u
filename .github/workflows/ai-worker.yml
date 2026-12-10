@@ -15,12 +15,26 @@ on:
         description: "워커에게 보낼 추가 요청(선택)"
         required: false
         type: string
+      mode:
+        description: "worker = @worker 답변(기존), worker-pr = @worker-pr 자동 PR 생성"
+        required: false
+        default: worker
+        type: choice
+        options:
+          - worker
+          - worker-pr
 
 jobs:
+  # ── 기존 @worker: 5중 무료 AI 질문·답변 (그대로 유지) ─────────────────────
+  # `@worker-pr`(PR 생성 모드)로 들어온 요청에는 이 잡이 끼어들지 않는다.
+  # 그 판단은 '이번 이벤트를 일으킨 본문'만 본다 — 이슈 본문에 @worker-pr이 적혀 있어도
+  # 나중에 단 댓글에 @worker만 있으면 기존 답변은 그대로 동작한다.
   worker:
     if: |
-      github.event_name == 'workflow_dispatch'
+      (github.event_name == 'workflow_dispatch' && inputs.mode != 'worker-pr')
       || ((github.event.comment.user.login == 'apoco211' || github.event.issue.user.login == 'apoco211')
+      && (github.event_name != 'issues' || !contains(github.event.issue.body || '', '@worker-pr'))
+      && (github.event_name != 'issue_comment' || !contains(github.event.comment.body || '', '@worker-pr'))
       && (contains(github.event.comment.body || '', '@worker') || contains(github.event.issue.body || '', '@worker') || contains(github.event.comment.body || '', '@free') || contains(github.event.issue.body || '', '@free')))
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -303,3 +317,54 @@ jobs:
           if failed:
               sys.exit(1)
           PY
+
+  # ── 새 @worker-pr: 무료 AI가 직접 코드를 고쳐 브랜치·PR까지 생성 ─────────────
+  # 이슈 본문이나 댓글에 `@worker-pr`이 있으면 동작한다.
+  # main에는 직접 푸시하지 않고 worker-pr/issue-* 브랜치 + PR만 만든다(병합은 사용자 승인).
+  worker-pr:
+    if: |
+      (github.event_name == 'workflow_dispatch' && inputs.mode == 'worker-pr')
+      || ((github.event.comment.user.login == 'apoco211' || github.event.issue.user.login == 'apoco211')
+      && ((github.event_name == 'issues' && contains(github.event.issue.body || '', '@worker-pr'))
+      || (github.event_name == 'issue_comment' && contains(github.event.comment.body || '', '@worker-pr'))))
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    # 같은 이슈에 요청이 몰려도 브랜치가 겹치지 않게 한 줄로 세운다.
+    concurrency:
+      group: worker-pr-${{ github.event.issue.number || inputs.issue_number }}
+      cancel-in-progress: false
+
+    permissions:
+      contents: write        # 브랜치 생성·커밋·push
+      pull-requests: write   # PR 생성
+      issues: write          # 진행·실패 결과 댓글
+
+    steps:
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          persist-credentials: true   # push에 GITHUB_TOKEN 사용
+
+      - name: 검사 도구 확인 (node·python)
+        run: |
+          node --version || echo "node 없음 — JS 문법 검사 단계는 건너뜁니다"
+          python3 --version
+
+      - name: 무료 AI 자동 PR 실행 (@worker-pr)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          COMMENT_BODY: ${{ github.event.comment.body || inputs.comment_body }}
+          # 빌드번호는 index.html의 <title>에서 읽습니다(비우면 자동).
+          BUILD_NUMBER: ""
+        run: |
+          python3 .github/scripts/worker_pr.py
