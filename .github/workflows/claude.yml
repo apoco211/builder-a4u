@@ -10,9 +10,16 @@ on:
 
 jobs:
   claude:
+    # 트리거는 '새로 달린 댓글' 또는 '새 이슈 본문'만 검사합니다.
+    # issue_comment 이벤트에서 issue.body(맨 위 본문)까지 보면, 본문에 @claude가 남아 있는 한
+    # 그 이슈에 아무 댓글이나 달려도 클로드가 다시 실행되어 과금됩니다.
     if: |
-      (github.event.comment.user.login == 'apoco211' || github.event.issue.user.login == 'apoco211')
-      && (contains(github.event.comment.body || '', '@claude') || contains(github.event.issue.body || '', '@claude'))
+      (github.event_name == 'issues'
+        && github.event.issue.user.login == 'apoco211'
+        && contains(github.event.issue.body || '', '@claude'))
+      || (github.event_name != 'issues'
+        && github.event.comment.user.login == 'apoco211'
+        && contains(github.event.comment.body || '', '@claude'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
