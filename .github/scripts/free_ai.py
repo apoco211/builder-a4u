@@ -69,6 +69,42 @@ def _post_json(url, payload, headers=None, timeout=60):
         return json.loads(r.read().decode())
 
 
+# 텍스트 생성 채팅에 쓸 수 없는 모델(이미지·TTS·오디오·임베딩·AQA·Imagen·Veo·로보틱스)은
+# 모델 목록에 있어도 호출하면 400이 나므로 후보에서 뺀다.
+GEMINI_NON_CHAT_MARKERS = (
+    "-image",
+    "-tts",
+    "-audio",
+    "embedding",
+    "aqa",
+    "imagen",
+    "veo",
+    "robotics",
+)
+
+
+def _gemini_chat_models(models):
+    """모델 목록에서 텍스트 채팅 후보만 골라 flash-lite 계열 우선으로 정렬한다."""
+    names = []
+    for m in models or []:
+        if "generateContent" not in (m.get("supportedGenerationMethods") or []):
+            continue
+        name = str(m.get("name") or "").split("/")[-1]
+        if not name:
+            continue
+        low = name.lower()
+        if any(mk in low for mk in GEMINI_NON_CHAT_MARKERS):
+            continue
+        names.append(name)
+    names.sort(
+        key=lambda n: (
+            0 if ("flash-lite" in n or "hydrogen" in n) else 1 if "flash" in n else 2,
+            n,
+        )
+    )
+    return names
+
+
 # ── 1. Gemini ────────────────────────────────────────────────────────────────
 def _try_gemini(prompt, max_tokens, temperature, attempts):
     key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -80,22 +116,12 @@ def _try_gemini(prompt, max_tokens, temperature, attempts):
     err = ""
     try:
         data = _get_json(f"https://generativelanguage.googleapis.com/v1beta/models?key={key}")
-        candidates = [
-            m["name"].split("/")[-1]
-            for m in data.get("models", [])
-            if "generateContent" in (m.get("supportedGenerationMethods") or [])
-        ]
-        candidates.sort(
-            key=lambda n: (
-                0 if ("flash-lite" in n or "hydrogen" in n) else 1 if "flash" in n else 2,
-                n,
-            )
-        )
+        candidates = _gemini_chat_models(data.get("models") or [])
     except Exception as e:
         print("Gemini model list failed:", e)
         candidates = ["gemini-3.5-flash-lite", "gemini-4-hydrogen", "gemini-3.6-flash"]
 
-    for mid in candidates[:4]:
+    for mid in candidates[:6]:
         try:
             res = _post_json(
                 f"https://generativelanguage.googleapis.com/v1beta/models/{mid}:generateContent?key={key}",
@@ -126,6 +152,42 @@ def _try_gemini(prompt, max_tokens, temperature, attempts):
     return None, None
 
 
+# 채팅이 아닌 모델(음성인식·TTS·분류기 가드레일·아랍어 전용 allam)은 후보에서 뺀다.
+GROQ_NON_CHAT_MARKERS = ("guard", "whisper", "tts", "allam", "safeguard")
+# 실제 채팅에 강한 모델을 앞으로. 목록에 없는 모델명은 뒤로 밀린다.
+GROQ_CHAT_PRIORITY = (
+    "llama-3.3-70b",
+    "llama-3.1",
+    "gpt-oss",
+    "qwen",
+    "kimi",
+    "deepseek",
+)
+
+
+def _groq_chat_models(models):
+    """모델 목록에서 채팅 모델만 골라 우선순위대로 정렬한다."""
+    names = []
+    for m in models or []:
+        name = str(m.get("id") or "").strip()
+        if not name:
+            continue
+        low = name.lower()
+        if any(mk in low for mk in GROQ_NON_CHAT_MARKERS):
+            continue
+        names.append(name)
+
+    def rank(n):
+        low = n.lower()
+        for i, marker in enumerate(GROQ_CHAT_PRIORITY):
+            if marker in low:
+                return i
+        return len(GROQ_CHAT_PRIORITY)
+
+    names.sort(key=lambda n: (rank(n), n))
+    return names
+
+
 # ── 2. Groq ──────────────────────────────────────────────────────────────────
 def _try_groq(prompt, max_tokens, temperature, attempts):
     key = os.environ.get("GROQ_API_KEY", "").strip()
@@ -139,14 +201,8 @@ def _try_groq(prompt, max_tokens, temperature, attempts):
             "https://api.groq.com/openai/v1/models",
             headers={"Authorization": f"Bearer {key}"},
         )
-        models = [m["id"] for m in data.get("data", [])]
-        models.sort(
-            key=lambda n: (
-                0 if ("llama" in n and "70b" in n) else 1 if "llama" in n else 2,
-                n,
-            )
-        )
-        for mid in models[:3]:
+        models = _groq_chat_models(data.get("data") or [])
+        for mid in models[:5]:
             try:
                 res = _post_json(
                     "https://api.groq.com/openai/v1/chat/completions",
