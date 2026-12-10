@@ -12,9 +12,8 @@
 키가 없는 단계는 조용히 건너뜁니다. 어떤 단계가 어떻게 됐는지는 돌려주는
 `attempts` 목록에 남겨 이슈 댓글에 그대로 붙일 수 있게 합니다.
 
-`ai-worker.yml` 안에도 같은 체인이 인라인으로 들어 있습니다(기존 @worker 보존을 위해
-이번 PR에서는 그 파일의 체인을 건드리지 않았습니다). 제공자·모델을 바꿀 때는 두 곳을 함께
-맞추세요. 이 모듈은 @worker-pr(`worker_pr.py`)이 씁니다.
+`ai-worker.yml`의 @worker 잡과 @worker-pr(`worker_pr.py`) 모두 이 모듈을 그대로 씁니다.
+워크플로 안에 체인을 다시 인라인으로 복사하지 마세요 — 체인 정의는 이 파일 한 곳입니다.
 """
 
 from __future__ import annotations
