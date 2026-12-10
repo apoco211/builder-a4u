@@ -142,6 +142,12 @@ def line_hints(text):
         hints.append(int(m.group(1)))
     for m in re.finditer(r"[\w./-]+\.(?:html|js|mjs|py|json):(\d{1,5})", text):
         hints.append(int(m.group(1)))
+    # `index.html의 528, 8980, 4624` 처럼 파일명 뒤에 줄 번호를 나열한 경우
+    for m in re.finditer(
+        r"[\w./-]+\.(?:html|js|mjs|py|json)\s*(?:의|에서|:|>)\s*((?:\d{1,5}\s*[,·]\s*)+\d{1,5})",
+        text,
+    ):
+        hints += [int(x) for x in re.findall(r"\d{1,5}", m.group(1))]
     return [h for h in hints if 1 <= h <= 200000]
 
 
@@ -216,7 +222,11 @@ def pick_regions(lines, keywords, hints, window=EXCERPT_WINDOW, max_regions=3):
             start = max(1, ln - window // 3)
             end = min(len(lines), start + window - 1)
             hint_ranges.append((start, end))
-        chosen = merge_ranges(hint_ranges)[:max_regions]
+        merged = merge_ranges(hint_ranges)[:max_regions]
+        chosen = []
+        for s, e in merged:
+            inside = [h for h in hints if s <= h <= e] or [(s + e) // 2]
+            chosen.append((s, e, inside[len(inside) // 2]))
     else:
         chosen = []
 
@@ -228,12 +238,12 @@ def pick_regions(lines, keywords, hints, window=EXCERPT_WINDOW, max_regions=3):
             break
         start = max(1, ln - window // 3)
         end = min(len(lines), start + window - 1)
-        if any(not (end < s or start > e) for s, e in chosen):
+        if any(not (end < s or start > e) for s, e, _ in chosen):
             continue
-        chosen.append((start, end))
+        chosen.append((start, end, ln))
 
     if not chosen:
-        chosen = [(1, min(len(lines), window))]
+        chosen = [(1, min(len(lines), window), 1)]
     return chosen
 
 
@@ -258,7 +268,7 @@ def build_excerpt(path, text, keywords, hints, max_lines, limit=None):
     # 구간마다 같은 문자 몫을 준다 — 힌트가 여러 곳일 때 뒤쪽 힌트가 통째로 빠지지 않게
     per_limit = max(1200, limit // max(1, len(regions))) if limit is not None else None
 
-    for start, end in regions:
+    for start, end, anchor in regions:
         if sum(e - s + 1 for s, e in used) >= max_lines:
             break
         end = min(end, start + per_region - 1)
@@ -267,8 +277,12 @@ def build_excerpt(path, text, keywords, hints, max_lines, limit=None):
         caps = [c for c in (per_limit, None if limit is None else limit - chars) if c is not None]
         cap = min(caps) if caps else None
         body = render(start, end)
+        # 앵커(힌트·키워드 줄)를 지우지 않도록 앵커에서 먼 쪽부터 한 줄씩 덜어낸다
         while cap is not None and end - start + 1 > 10 and len(body) > cap:
-            end -= 1
+            if (anchor - start) >= (end - anchor):
+                start += 1
+            else:
+                end -= 1
             body = render(start, end)
         if cap is not None and len(body) > cap:
             if used:
