@@ -5,6 +5,8 @@
   1. 이슈 본문/댓글에서 요청을 읽는다.
   2. 저장소 파일 목록(`git ls-files`)과 요청과 관련된 구간(줄 번호 포함 발췌)을 프롬프트로 만든다.
      — index.html은 9,700줄이라 파일 전체를 다시 쓰게 하면 무료 모델 출력이 잘린다. 부분 치환만 시킨다.
+     — 무료 엔드포인트의 413(Too Large)/429를 피하려고 발췌 창은 65줄, 최종 프롬프트는 12,000자
+       이하로 유지한다. 그래도 413이면 발췌를 7,000자로 한 단계 더 줄여 1회 재시도한다.
   3. ai-worker.yml과 같은 무료 AI 체인(free_ai.py)으로 아래 JSON 하나를 받는다.
      {"branch_slug": "...", "pr_title": "v9.5.6 🔧 ...", "summary": "...",
       "edits": [{"path": "...", "old_text": "...", "new_text": "..."}]}
@@ -40,9 +42,16 @@ MAX_EDITS = 12            # 한 PR에 넣을 수 있는 치환 개수
 MAX_CHANGED_FILES = 3     # 한 PR에서 바꿀 수 있는 파일 수
 MAX_OLD_LEN = 8000        # old_text 최대 길이(문자)
 MAX_NEW_LEN = 8000        # new_text 최대 길이(문자)
-MAX_CONTEXT_CHARS = 55000  # 프롬프트에 넣는 발췌 총량
-EXCERPT_WINDOW = 140      # 발췌 한 구간의 줄 수
-MAX_TARGETS = 2           # 발췌할 파일 수
+# 무료 모델(Pollinations·Groq·Gemini 무료 티어)은 40KB 안팎의 프롬프트에서 413/429로 막힌다.
+# 발췌 총량과 최종 프롬프트 길이를 함께 묶어 12,000자 아래로 유지한다.
+MAX_CONTEXT_CHARS = 13000  # 프롬프트에 넣는 발췌 총량(55,000 → 13,000)
+MAX_PROMPT_CHARS = 12000   # 최종 프롬프트 전체 길이 상한(넘으면 발췌를 줄인다)
+MIN_CONTEXT_CHARS = 7000   # 413(Too Large)일 때 2차 시도 발췌 총량
+MIN_PROMPT_CHARS = 8000    # 413(Too Large)일 때 2차 시도 프롬프트 상한
+EXCERPT_WINDOW = 65        # 발췌 한 구간의 줄 수(140 → 65)
+MAX_TARGETS = 2            # 발췌할 파일 수
+HIT_LINE_WIDTH = 160       # "키워드가 나온 다른 줄" 한 줄 최대 길이
+MAX_HIT_LINES = 14         # 파일당 키워드 줄 수 상한
 MAX_TOKENS = 4000
 
 BLOCKED_PREFIXES = (".github/", "node_modules/", ".git/")
@@ -181,15 +190,38 @@ def score_lines(lines, keywords):
     return scored
 
 
+def merge_ranges(ranges):
+    """겹치거나 붙어 있는 줄 범위를 하나로 합친다(같은 내용을 두 번 넣지 않게)."""
+    out = []
+    for s, e in sorted(ranges):
+        if s > e:
+            continue
+        if out and s <= out[-1][1] + 1:
+            out[-1] = (out[-1][0], max(out[-1][1], e))
+        else:
+            out.append((s, e))
+    return out
+
+
 def pick_regions(lines, keywords, hints, window=EXCERPT_WINDOW, max_regions=3):
-    """관련도가 높은 곳부터 창을 잡는다(반환 순서 = 관련도 순)."""
-    chosen = []
-    for h in hints:
-        start = max(1, min(h, len(lines)) - window // 3)
-        end = min(len(lines), start + window - 1)
-        chosen.append((start, end))
-        if len(chosen) >= max_regions:
-            return chosen
+    """관련도가 높은 곳부터 창을 잡는다(반환 순서 = 관련도 순).
+
+    힌트(줄 번호 언급)가 있으면 힌트 주변을 먼저 잡고, 겹치는 구간은 합친다.
+    창을 좁혀도 문맥이 끊기지 않도록 힌트 줄을 창의 1/3 지점에 둔다.
+    """
+    if hints:
+        hint_ranges = []
+        for h in hints:
+            ln = max(1, min(int(h), len(lines)))
+            start = max(1, ln - window // 3)
+            end = min(len(lines), start + window - 1)
+            hint_ranges.append((start, end))
+        chosen = merge_ranges(hint_ranges)[:max_regions]
+    else:
+        chosen = []
+
+    if len(chosen) >= max_regions:
+        return chosen
 
     for _, ln in score_lines(lines, keywords):
         if len(chosen) >= max_regions:
@@ -205,34 +237,111 @@ def pick_regions(lines, keywords, hints, window=EXCERPT_WINDOW, max_regions=3):
     return chosen
 
 
-def build_excerpt(path, text, keywords, hints, max_lines):
-    """(발췌 텍스트, 이미 넣은 줄 범위 목록)"""
+def build_excerpt(path, text, keywords, hints, max_lines, limit=None):
+    """(발췌 텍스트, 이미 넣은 줄 범위 목록)
+
+    limit: 발췌 전체 문자 상한. 넘으면 다음 구간은 넣지 않고, 첫 구간이 넘치면
+    줄 수를 줄여 상한 안에 맞춘다(프롬프트가 무료 모델 한도를 넘지 않게).
+    """
     lines = text.split("\n")
     out = []
     used = []
-    for start, end in pick_regions(lines, keywords, hints):
+    chars = 0
+    per_region = max(20, max_lines // 3)
+
+    def render(start, end):
+        block = [f"--- {path} : {start}~{end}행 (전체 {len(lines)}행) ---"]
+        block.extend(f"{i:6d}| {lines[i - 1]}" for i in range(start, end + 1))
+        return "\n".join(block)
+
+    regions = pick_regions(lines, keywords, hints)
+    # 구간마다 같은 문자 몫을 준다 — 힌트가 여러 곳일 때 뒤쪽 힌트가 통째로 빠지지 않게
+    per_limit = max(1200, limit // max(1, len(regions))) if limit is not None else None
+
+    for start, end in regions:
         if sum(e - s + 1 for s, e in used) >= max_lines:
             break
-        end = min(end, start + (max_lines // 3) - 1)
-        out.append(f"--- {path} : {start}~{end}행 (전체 {len(lines)}행) ---")
-        for i in range(start, end + 1):
-            out.append(f"{i:6d}| {lines[i - 1]}")
+        end = min(end, start + per_region - 1)
+        if any(not (end < s or start > e) for s, e in used):
+            continue  # 이미 넣은 구간과 겹침
+        caps = [c for c in (per_limit, None if limit is None else limit - chars) if c is not None]
+        cap = min(caps) if caps else None
+        body = render(start, end)
+        while cap is not None and end - start + 1 > 10 and len(body) > cap:
+            end -= 1
+            body = render(start, end)
+        if cap is not None and len(body) > cap:
+            if used:
+                break
+            continue  # 10줄로 줄여도 넘치면 이 구간은 버린다
+        out.append(body)
         used.append((start, end))
+        chars += len(body) + 2
     return "\n".join(out), used
 
 
-def keyword_hits(lines, keywords, exclude, limit=40, width=400):
+def keyword_hits(lines, keywords, exclude, limit=MAX_HIT_LINES, width=HIT_LINE_WIDTH,
+                 limit_chars=None):
     """이미 넣은 구간 밖에서 키워드가 나온 줄만 추려 보여준다(찾기용)."""
     rows = []
+    chars = 0
     for _, i in score_lines(lines, keywords):
         if len(rows) >= limit:
             break
         if any(s <= i <= e for s, e in exclude):
             continue
         line = lines[i - 1]
-        rows.append((i, line[:width] + ("  …(잘림)" if len(line) > width else "")))
+        row = f"{i:6d}| {line[:width]}" + ("  …(잘림)" if len(line) > width else "")
+        if limit_chars is not None and rows and chars + len(row) + 1 > limit_chars:
+            break
+        rows.append((i, row))
+        chars += len(row) + 1
     rows.sort()
-    return [f"{i:6d}| {line}" for i, line in rows]
+    return [row for _, row in rows]
+
+
+def build_context(root, targets, kws, hints, budget):
+    """프롬프트에 넣을 발췌 묶음(문자 budget 안에서 관련도 순으로)."""
+    max_lines = EXCERPT_WINDOW * 3
+    n = max(1, len(targets))
+    region_budget = int(budget * 0.7)  # 구간 발췌 70%
+    hit_budget = budget - region_budget  # 키워드 줄 30%
+
+    excerpts = []
+    hit_sections = []
+    for t in targets:
+        ttext = (root / t).read_text(encoding="utf-8")
+        exc, used_ranges = build_excerpt(
+            t, ttext, kws, hints, max_lines, limit=region_budget // n
+        )
+        if exc:
+            excerpts.append(exc)
+        hits = keyword_hits(
+            ttext.split("\n"), kws, used_ranges, limit_chars=hit_budget // n
+        )
+        if hits:
+            hit_sections.append(f"{t} (줄번호 오름차순):\n" + "\n".join(hits))
+
+    text = "\n\n".join(excerpts)
+    if hit_sections:
+        text += "\n\n[키워드가 나온 다른 줄 — 찾기용]\n" + "\n\n".join(hit_sections)
+    if len(text) > budget:
+        text = text[:budget] + "\n...(발췌 생략)"
+    return text
+
+
+def compose_prompt(text, files, targets, kws, hints, root, build_no,
+                   context_cap=MAX_CONTEXT_CHARS, prompt_cap=MAX_PROMPT_CHARS):
+    """(전체 프롬프트, 발췌 묶음) — 무료 모델 한도 안에 들어오게 길이를 맞춘다."""
+    overhead = len(build_prompt(text, files, "", build_no)) + 8
+    budget = max(2000, min(context_cap, prompt_cap - overhead))
+    excerpt_text = build_context(root, targets, kws, hints, budget)
+    prompt = build_prompt(text, files, excerpt_text, build_no)
+    if len(prompt) > prompt_cap:  # 마지막 안전장치
+        keep = max(0, len(excerpt_text) - (len(prompt) - prompt_cap) - 16)
+        excerpt_text = excerpt_text[:keep] + "\n...(발췌 생략)"
+        prompt = build_prompt(text, files, excerpt_text, build_no)
+    return prompt, excerpt_text
 
 
 
@@ -566,27 +675,31 @@ def main():
 
     kws = keywords_of(text)
     hints = line_hints(text)
-    max_lines = EXCERPT_WINDOW * 3
-    excerpts = []
-    hit_sections = []
-    for t in targets:
-        ttext = (root / t).read_text(encoding="utf-8")
-        exc, used_ranges = build_excerpt(t, ttext, kws, hints, max_lines)
-        excerpts.append(exc)
-        hits = keyword_hits(ttext.split("\n"), kws, used_ranges)
-        if hits:
-            hit_sections.append(f"{t} (줄번호 오름차순):\n" + "\n".join(hits))
-    excerpt_text = "\n\n".join(excerpts)
-    if hit_sections:
-        excerpt_text += "\n\n[키워드가 나온 다른 줄 — 찾기용]\n" + "\n\n".join(hit_sections)
-    if len(excerpt_text) > MAX_CONTEXT_CHARS:
-        excerpt_text = excerpt_text[:MAX_CONTEXT_CHARS] + "\n...(발췌 생략)"
-
-    prompt = build_prompt(text, files, excerpt_text, build_no)
-    print(f"prompt chars={len(prompt)} targets={targets} keywords={kws[:10]} hints={hints}")
+    prompt, excerpt_text = compose_prompt(
+        text, files, targets, kws, hints, root, build_no,
+        MAX_CONTEXT_CHARS, MAX_PROMPT_CHARS,
+    )
+    print(
+        f"prompt chars={len(prompt)} excerpt chars={len(excerpt_text)} "
+        f"targets={targets} keywords={kws[:10]} hints={hints}"
+    )
 
     answer, used, attempts = free_ai.ask(prompt, max_tokens=MAX_TOKENS, temperature=0.15)
     print("attempts:", free_ai.attempts_line(attempts))
+
+    # 413 Payload Too Large — 한 단계 더 줄인 발췌로 1회만 재시도한다.
+    if not answer and any("413" in str(v) for _, v in attempts):
+        print(f"413 감지 — 발췌를 {MIN_CONTEXT_CHARS}자로 줄여 1회 재시도")
+        prompt, excerpt_text = compose_prompt(
+            text, files, targets, kws, hints, root, build_no,
+            MIN_CONTEXT_CHARS, MIN_PROMPT_CHARS,
+        )
+        print(f"retry prompt chars={len(prompt)} excerpt chars={len(excerpt_text)}")
+        answer, used, attempts = free_ai.ask(
+            prompt, max_tokens=MAX_TOKENS, temperature=0.1
+        )
+        print("attempts(retry):", free_ai.attempts_line(attempts))
+
     if not answer:
         comment_on_issue(
             "🤖 ❌ **PR 생성 중단** — 무료 AI 호출이 모두 실패했습니다.\n\n"
@@ -602,8 +715,11 @@ def main():
             k for k, v in attempts if "잘림" in str(v)
         )
         print("JSON parse failed:", e, "skip:", skip)
-        short = excerpt_text[: MAX_CONTEXT_CHARS // 2]
-        prompt2 = build_prompt(text, files, short + "\n...(발췌 생략: 짧게 답하세요)", build_no)
+        prompt2, _ = compose_prompt(
+            text, files, targets, kws, hints, root, build_no,
+            MIN_CONTEXT_CHARS, MIN_PROMPT_CHARS,
+        )
+        prompt2 += "\n\n(발췌를 더 줄였습니다. edits는 꼭 필요한 것만, JSON 하나만 출력하세요.)"
         answer2, used2, attempts2 = free_ai.ask(
             prompt2, max_tokens=MAX_TOKENS, temperature=0.0, skip=skip
         )
