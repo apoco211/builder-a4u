@@ -523,11 +523,11 @@ window.__perfToggle = function(){
     <div class="flex flex-col gap-1 min-w-0 flex-1">
       <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.6.1</h1>
       
-      <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit max-w-full min-w-0 overflow-hidden flex-nowrap" style="border-color:var(--line)">
+      <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit max-w-full min-w-0 overflow-hidden flex-wrap" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
         <span id="currentActiveRepoDisplay" class="text-blue-600 dark:text-blue-400 whitespace-nowrap truncate min-w-0">builder-a4u</span>
-        <span id="repoFavBadge" title="즐겨찾기 아님" style="margin-left:1px;font-size:8.5px;line-height:15px;white-space:nowrap;color:var(--muted);">♡</span>
-        <span id="dealStatusBadge" onclick="dealJumpToCard(event)" title="수주 상태 · 눌러서 수주·이관 도구 열기" style="cursor:pointer;margin-left:1px;padding:0 5px;border-radius:999px;border:1px solid #cbd5e1;background:#f1f5f9;color:#475569;font-size:8.5px;line-height:15px;font-weight:900;white-space:nowrap;">⚪ 일반</span><span id='aiWorkerSetupBadge' onclick='openAiWorkerWizard()' title='🤖 AI 워커 세팅 마법사 · @worker/@worker-pr/@claude' style='cursor:pointer;margin-left:1px;padding:0 5px;border-radius:999px;border:1px solid #ddd6fe;background:#f5f3ff;color:#6d28d9;font-size:8.5px;line-height:15px;font-weight:900;white-space:nowrap;'>🤖</span><span id='aiTierBadge' onclick='openAiStatsModal()' title='📊 AI 작업 통계 · 무료/유료 전환' style='cursor:pointer;margin-left:1px;padding:0 5px;border-radius:999px;border:1px solid #a7f3d0;background:#ecfdf5;color:#065f46;font-size:8.5px;line-height:15px;font-weight:900;white-space:nowrap;'>🆓 무료AI</span><script>function renderAiTierBadge(){var b=document.getElementById('aiTierBadge');if(!b)return;var paid=false;try{paid=localStorage.getItem('builder_ai_tier')==='paid';}catch(e){}b.textContent=paid?'💳 유료AI':'🆓 무료AI';b.style.background=paid?'#eff6ff':'#ecfdf5';b.style.borderColor=paid?'#bfdbfe':'#a7f3d0';b.style.color=paid?'#1d4ed8':'#065f46';}function toggleAiTierBadge(){try{var paid=localStorage.getItem('builder_ai_tier')==='paid';localStorage.setItem('builder_ai_tier',paid?'free':'paid');}catch(e){}renderAiTierBadge();}renderAiTierBadge();</script>
+        <span id="repoFavBadge" class="shrink-0" title="즐겨찾기 아님" style="margin-left:1px;font-size:8.5px;line-height:15px;white-space:nowrap;color:var(--muted);">♡</span>
+        <span id="dealStatusBadge" class="shrink-0" onclick="dealJumpToCard(event)" title="수주 상태 · 눌러서 수주·이관 도구 열기" style="cursor:pointer;margin-left:1px;padding:0 5px;border-radius:999px;border:1px solid #cbd5e1;background:#f1f5f9;color:#475569;font-size:8.5px;line-height:15px;font-weight:900;white-space:nowrap;">⚪ 일반</span><span id='aiWorkerSetupBadge' class='shrink-0' onclick='openAiWorkerWizard()' title='🤖 AI 워커 세팅 마법사 · @worker/@worker-pr/@claude' style='cursor:pointer;margin-left:1px;padding:0 5px;border-radius:999px;border:1px solid #ddd6fe;background:#f5f3ff;color:#6d28d9;font-size:8.5px;line-height:15px;font-weight:900;white-space:nowrap;'>🤖</span><span id='aiTierBadge' class='shrink-0' onclick='openAiStatsModal()' title='📊 AI 작업 통계 · 무료/유료 전환' style='cursor:pointer;margin-left:1px;padding:0 5px;border-radius:999px;border:1px solid #a7f3d0;background:#ecfdf5;color:#065f46;font-size:8.5px;line-height:15px;font-weight:900;white-space:nowrap;'>🆓 무료AI</span><script>function renderAiTierBadge(){var b=document.getElementById('aiTierBadge');if(!b)return;var paid=false;try{paid=localStorage.getItem('builder_ai_tier')==='paid';}catch(e){}b.textContent=paid?'💳 유료AI':'🆓 무료AI';b.style.background=paid?'#eff6ff':'#ecfdf5';b.style.borderColor=paid?'#bfdbfe':'#a7f3d0';b.style.color=paid?'#1d4ed8':'#065f46';}function toggleAiTierBadge(){try{var paid=localStorage.getItem('builder_ai_tier')==='paid';localStorage.setItem('builder_ai_tier',paid?'free':'paid');}catch(e){}renderAiTierBadge();}renderAiTierBadge();</script>
       </div>
     </div>
     <div class="flex gap-1 items-stretch shrink-0 ml-auto">
@@ -3544,10 +3544,10 @@ function closeArtifactCleanupModal(){
               if (e.status === 404) await bpApi(repoPath + '/contents/' + path, { method: 'PUT', body: { message: '📎 아이디어 첨부 이미지', content: base64, branch: branch } });
             }
             imageMap[it.id].push(path);
-          } catch (e) { console.log('📎 첨부 사진 업로드 실패: ' + e.message); }
+          } catch (e) { console.log('📎 첨부 사진 업로드 실패: ' + e.message); try { log('📎 첨부 사진 업로드 실패: ' + e.message, 'err'); } catch (e2) {} }
         }
       }
-    } catch (e) { console.log('이미지 업로드 전체 실패', e); }
+    } catch (e) { console.log('이미지 업로드 전체 실패', e); try { log('📎 이미지 업로드 전체 실패: ' + (e && e.message), 'err'); } catch (e2) {} }
     return imageMap;
   }
 
