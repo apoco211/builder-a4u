@@ -23,7 +23,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.6.1</title>
+  <title>Builder-a4u v9.6.2</title>
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -498,6 +498,23 @@ window.__perfToggle = function(){
     code, pre, kbd, samp, .font-mono, #codeEditor, #fullContextBox { font-family: ui-monospace, 'SF Mono', Menlo, monospace !important; }
   </style>
 </head>
+<style id="v962-header-compact">
+/* ── v9.6.2: 헤더 컴팩트 (375px에서 알약·배지가 3줄로 늘어나던 문제) ──
+   1줄째 = 타이틀 + 🌙 + 로그인 배지 / 2줄째 = 알약·배지 한 줄(넘치면 말줄임).
+   기존 HTML은 그대로 두고 배치만 CSS로 바꾼다. 이 블록을 지우면 원래대로 돌아간다. */
+.sticky-header > div:first-child{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:6px;row-gap:5px;padding-bottom:7px;}
+.sticky-header > div:first-child > div:first-child{display:contents!important;}
+.sticky-header > div:first-child > div:first-child > h1{grid-column:1;grid-row:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.sticky-header > div:first-child > div:last-child{grid-column:2;grid-row:1;gap:4px;}
+.sticky-header > div:first-child > div:first-child > div{grid-column:1/-1;grid-row:2;flex-wrap:nowrap!important;overflow:hidden;gap:4px!important;padding:0 6px!important;height:19px;max-width:none!important;}
+.sticky-header > div:first-child > div:first-child > div > span.animate-pulse{font-size:7px;line-height:1;}
+#currentActiveRepoDisplay{max-width:110px;font-size:10px;}
+#dealStatusBadge,#aiWorkerSetupBadge,#aiTierBadge{margin-left:0!important;padding:0 4px!important;font-size:9px!important;line-height:17px!important;}
+#repoFavBadge{margin-left:0!important;font-size:9px!important;line-height:17px!important;}
+#topGoogleStatusBadge{min-width:0!important;min-height:20px!important;height:20px;padding:0 6px!important;font-size:8px!important;flex-direction:row!important;gap:3px!important;}
+#topGoogleStatusBadge .badge-sub{font-size:7.5px!important;}
+#themeToggle{width:22px!important;height:22px!important;min-height:22px!important;font-size:11px!important;}
+</style>
 <body class="" style="">
 <div id="gateOverlay" style="display: block; position: fixed; inset: 0px; z-index: 9999; background: rgb(255, 255, 255); color: rgb(17, 17, 17); color-scheme: light; padding: 20px; overflow: auto;">
   <!-- BUILD_VERSION: 첫로그인 버전라벨. <title>의 버전에서 자동 동기화됨. 앞으로 버전 올릴 땐 title + 아래 h1만 바꾸면 라벨도 따라감 -->
@@ -521,7 +538,7 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex flex-wrap justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.6.1</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.6.2</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit max-w-full min-w-0 overflow-hidden flex-wrap" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
@@ -3556,7 +3573,7 @@ function closeArtifactCleanupModal(){
     const d = new Date();
     const stamp = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
     const lines = [];
-    lines.push('> 마지막 업데이트: ' + stamp + ' (KST) · Builder-a4u v9.6.1 · ' + GITHUB_USER + '/' + currentRepo);
+    lines.push('> 마지막 업데이트: ' + stamp + ' (KST) · Builder-a4u v9.6.2 · ' + GITHUB_USER + '/' + currentRepo);
     lines.push('');
     items.forEach((it) => {
       const body = String(it.text || '').replace(/\r/g, '').trim().split('\n').map(l => l.replace(/\s+$/, '')).join('\n  ');
@@ -5552,7 +5569,7 @@ ${contextConstraint}`;
   async function bpMergedHeadRefs() {
     var heads = {};
     try {
-      var closed = await bpApi(bpRepoSeg() + '/pulls?state=closed&per_page=30&sort=updated&direction=desc');
+      var closed = await bpApi(bpRepoSeg() + '/pulls?state=closed&per_page=100&sort=updated&direction=desc');
       (Array.isArray(closed) ? closed : []).forEach(function(pr) {
         if (pr && pr.merged_at && pr.head && pr.head.ref) heads[pr.head.ref] = pr.number;
       });
@@ -5562,7 +5579,7 @@ ${contextConstraint}`;
 
   // PR 기록에 없어도 compare main...branch의 ahead_by === 0 이면 브랜치에 main에 없는 커밋이 없다 = 이미 합쳐진 브랜치
   async function bpMarkFullyMerged(list, heads) {
-    var targets = (Array.isArray(list) ? list : []).filter(function(b) { return b && b.name && !heads[b.name]; }).slice(0, 10);
+    var targets = (Array.isArray(list) ? list : []).filter(function(b) { return b && b.name && !heads[b.name]; });
     if (!targets.length) return heads;
     await Promise.all(targets.map(async function(b) {
       try {
