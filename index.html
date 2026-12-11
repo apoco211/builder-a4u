@@ -23,7 +23,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.6.2</title>
+  <title>Builder-a4u v9.6.3</title>
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -540,7 +540,7 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex flex-wrap justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.6.2</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.6.3</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit max-w-full min-w-0 overflow-hidden flex-wrap" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
@@ -1507,6 +1507,12 @@ window.__perfToggle = function(){
   function getGoogleClientId() { return getKey('google_client_id') || DEFAULT_GOOGLE_CLIENT_ID; }
   
   let currentRepo = localStorage.getItem('current_repo') || 'builder-a4u';
+  /* v9.6.3: 조직(org) 레포 지원 — 지금 선택된 레포의 실제 owner를 기억해 URL/API 경로에 쓴다 */
+  function getRepoOwnerMap(){ try{ const m = JSON.parse(localStorage.getItem('cached_repo_owners') || '{}'); return (m && typeof m === 'object') ? m : {}; }catch(e){ return {}; } }
+  function saveRepoOwnerMap(m){ try{ safeSetLocalStorage('cached_repo_owners', JSON.stringify(m || {})); }catch(e){} }
+  function rememberRepoOwner(name, owner){ if(!name || !owner) return; const m = getRepoOwnerMap(); if(m[name] !== owner){ m[name] = owner; saveRepoOwnerMap(m); } }
+  function getActiveRepoOwner(repoName){ const nm = repoName || currentRepo; try{ const o = getRepoOwnerMap()[nm]; if(o) return o; }catch(e){} return GITHUB_USER; }
+  function repoLabel(name, owner){ const o = owner || (function(){ try{ return getRepoOwnerMap()[name]; }catch(e){ return ''; } })(); return (o && o !== GITHUB_USER) ? (o + '/' + name) : name; }
   let mainFile = localStorage.getItem('main_file_' + currentRepo) || 'index.html';
   let connectedDoc1 = null, connectedDoc2 = null, extraDocs = [];
   let tokenClient = null;
@@ -1783,7 +1789,7 @@ window.__perfToggle = function(){
             const headers = { 'Accept': 'application/vnd.github.v3+json' };
             if (pat && pat.length > 10) headers['Authorization'] = (pat.startsWith('ghp_') ? 'token ' : 'Bearer ') + pat;
             try {
-              const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${currentRepo}/contents/${encodeURIComponent(targetFileName)}?t=${Date.now()}`;
+              const apiUrl = `https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/contents/${encodeURIComponent(targetFileName)}?t=${Date.now()}`;
               const apiRes = await fetch(apiUrl, { headers, cache: 'no-store' });
               if (apiRes.ok) {
                 const data = await apiRes.json();
@@ -1794,12 +1800,12 @@ window.__perfToggle = function(){
               }
             } catch(e) {}
             if (!currentCode || currentCode.trim().length < 50) {
-              const rawUrl = `https://raw.githubusercontent.com/${GITHUB_USER}/${currentRepo}/main/${targetFileName}?t=${Date.now()}`;
+              const rawUrl = `https://raw.githubusercontent.com/${getActiveRepoOwner()}/${currentRepo}/main/${targetFileName}?t=${Date.now()}`;
               const rawRes = await fetch(rawUrl, { cache: 'no-store' });
               if (rawRes.ok) {
                 currentCode = await rawRes.text();
               } else {
-                const rawUrl2 = `https://raw.githubusercontent.com/${GITHUB_USER}/${currentRepo}/master/${targetFileName}?t=${Date.now()}`;
+                const rawUrl2 = `https://raw.githubusercontent.com/${getActiveRepoOwner()}/${currentRepo}/master/${targetFileName}?t=${Date.now()}`;
                 const rawRes2 = await fetch(rawUrl2, { cache: 'no-store' });
                 if (rawRes2.ok) currentCode = await rawRes2.text();
               }
@@ -2889,7 +2895,7 @@ function syncAiStatsTierBtn(){var b=document.getElementById('aiStatsTierBtn');if
 function buildAiStatsModal(){var m=document.createElement('div');m.id='aiStatsModal';m.className='drive-modal';m.style.display='none';m.innerHTML=`<div class='drive-modal-content' style='max-width:460px;'><div class='drive-modal-header'><div style='font-weight:800;'>📊 AI 작업 통계</div><button onclick='closeAiStatsModal()' class='btn text-[12px] py-1'>✕</button></div><div class='drive-modal-body' style='padding:14px 16px;'><div id='aiStatsBody' style='font-size:12.5px;line-height:1.65;'>⏳ 불러오는 중…</div><div style='display:flex;flex-direction:column;gap:8px;margin-top:14px;'><button onclick='loadAiStats()' class='btn w-full text-[12px] py-2'>🔄 새로고침</button><button onclick='closeAiStatsModal();openAiWorkerWizard()' class='btn w-full text-[12px] py-2' style='background:#ecfdf5;color:#065f46;border-color:#a7f3d0'>🤖 AI 워커 세팅 마법사</button><a href='https://platform.claude.com/spending/billing' target='_blank' rel='noopener' class='btn w-full text-[12px] py-2 block text-center' style='text-decoration:none;'>💳 Claude 잔액·사용량 확인</a><button id='aiStatsTierBtn' onclick='toggleAiTierBadge();renderAiTierBadge();syncAiStatsTierBtn();' class='btn w-full text-[12px] py-2'></button></div><div style='margin-top:10px;font-size:10.5px;opacity:.65;'>최근 GitHub Actions 실행 30건 · 무료 워커와 @claude 사용량</div></div></div>`;return m;}
 function openAiStatsModal(){var m=document.getElementById('aiStatsModal');if(!m){m=buildAiStatsModal();document.body.appendChild(m);}m.style.display='flex';syncAiStatsTierBtn();loadAiStats();}
 function closeAiStatsModal(){var m=document.getElementById('aiStatsModal');if(m)m.style.display='none';}
-async function loadAiStats(){var box=document.getElementById('aiStatsBody');if(!box||_aiStatsBusy)return;var pat='';try{pat=(typeof getGitHubPat==='function'?getGitHubPat():'')||'';}catch(e){pat='';}if(!pat||pat.length<10){box.innerHTML=`<div style='background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;'>⚠️ GitHub 토큰이 없어 실행 통계를 읽을 수 없습니다.<br>설정 탭에서 GitHub PAT를 저장하면 최근 실행 통계가 표시됩니다.</div>`;return;}_aiStatsBusy=true;box.innerHTML='⏳ 최근 실행을 불러오는 중…';try{var data=await bpApi('/repos/'+GITHUB_USER+'/'+(currentRepo||'builder-a4u')+'/actions/runs?per_page=30');var runs=(data&&data.workflow_runs)||[];var fT=0,fOk=0,fFail=0,cT=0,cOk=0,cFail=0,etc=0,last='';runs.forEach(function(r){var n=String(r.name||'');var ok=r.conclusion==='success';var bad=r.conclusion==='failure'||r.conclusion==='timed_out';if(n.indexOf('Free AI')>=0||n.indexOf('AI Worker')>=0){fT++;if(ok)fOk++;else if(bad)fFail++;}else if(n.indexOf('Claude')>=0){cT++;if(ok)cOk++;else if(bad)cFail++;}else{etc++;}if(!last&&r.created_at)last=String(r.created_at).slice(0,16).replace('T',' ');});box.innerHTML=`<div style='display:flex;flex-direction:column;gap:10px;'><div><b>🆓 무료 AI 워커</b> <span style='opacity:.6;font-size:11px;'>Free AI Worker</span><br>실행 ${fT}건 · <span style='color:#059669;font-weight:700;'>성공 ${fOk}</span> · <span style='color:#dc2626;font-weight:700;'>실패 ${fFail}</span></div><div><b>💳 @claude 호출</b> <span style='opacity:.6;font-size:11px;'>Claude Code</span><br>실행 ${cT}건 · <span style='color:#059669;font-weight:700;'>성공 ${cOk}</span> · <span style='color:#dc2626;font-weight:700;'>실패 ${cFail}</span></div><div style='font-size:11px;opacity:.65;'>최근 ${runs.length}건 집계 · 기타 워크플로 ${etc}건${last?' · 최종 '+last+' UTC':''}</div></div>`;}catch(e){box.innerHTML='❌ 통계를 불러오지 못했습니다: '+((e&&(e.status?('HTTP '+e.status):e.message))||'알 수 없는 오류');}finally{_aiStatsBusy=false;}}
+async function loadAiStats(){var box=document.getElementById('aiStatsBody');if(!box||_aiStatsBusy)return;var pat='';try{pat=(typeof getGitHubPat==='function'?getGitHubPat():'')||'';}catch(e){pat='';}if(!pat||pat.length<10){box.innerHTML=`<div style='background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;'>⚠️ GitHub 토큰이 없어 실행 통계를 읽을 수 없습니다.<br>설정 탭에서 GitHub PAT를 저장하면 최근 실행 통계가 표시됩니다.</div>`;return;}_aiStatsBusy=true;box.innerHTML='⏳ 최근 실행을 불러오는 중…';try{var data=await bpApi('/repos/'+getActiveRepoOwner()+'/'+(currentRepo||'builder-a4u')+'/actions/runs?per_page=30');var runs=(data&&data.workflow_runs)||[];var fT=0,fOk=0,fFail=0,cT=0,cOk=0,cFail=0,etc=0,last='';runs.forEach(function(r){var n=String(r.name||'');var ok=r.conclusion==='success';var bad=r.conclusion==='failure'||r.conclusion==='timed_out';if(n.indexOf('Free AI')>=0||n.indexOf('AI Worker')>=0){fT++;if(ok)fOk++;else if(bad)fFail++;}else if(n.indexOf('Claude')>=0){cT++;if(ok)cOk++;else if(bad)cFail++;}else{etc++;}if(!last&&r.created_at)last=String(r.created_at).slice(0,16).replace('T',' ');});box.innerHTML=`<div style='display:flex;flex-direction:column;gap:10px;'><div><b>🆓 무료 AI 워커</b> <span style='opacity:.6;font-size:11px;'>Free AI Worker</span><br>실행 ${fT}건 · <span style='color:#059669;font-weight:700;'>성공 ${fOk}</span> · <span style='color:#dc2626;font-weight:700;'>실패 ${fFail}</span></div><div><b>💳 @claude 호출</b> <span style='opacity:.6;font-size:11px;'>Claude Code</span><br>실행 ${cT}건 · <span style='color:#059669;font-weight:700;'>성공 ${cOk}</span> · <span style='color:#dc2626;font-weight:700;'>실패 ${cFail}</span></div><div style='font-size:11px;opacity:.65;'>최근 ${runs.length}건 집계 · 기타 워크플로 ${etc}건${last?' · 최종 '+last+' UTC':''}</div></div>`;}catch(e){box.innerHTML='❌ 통계를 불러오지 못했습니다: '+((e&&(e.status?('HTTP '+e.status):e.message))||'알 수 없는 오류');}finally{_aiStatsBusy=false;}}
 function closeArtifactCleanupModal(){
     const m = $('artifactCleanupModal'); if(m) m.style.display = 'none';
     try{ document.body.classList.remove('modal-open'); }catch(e){}
@@ -2915,7 +2921,7 @@ function closeArtifactCleanupModal(){
     if(!pat || pat.length < 10){ showToast('GitHub PAT 필요 - 설정 탭에서 입력', 'err'); return; }
     saveArtifactCleanupCriteria();
     const { days, keep } = loadArtifactCleanupCriteria();
-    const owner = GITHUB_USER, repo = currentRepo;
+    const owner = getActiveRepoOwner(), repo = currentRepo;
     const resultBox = $('artifactModalResult');
     if(resultBox){ resultBox.classList.remove('hidden'); resultBox.innerHTML = '<div>🔍 계산 중... (' + repo + ') - 기준: ' + days + '일 이전, 최신 ' + keep + '개 유지</div>'; }
     try{
@@ -2960,7 +2966,7 @@ function closeArtifactCleanupModal(){
     let ok=0, fail=0;
     for(const a of targets){
       try{
-        const res = await fetch('https://api.github.com/repos/' + GITHUB_USER + '/' + currentRepo + '/actions/artifacts/' + a.id, { method:'DELETE', headers:{ 'Accept':'application/vnd.github.v3+json', 'Authorization':'Bearer '+pat } });
+        const res = await fetch('https://api.github.com/repos/' + getActiveRepoOwner() + '/' + currentRepo + '/actions/artifacts/' + a.id, { method:'DELETE', headers:{ 'Accept':'application/vnd.github.v3+json', 'Authorization':'Bearer '+pat } });
         if(res.status===204) ok++; else fail++;
       }catch(e){ fail++; }
       await new Promise(r=> setTimeout(r, 120));
@@ -3014,7 +3020,7 @@ function closeArtifactCleanupModal(){
     const typed = ($('deleteRepoConfirmInput')?.value || '').trim();
     if(typed !== currentRepo){ showToast('저장소 이름이 일치하지 않습니다.', 'err'); return; }
     const repoToDelete = currentRepo;
-    const owner = GITHUB_USER;
+    const owner = getActiveRepoOwner(repoToDelete);
     if($('deleteRepoConfirm')) $('deleteRepoConfirm').classList.add('hidden');
     const resultBox = $('deleteRepoResult');
     if(resultBox){ resultBox.classList.remove('hidden'); resultBox.innerHTML = '<div>🗑️ 삭제 중... (' + repoToDelete + ')</div>'; }
@@ -3546,7 +3552,7 @@ function closeArtifactCleanupModal(){
   async function uploadIdeaImagesToGitHub(items, repo) {
     const imageMap = {};
     try {
-      const repoPath = '/repos/' + encodeURIComponent(GITHUB_USER) + '/' + encodeURIComponent(repo);
+      const repoPath = '/repos/' + encodeURIComponent(getActiveRepoOwner(repo)) + '/' + encodeURIComponent(repo);
       let branch = 'main';
       try { const res = await bpApi(repoPath); branch = res.default_branch || 'main'; } catch(e) {}
       for (const it of items) {
@@ -3575,7 +3581,7 @@ function closeArtifactCleanupModal(){
     const d = new Date();
     const stamp = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
     const lines = [];
-    lines.push('> 마지막 업데이트: ' + stamp + ' (KST) · Builder-a4u v9.6.2 · ' + GITHUB_USER + '/' + currentRepo);
+    lines.push('> 마지막 업데이트: ' + stamp + ' (KST) · Builder-a4u v9.6.3 · ' + getActiveRepoOwner() + '/' + currentRepo);
     lines.push('');
     items.forEach((it) => {
       const body = String(it.text || '').replace(/\r/g, '').trim().split('\n').map(l => l.replace(/\s+$/, '')).join('\n  ');
@@ -3613,7 +3619,7 @@ function closeArtifactCleanupModal(){
 
     const repo = currentRepo;
     const fileName = 'IDEAS.md';
-    const repoPath = '/repos/' + encodeURIComponent(GITHUB_USER) + '/' + encodeURIComponent(repo);
+    const repoPath = '/repos/' + encodeURIComponent(getActiveRepoOwner(repo)) + '/' + encodeURIComponent(repo);
     let ideaImageMap = {};
     try { ideaImageMap = await uploadIdeaImagesToGitHub(items, currentRepo); } catch (e) { ideaImageMap = {}; }
     const content = ideasToIdeasMarkdown(items, ideaImageMap);
@@ -3655,7 +3661,7 @@ function closeArtifactCleanupModal(){
       const putRes = await bpApi(repoPath + '/contents/' + fileName, { method: 'PUT', body: payload });
       const commitSha = (putRes && putRes.commit && putRes.commit.sha) ? putRes.commit.sha.slice(0, 7) : '';
       const guide = '피클이나 다른 AI에게 "IDEAS.md 반영해 줘"라고 말하면 됩니다.';
-      setStatus('✅ ' + GITHUB_USER + '/' + repo + '/' + fileName + ' (' + branch + ')' + (commitSha ? ' #' + commitSha : '') + ' 올리기 완료 — ' + guide, '#047857');
+      setStatus('✅ ' + getActiveRepoOwner(repo) + '/' + repo + '/' + fileName + ' (' + branch + ')' + (commitSha ? ' #' + commitSha : '') + ' 올리기 완료 — ' + guide, '#047857');
       showToast('📤 ' + repo + '/' + fileName + ' 업로드 완료! — ' + guide, 'ok');
       log('📤 [' + repo + '] ' + fileName + ' 업로드 완료 (' + branch + (commitSha ? ', #' + commitSha : '') + ')', 'ok');
     } catch (e) {
@@ -3952,8 +3958,8 @@ function closeArtifactCleanupModal(){
 - 메인2(소스코드): ${doc2Url} (${doc2Title})
 ${extraDocsText}
 [프로젝트 주요 링크]
-1. repo: https://github.com/${GITHUB_USER}/${repo}
-2. pages: https://${GITHUB_USER}.github.io/${repo}/
+1. repo: https://github.com/${getActiveRepoOwner(repo)}/${repo}
+2. pages: https://${getActiveRepoOwner(repo)}.github.io/${repo}/
 
 ${contextConstraint}`;
   }
@@ -4577,9 +4583,9 @@ ${contextConstraint}`;
     const headers = { Accept: 'application/vnd.github.v3+json' };
     if (pat && pat.length > 10) headers.Authorization = 'Bearer ' + pat;
     try {
-      let treeUrl = `https://api.github.com/repos/${GITHUB_USER}/${currentRepo}/git/trees/main?recursive=1`;
+      let treeUrl = `https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/git/trees/main?recursive=1`;
       let res = await fetch(treeUrl, { headers });
-      if (!res.ok) res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${currentRepo}/git/trees/master?recursive=1`, { headers });
+      if (!res.ok) res = await fetch(`https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/git/trees/master?recursive=1`, { headers });
       if (res.ok) {
         const data = await res.json();
         if (data.tree) {
@@ -4612,7 +4618,7 @@ ${contextConstraint}`;
     const headers = { 'Accept': 'application/vnd.github.v3+json' };
     if (pat && pat.length > 10) headers['Authorization'] = (pat.startsWith('ghp_') ? 'Bearer ' : 'token ') + pat;
     try {
-      let res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${currentRepo}/contents/${encodeURIComponent(file)}?t=${Date.now()}`, {
+      let res = await fetch(`https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/contents/${encodeURIComponent(file)}?t=${Date.now()}`, {
         headers,
         cache: 'no-store'
       });
@@ -4633,8 +4639,8 @@ ${contextConstraint}`;
         const txt = await res.text().catch(()=> '');
         log(`⚠️ GitHub API ${res.status}: ${txt.slice(0,150)} [${currentRepo}/${file}]`, 'warn');
       }
-      res = await fetch(`https://raw.githubusercontent.com/${GITHUB_USER}/${currentRepo}/main/${file}?t=${Date.now()}`, { cache: 'no-store' });
-      if (!res.ok) res = await fetch(`https://raw.githubusercontent.com/${GITHUB_USER}/${currentRepo}/master/${file}?t=${Date.now()}`, { cache: 'no-store' });
+      res = await fetch(`https://raw.githubusercontent.com/${getActiveRepoOwner()}/${currentRepo}/main/${file}?t=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) res = await fetch(`https://raw.githubusercontent.com/${getActiveRepoOwner()}/${currentRepo}/master/${file}?t=${Date.now()}`, { cache: 'no-store' });
       if (res.ok) {
         const code = await res.text();
         if (code && code.trim().length > 0) {
@@ -4862,13 +4868,13 @@ ${contextConstraint}`;
       select.innerHTML = '';
       sortRepoNames(cachedNames).forEach(name => {
         const opt = document.createElement('option');
-        opt.value = name; opt.textContent = (getFavRepos().includes(name) ? '♥ ' : '') + name;
+        opt.value = name; opt.textContent = (getFavRepos().includes(name) ? '♥ ' : '') + repoLabel(name);
         if (name === currentRepo) opt.selected = true;
         select.appendChild(opt);
       });
       if (!cachedNames.includes(currentRepo) && currentRepo) {
         const opt = document.createElement('option');
-        opt.value = currentRepo; opt.textContent = currentRepo; opt.selected = true;
+        opt.value = currentRepo; opt.textContent = repoLabel(currentRepo); opt.selected = true;
         select.appendChild(opt);
       }
       log(`📦 PAT 없음 - 캐시된 레포 ${cachedNames.length}개로 표시 (설정 탭에서 PAT 입력 시 전체 로드)`, 'info');
@@ -4879,12 +4885,13 @@ ${contextConstraint}`;
       const res = await fetch('https://api.github.com/user/repos?per_page=100&sort=updated', { headers: { Authorization: 'Bearer ' + pat, Accept: 'application/vnd.github.v3+json' }, cache: 'no-store' });
       if (res.ok) {
         const repos = await res.json();
+        try { repos.forEach(r => rememberRepoOwner(r.name, r.owner && r.owner.login)); } catch(e) {}
         if (repos.length > 0) {
           select.innerHTML = '';
           const sortedRepoNames938 = sortRepoNames(repos.map(r=>r.name));
           sortedRepoNames938.forEach(nm => {
             const r = repos.find(x=>x.name===nm) || { name: nm };
-            const opt = document.createElement('option'); opt.value = r.name; opt.textContent = (getFavRepos().includes(r.name) ? '♥ ' : '') + r.name + (r.private ? ' 🔒' : '');
+            const opt = document.createElement('option'); opt.value = r.name; opt.textContent = (getFavRepos().includes(r.name) ? '♥ ' : '') + repoLabel(r.name, r.owner && r.owner.login) + (r.private ? ' 🔒' : '');
             if (newRepoSelect && r.name === newRepoSelect) { opt.selected = true; currentRepo = newRepoSelect; }
             else if (!newRepoSelect && r.name === currentRepo) opt.selected = true;
             select.appendChild(opt);
@@ -4898,7 +4905,7 @@ ${contextConstraint}`;
         select.innerHTML = '';
         sortRepoNames(cachedNames).forEach(name => {
           const opt = document.createElement('option');
-          opt.value = name; opt.textContent = (getFavRepos().includes(name) ? '♥ ' : '') + name;
+          opt.value = name; opt.textContent = (getFavRepos().includes(name) ? '♥ ' : '') + repoLabel(name);
           if (name === currentRepo) opt.selected = true;
           select.appendChild(opt);
         });
@@ -4911,7 +4918,7 @@ ${contextConstraint}`;
         select.innerHTML = '';
         sortRepoNames(cachedNames).forEach(name => {
           const opt = document.createElement('option');
-          opt.value = name; opt.textContent = (getFavRepos().includes(name) ? '♥ ' : '') + name;
+          opt.value = name; opt.textContent = (getFavRepos().includes(name) ? '♥ ' : '') + repoLabel(name);
           if (name === currentRepo) opt.selected = true;
           select.appendChild(opt);
         });
@@ -4931,12 +4938,12 @@ ${contextConstraint}`;
       // v9.3.7 FIX: 폴링이 안 돌고 있는데 배포중으로만 남아있으면 스턱. 자동 해제하고 열기.
       if (window._liveDeploying && window._liveDeployRepo === currentRepo && !window._livePollTimer) { try{ if(typeof setLiveOpenDeploying==='function') setLiveOpenDeploying(currentRepo, false); }catch(e){} }
       if (window._liveDeploying && window._liveDeployRepo === currentRepo) { showToast('⏳ 배포 중... 잠시만 기다려주세요. 준비 중 페이지가 뜰 때까지 기다려요.', 'info'); return; }
-      window.open(`https://${GITHUB_USER}.github.io/${currentRepo}/`, '_blank');
+      window.open(`https://${getActiveRepoOwner()}.github.io/${currentRepo}/`, '_blank');
   };
 
   window.copyLiveSiteUrl = async function() {
       if (!currentRepo) return;
-      const url = `https://${GITHUB_USER}.github.io/${currentRepo}/`;
+      const url = `https://${getActiveRepoOwner()}.github.io/${currentRepo}/`;
       try {
           await navigator.clipboard.writeText(url);
           showToast('🔗 배포된 라이브 주소가 복사되었습니다!', 'ok');
@@ -5492,7 +5499,7 @@ ${contextConstraint}`;
      ============================================================ */
   var bpState = { prs: [], branches: [], sel: null, loadedAt: 0, hiddenMerged: 0 };  /* v9.5.2: hiddenMerged = 이미 합쳐져서 목록에서 숨긴 브랜치 수 */
 
-  function bpRepoSeg() { return '/repos/' + encodeURIComponent(GITHUB_USER) + '/' + encodeURIComponent(currentRepo); }
+  function bpRepoSeg() { return '/repos/' + encodeURIComponent(getActiveRepoOwner()) + '/' + encodeURIComponent(currentRepo); }
 
   function bpEncPath(path) {
     return String(path || '').split('/').filter(function(s) { return s !== ''; }).map(encodeURIComponent).join('/');
@@ -5648,7 +5655,7 @@ ${contextConstraint}`;
 
   /* ---- 🔗 테스트 링크 (항상 누를 수 있는 링크 · 임시 테스트 배포 직후 강조) ---- */
   function bpTestUrl() {
-    return 'https://' + String(GITHUB_USER || '') + '.github.io/' + String(currentRepo || '') + '/preview/';
+    return 'https://' + String(getActiveRepoOwner() || '') + '.github.io/' + String(currentRepo || '') + '/preview/';
   }
 
   function bpSyncTestLink() {
@@ -5805,7 +5812,7 @@ ${contextConstraint}`;
       bpSetPill('조회 실패');
       var msg = e.message || '알 수 없는 오류';
       if (e.status === 403 || e.status === 429) msg = 'GitHub API 호출 한도를 넘었어요. 설정 탭에서 PAT를 입력하면 넉넉해져요.';
-      else if (e.status === 404) msg = '저장소를 찾지 못했어요 (' + GITHUB_USER + '/' + currentRepo + '). 설정 탭에서 저장소를 확인하세요.';
+      else if (e.status === 404) msg = '저장소를 찾지 못했어요 (' + getActiveRepoOwner() + '/' + currentRepo + '). 설정 탭에서 저장소를 확인하세요.';
       bpStatus('⚠️ PR/브랜치를 불러오지 못했습니다: ' + escapeHtmlStar(msg), 'err');
       if (!silent) { showToast('⚠️ ' + msg, 'err'); log('⚠️ 브랜치/PR 조회 실패: ' + msg, 'err'); }
     }
@@ -5927,7 +5934,7 @@ ${contextConstraint}`;
   async function bpSelectBranch(name) {
     var sel = {
       type: 'branch', ref: name, title: name, author: '-', body: '', base: 'main',
-      htmlUrl: 'https://github.com/' + GITHUB_USER + '/' + currentRepo + '/tree/' + bpEncRef(name),
+      htmlUrl: 'https://github.com/' + getActiveRepoOwner() + '/' + currentRepo + '/tree/' + bpEncRef(name),
       add: 0, del: 0, files: 0, draft: null, mergeableState: ''
     };
     bpState.sel = sel;
@@ -6080,7 +6087,7 @@ ${contextConstraint}`;
     box.innerHTML = '⏳ 변경 파일 계산 중...';
     var link = s.type === 'pr'
       ? (s.htmlUrl || '')
-      : ('https://github.com/' + GITHUB_USER + '/' + currentRepo + '/compare/main...' + bpEncRef(s.ref));
+      : ('https://github.com/' + getActiveRepoOwner() + '/' + currentRepo + '/compare/main...' + bpEncRef(s.ref));
     try {
       var files = [];
       if (s.type === 'pr') {
@@ -6288,11 +6295,11 @@ ${contextConstraint}`;
     try {
       const headers = { 'Accept': 'application/vnd.github.v3+json', 'Authorization': 'Bearer ' + pat, 'Content-Type': 'application/json' };
       log(`🔍 [1/5] ref 조회: heads/main`, 'info');
-      let refRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${currentRepo}/git/ref/heads/main`, { headers });
+      let refRes = await fetch(`https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/git/ref/heads/main`, { headers });
       let branch = 'main';
       if (!refRes.ok) {
         log(`⚠️ main 없음, master 시도`, 'warn');
-        refRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${currentRepo}/git/ref/heads/master`, { headers });
+        refRes = await fetch(`https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/git/ref/heads/master`, { headers });
         branch = 'master';
       }
       if (!refRes.ok) throw new Error(`ref 조회 실패 (${branch}): ${await refRes.text()}`);
@@ -6300,7 +6307,7 @@ ${contextConstraint}`;
       const baseSha = refData.object.sha;
       log(`✅ [1/5] baseSha: ${baseSha.substring(0,7)} (${branch})`, 'ok');
       log(`🔍 [2/5] base commit 조회`, 'info');
-      const commitRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${currentRepo}/git/commits/${baseSha}`, { headers });
+      const commitRes = await fetch(`https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/git/commits/${baseSha}`, { headers });
       if (!commitRes.ok) throw new Error('base commit 조회 실패: ' + await commitRes.text());
       const commitData = await commitRes.json();
       const baseTreeSha = commitData.tree.sha;
@@ -6317,20 +6324,20 @@ ${contextConstraint}`;
             base64Content = btoa(binary);
           }
         }
-        const blobRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${currentRepo}/git/blobs`, { method:'POST', headers, body: JSON.stringify({ content: base64Content, encoding:'base64' }) });
+        const blobRes = await fetch(`https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/git/blobs`, { method:'POST', headers, body: JSON.stringify({ content: base64Content, encoding:'base64' }) });
         if (!blobRes.ok) throw new Error(`${p} blob 생성 실패: ${await blobRes.text()}`);
         const blobData = await blobRes.json();
         treeItems.push({ path: p, mode:'100644', type:'blob', sha: blobData.sha });
         log(`➡️ blob 생성: ${p} → ${blobData.sha.substring(0,7)}`, 'info');
       }
       log(`🔍 [4/5] tree 생성 시도 (base_tree 포함)`, 'info');
-      let treeRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${currentRepo}/git/trees`, { method:'POST', headers, body: JSON.stringify({ base_tree: baseTreeSha, tree: treeItems }) });
+      let treeRes = await fetch(`https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/git/trees`, { method:'POST', headers, body: JSON.stringify({ base_tree: baseTreeSha, tree: treeItems }) });
       let treeData;
       if (!treeRes.ok) {
         const errText = await treeRes.text();
         log(`⚠️ tree 생성 실패 (base_tree 포함): ${errText}`, 'warn');
         log(`🔄 [4/5] base_tree 없이 재시도`, 'warn');
-        treeRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${currentRepo}/git/trees`, { method:'POST', headers, body: JSON.stringify({ tree: treeItems }) });
+        treeRes = await fetch(`https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/git/trees`, { method:'POST', headers, body: JSON.stringify({ tree: treeItems }) });
         if (!treeRes.ok) {
           const errText2 = await treeRes.text();
           log(`❌ tree 재시도도 실패: ${errText2}`, 'err');
@@ -6344,12 +6351,12 @@ ${contextConstraint}`;
       }
       const commitMessage = `${userNote} - ${Array.from(fileMap.keys()).join(', ')}`;
       log(`🔍 [5/5] commit 생성`, 'info');
-      const newCommitRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${currentRepo}/git/commits`, { method:'POST', headers, body: JSON.stringify({ message: commitMessage, tree: treeData.sha, parents:[baseSha] }) });
+      const newCommitRes = await fetch(`https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/git/commits`, { method:'POST', headers, body: JSON.stringify({ message: commitMessage, tree: treeData.sha, parents:[baseSha] }) });
       if (!newCommitRes.ok) throw new Error('commit 생성 실패: ' + await newCommitRes.text());
       const newCommitData = await newCommitRes.json();
       log(`✅ [5/5] commit: ${newCommitData.sha.substring(0,7)}`, 'ok');
       log(`🚀 ref 업데이트: ${branch} → ${newCommitData.sha.substring(0,7)}`, 'info');
-      const updateRefRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${currentRepo}/git/refs/heads/${branch}`, { method:'PATCH', headers, body: JSON.stringify({ sha: newCommitData.sha }) });
+      const updateRefRes = await fetch(`https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/git/refs/heads/${branch}`, { method:'PATCH', headers, body: JSON.stringify({ sha: newCommitData.sha }) });
       if (!updateRefRes.ok) throw new Error('ref 업데이트 실패: ' + await updateRefRes.text());
       log(`🎉 통합 빌드 완료! ${branch} 업데이트`, 'ok');
       showToast(`🎉 ${fileMap.size}개 파일 빌드 완료!`, 'ok');
@@ -6360,7 +6367,7 @@ ${contextConstraint}`;
       for (let [p, obj] of fileMap.entries()) {
         try {
           const content = obj.base64 ? obj.base64 : btoa(unescape(encodeURIComponent(obj.content||'')));
-          const getRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${currentRepo}/contents/${p.split('/').map(encodeURIComponent).join('/')}`, { headers: { 'Accept':'application/vnd.github.v3+json', 'Authorization':'Bearer '+pat } });
+          const getRes = await fetch(`https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/contents/${p.split('/').map(encodeURIComponent).join('/')}`, { headers: { 'Accept':'application/vnd.github.v3+json', 'Authorization':'Bearer '+pat } });
           let sha = null;
           if (getRes.ok) { const d=await getRes.json(); sha=d.sha; }
           const putBody = { message: `${userNote} - ${p}`, content: content, branch:'main' };
@@ -6368,7 +6375,7 @@ ${contextConstraint}`;
           if (p.startsWith('.github/workflows/')) {
             log(`⚠️ ${p}는 workflow 스코프 필요`, 'warn');
           }
-          const putRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${currentRepo}/contents/${p.split('/').map(encodeURIComponent).join('/')}`, { method:'PUT', headers: { 'Accept':'application/vnd.github.v3+json', 'Authorization':'Bearer '+pat, 'Content-Type':'application/json' }, body: JSON.stringify(putBody) });
+          const putRes = await fetch(`https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/contents/${p.split('/').map(encodeURIComponent).join('/')}`, { method:'PUT', headers: { 'Accept':'application/vnd.github.v3+json', 'Authorization':'Bearer '+pat, 'Content-Type':'application/json' }, body: JSON.stringify(putBody) });
           if (putRes.ok) { ok++; log(`✅ ${p} 개별 푸시 성공`, 'ok'); }
           else { fail++; const t=await putRes.text(); log(`❌ ${p} 실패: ${t.slice(0,300)}`, 'err'); if (p.includes('workflows')) log(`   → PAT에 workflow 권한 추가 필요!`, 'err'); }
           await new Promise(r=>setTimeout(r, 600));
@@ -6571,13 +6578,13 @@ ${contextConstraint}`;
         const headers = { 'Accept': 'application/vnd.github.v3+json', 'Authorization': 'Bearer ' + pat, 'Content-Type': 'application/json' };
         try { if (typeof detectGithubUser === 'function') await detectGithubUser(); } catch(e){}
         
-        let refRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${currentRepo}/git/ref/heads/main`, { headers });
+        let refRes = await fetch(`https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/git/ref/heads/main`, { headers });
         let branch = 'main';
-        if (!refRes.ok) { refRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${currentRepo}/git/ref/heads/master`, { headers }); branch='master'; }
-        if (!refRes.ok) throw new Error(`ref 조회 실패 (${refRes.status}) - 레포 ${GITHUB_USER}/${currentRepo} 확인`);
+        if (!refRes.ok) { refRes = await fetch(`https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/git/ref/heads/master`, { headers }); branch='master'; }
+        if (!refRes.ok) throw new Error(`ref 조회 실패 (${refRes.status}) - 레포 ${getActiveRepoOwner()}/${currentRepo} 확인`);
         
         const baseSha = (await refRes.json()).object.sha;
-        const commitData = await (await fetch(`https://api.github.com/repos/${GITHUB_USER}/${currentRepo}/git/commits/${baseSha}`, { headers })).json();
+        const commitData = await (await fetch(`https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/git/commits/${baseSha}`, { headers })).json();
         const baseTreeSha = commitData.tree.sha;
         log(`🔍 [${attemptLabel}] base ${baseSha.substring(0,7)} / tree ${baseTreeSha.substring(0,7)} / ${branch} / ${mapToPush.size}개 파일`, 'info');
         
@@ -6592,7 +6599,7 @@ ${contextConstraint}`;
           }
           if (!b64) b64 = btoa('');
           
-          const blobRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${currentRepo}/git/blobs`, { method:'POST', headers, body: JSON.stringify({ content: b64, encoding:'base64' }) });
+          const blobRes = await fetch(`https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/git/blobs`, { method:'POST', headers, body: JSON.stringify({ content: b64, encoding:'base64' }) });
           if (!blobRes.ok) throw new Error(`${p} blob 실패: ${await blobRes.text()}`);
           const blobSha = (await blobRes.json()).sha;
           treeItems.push({ path: p, mode:'100644', type:'blob', sha: blobSha });
@@ -6603,12 +6610,12 @@ ${contextConstraint}`;
         log(`🌲 tree 생성: ${treeItems.length}개`, 'info');
         if (treeItems.length > 0) log(`   예시: ${treeItems.slice(0,3).map(t=>t.path).join(', ')}`, 'info');
         
-        let treeRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${currentRepo}/git/trees`, { method:'POST', headers, body: JSON.stringify({ base_tree: baseTreeSha, tree: treeItems }) });
+        let treeRes = await fetch(`https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/git/trees`, { method:'POST', headers, body: JSON.stringify({ base_tree: baseTreeSha, tree: treeItems }) });
         let treeData;
         if (!treeRes.ok) {
           const err1 = await treeRes.text();
           log(`⚠️ tree base_tree 실패: ${err1.slice(0,250)}`, 'warn');
-          treeRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${currentRepo}/git/trees`, { method:'POST', headers, body: JSON.stringify({ tree: treeItems }) });
+          treeRes = await fetch(`https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/git/trees`, { method:'POST', headers, body: JSON.stringify({ tree: treeItems }) });
           if (!treeRes.ok) {
             const err2 = await treeRes.text();
             throw new Error(`tree 실패: ${err1.slice(0,120)} / ${err2.slice(0,120)}`);
@@ -6616,11 +6623,11 @@ ${contextConstraint}`;
           treeData = await treeRes.json();
         } else treeData = await treeRes.json();
         
-        const commitRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${currentRepo}/git/commits`, { method:'POST', headers, body: JSON.stringify({ message: userNote, tree: treeData.sha, parents:[baseSha] }) });
+        const commitRes = await fetch(`https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/git/commits`, { method:'POST', headers, body: JSON.stringify({ message: userNote, tree: treeData.sha, parents:[baseSha] }) });
         if (!commitRes.ok) throw new Error(`commit 실패: ${await commitRes.text()}`);
         const newCommit = await commitRes.json();
         
-        const refUpdate = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${currentRepo}/git/refs/heads/${branch}`, { method:'PATCH', headers, body: JSON.stringify({ sha: newCommit.sha }) });
+        const refUpdate = await fetch(`https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/git/refs/heads/${branch}`, { method:'PATCH', headers, body: JSON.stringify({ sha: newCommit.sha }) });
         if (!refUpdate.ok) throw new Error(`ref 업데이트 실패: ${await refUpdate.text()}`);
         
         log(`🎉 커밋 완료: ${branch} ${newCommit.sha.substring(0,7)} - ${mapToPush.size}개 파일`, 'ok');
@@ -6660,9 +6667,9 @@ ${contextConstraint}`;
       if (confirm(`벌크 푸시 실패: ${e.message.slice(0,100)}\n개별 파일로 나눠서 시도할까요? (느리지만 파일별 오류 확인 가능)`)) {
         try {
           const headers = { 'Accept': 'application/vnd.github.v3+json', 'Authorization': 'Bearer ' + pat, 'Content-Type': 'application/json' };
-          let refRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${currentRepo}/git/ref/heads/main`, { headers });
+          let refRes = await fetch(`https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/git/ref/heads/main`, { headers });
           let branch = 'main';
-          if (!refRes.ok) { refRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${currentRepo}/git/ref/heads/master`, { headers }); branch='master'; }
+          if (!refRes.ok) { refRes = await fetch(`https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/git/ref/heads/master`, { headers }); branch='master'; }
           
           let success=0, fail=0;
           for (let [p, obj] of filteredMap.entries()) {
@@ -6670,12 +6677,12 @@ ${contextConstraint}`;
               let b64 = obj.base64 || btoa(unescape(encodeURIComponent(obj.content||'')));
               let sha=null;
               try {
-                const getRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${currentRepo}/contents/${p.split('/').map(encodeURIComponent).join('/')}?t=${Date.now()}`, { headers });
+                const getRes = await fetch(`https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/contents/${p.split('/').map(encodeURIComponent).join('/')}?t=${Date.now()}`, { headers });
                 if (getRes.ok) sha = (await getRes.json()).sha;
               } catch(e){}
               const payload = { message: `${userNote} - ${p}`, content: b64, branch };
               if (sha) payload.sha = sha;
-              const putRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${currentRepo}/contents/${p.split('/').map(encodeURIComponent).join('/')}`, { method:'PUT', headers, body: JSON.stringify(payload) });
+              const putRes = await fetch(`https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/contents/${p.split('/').map(encodeURIComponent).join('/')}`, { method:'PUT', headers, body: JSON.stringify(payload) });
               if (putRes.ok) { success++; log(`✅ ${p}`, 'ok'); }
               else { fail++; const t = await putRes.text(); log(`❌ ${p} 실패: ${t.slice(0,150)}`, 'err'); }
               await new Promise(r=>setTimeout(r, 500));
@@ -6793,7 +6800,7 @@ ${contextConstraint}`;
     } catch(e) { log(`⚠️ 버전 교체 실패: ${e.message}`, 'warn'); }
 
     log(`🚀 [빌드 시작] ${currentRepo} (${version}) 푸시 준비...`, 'info');
-    log(`📁 대상: ${GITHUB_USER}/${currentRepo}/${targetFile} (${codeToPush.length.toLocaleString()}자)`, 'info');
+    log(`📁 대상: ${getActiveRepoOwner()}/${currentRepo}/${targetFile} (${codeToPush.length.toLocaleString()}자)`, 'info');
     log(`📝 커밋 메시지: ${userNote}`, 'info');
 
     let base64Content = '';
@@ -6816,7 +6823,7 @@ ${contextConstraint}`;
       log(`🔍 기존 파일 SHA 조회 중...`, 'info');
       let fileSha = null;
       try {
-        const getRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${currentRepo}/contents/${targetFile.split('/').map(encodeURIComponent).join('/')}`, { headers });
+        const getRes = await fetch(`https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/contents/${targetFile.split('/').map(encodeURIComponent).join('/')}`, { headers });
         if (getRes.ok) {
           const j = await getRes.json();
           fileSha = j.sha;
@@ -6832,7 +6839,7 @@ ${contextConstraint}`;
       if (fileSha) payload.sha = fileSha;
 
       log(`⬆️ GitHub PUT 요청 전송 중...`, 'info');
-      const putRes = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${currentRepo}/contents/${targetFile.split('/').map(encodeURIComponent).join('/')}`, { method: 'PUT', headers, body: JSON.stringify(payload) });
+      const putRes = await fetch(`https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/contents/${targetFile.split('/').map(encodeURIComponent).join('/')}`, { method: 'PUT', headers, body: JSON.stringify(payload) });
       const putText = await putRes.text();
       let putJson = null;
       try { putJson = JSON.parse(putText); } catch(e) {}
@@ -6902,7 +6909,7 @@ ${contextConstraint}`;
     if (!pat) return;
     const headers = { 'Accept': 'application/vnd.github.v3+json', 'Authorization': 'Bearer ' + pat, 'Content-Type': 'application/json' };
     const repo = targetRepo || currentRepo;
-    const owner = ownerOverride || GITHUB_USER;
+    const owner = ownerOverride || getActiveRepoOwner(repo);
     if (!repo) return;
     try {
       const getRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/pages`, { headers, cache: 'no-store' });
@@ -7028,7 +7035,7 @@ ${contextConstraint}`;
     const pat = getGitHubPat(); const headers = { 'Accept': 'application/vnd.github.v3+json' };
     if (pat && pat.length > 10) headers.Authorization = 'Bearer ' + pat;
     try {
-      const res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${currentRepo}/commits?path=${encodeURIComponent(file)}&per_page=15`, { headers });
+      const res = await fetch(`https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/commits?path=${encodeURIComponent(file)}&per_page=15`, { headers });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const commits = await res.json();
       const starred = loadStarredCommits();
@@ -7065,7 +7072,7 @@ ${contextConstraint}`;
     const pat = getGitHubPat(); const file = $('mainFileInput')?.value?.trim() || mainFile || 'index.html';
     const headers = { 'Accept': 'application/vnd.github.v3+json' };
     if (pat && pat.length > 10) headers.Authorization = 'Bearer ' + pat;
-    const res = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${currentRepo}/contents/${encodeURIComponent(file)}?ref=${sha}`, { headers });
+    const res = await fetch(`https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/contents/${encodeURIComponent(file)}?ref=${sha}`, { headers });
     if (res.ok) {
       const data = await res.json();
       if (data.content) return new TextDecoder().decode(Uint8Array.from(atob(data.content.replace(/\s/g, '')), c => c.charCodeAt(0)));
@@ -7691,7 +7698,7 @@ ${contextConstraint}`;
   // v9.3.8 PWA 설치법 복사 - PWA 세팅 바로 아래 버튼용. 기존 copyToClipboard 재사용, 주소는 현재 레포에서 자동 생성.
   window.getPWAInstallGuideText = function(kind){
     const repo = currentRepo || 'builder-a4u';
-    const user = (typeof GITHUB_USER !== 'undefined' && GITHUB_USER) ? GITHUB_USER : 'apoco211';
+    const user = getActiveRepoOwner();
     const url = 'https://' + user + '.github.io/' + repo + '/';
     const ios = '[' + repo + '] 앱 설치법 (아이폰)\n주소: ' + url + '\n1. 꼭 Safari로 위 주소를 열어요 (카톡 인앱브라우저 안 됨)\n2. 하단 공유 버튼 -> 홈 화면에 추가\n3. 기존 아이콘이 있으면 먼저 길게 눌러 삭제 후 다시 추가\n4. Pages 반영까지 최대 1분 기다렸다가 확인해요';
     const and = '[' + repo + '] 앱 설치법 (안드로이드)\n주소: ' + url + '\n1. 꼭 Chrome으로 위 주소를 열어요\n2. 오른쪽 위 점 3개 메뉴 -> 홈 화면에 추가 / 앱 설치\n3. 기존 아이콘이 있으면 먼저 삭제 후 다시 추가\n4. Pages 반영까지 최대 1분 기다렸다가 확인해요';
@@ -7710,7 +7717,7 @@ ${contextConstraint}`;
   window.checkHomeIcon = async function(){
     const repo = currentRepo; const resultBox = $('homeIconCheckResult'); const diagBox = $('homeIconDiag');
     if (!repo) { if (resultBox) resultBox.innerHTML = '대상 레포가 없어요.'; return; }
-    const user = (typeof GITHUB_USER !== 'undefined' && GITHUB_USER) ? GITHUB_USER : 'apoco211';
+    const user = getActiveRepoOwner();
     const base = 'https://' + user + '.github.io/' + repo + '/';
     const bust = Date.now();
     if (resultBox) resultBox.innerHTML = '<div class="text-[10px] text-gray-400 p-2 text-center">확인 중... (Pages 반영까지 10~60초 걸릴 수 있어요)</div>';
@@ -7956,7 +7963,7 @@ ${contextConstraint}`;
     const status = $('homeIconRemakeStatus'); if (status) status.textContent = '🔄 이름만 변경 중... (아이콘은 건드리지 않아요)';
     try{
       const pat = getGitHubPat(); if (!pat || pat.length < 10) throw new Error('GitHub PAT 필요 - 설정 탭에서 입력');
-      const user = (typeof GITHUB_USER !== 'undefined' && GITHUB_USER) ? GITHUB_USER : 'apoco211';
+      const user = getActiveRepoOwner();
       const repo = (currentRepo || '').trim(); if (!repo) throw new Error('대상 레포가 없습니다');
       const headers = { 'Accept': 'application/vnd.github.v3+json', 'Authorization': 'Bearer ' + pat, 'Content-Type': 'application/json' };
       // 브랜치 감지 (main -> master 순)
@@ -8202,7 +8209,7 @@ ${contextConstraint}`;
     const pat = getGitHubPat();
     if (!pat || pat.length < 10) throw new Error('GitHub PAT 필요 - 설정 탭에서 입력');
     if (window._aiwInstalling) throw new Error('이미 설치 중입니다. 잠시만 기다려 주세요.');
-    const owner = String(opts.owner || GITHUB_USER || '').trim();
+    const owner = String(opts.owner || getActiveRepoOwner(opts.repo || currentRepo) || '').trim();
     const repo = String(opts.repo || currentRepo || '').trim();
     if (!owner || !repo) throw new Error('대상 레포를 정하지 못했습니다');
     const overwrite = !!opts.overwrite;
@@ -8652,7 +8659,7 @@ ${contextConstraint}`;
     try { document.body.classList.add('modal-open'); document.body.style.top = '-' + window.scrollY + 'px'; } catch (e) {}
     aiwCheckScopes();
     aiwLoadTargets(true);
-    aiwRenderLinks(GITHUB_USER, currentRepo || '');
+    aiwRenderLinks(getActiveRepoOwner(), currentRepo || '');
     log('🤖 AI 워커 세팅 마법사 열기', 'info');
   };
   window.closeAiWorkerWizard = function(){
@@ -8665,7 +8672,7 @@ ${contextConstraint}`;
 
   window.setupPWA = async function(presetRepoName = null, presetIconOptions = null, isNewProject = false, ownerOverride = null) {
     // v9.6.0: 조직(org) 레포에도 배포할 수 있게 소유자만 갈아 끼운다. 나머지 흐름은 그대로.
-    const __owner = String(ownerOverride || GITHUB_USER || '').trim() || GITHUB_USER;
+    const __owner = String(ownerOverride || getActiveRepoOwner(presetRepoName || currentRepo) || '').trim() || GITHUB_USER;
     const pat = getGitHubPat(); 
     if (!pat || pat.length < 10) return showToast('GitHub PAT 필요 - 설정 탭에서 입력', 'err');
     let targetPwaRepo = presetRepoName || currentRepo;
@@ -9385,7 +9392,7 @@ if ('serviceWorker' in navigator) {
   };
   window.startLiveOpenPoll = function(repo, ownerOverride){
     const target = repo || currentRepo; if(!target) return;
-    const __pollOwner = String(ownerOverride || GITHUB_USER || '').trim() || GITHUB_USER;
+    const __pollOwner = String(ownerOverride || getActiveRepoOwner(target) || '').trim() || GITHUB_USER;
     try{ if(window._livePollTimer) clearInterval(window._livePollTimer); }catch(e){}
     setLiveOpenDeploying(target, true);
     let tries=0;
@@ -9803,7 +9810,7 @@ function setupEventListeners() {
   
   function updateActiveRepoDisplay() {
     const el = $('currentActiveRepoDisplay');
-    if (el) el.textContent = currentRepo || 'builder-a4u';
+    if (el) el.textContent = repoLabel(currentRepo || 'builder-a4u');
     const favBadge = $('repoFavBadge');
     if (favBadge) {
       const isFav = getFavRepos().includes(currentRepo || 'builder-a4u');
@@ -10033,7 +10040,7 @@ function startApp() {
 
     function el(id){ return document.getElementById(id); }
     function repoNamespace(){ try { return currentRepo || 'builder-a4u'; } catch(e){ return 'builder-a4u'; } }
-    function ownerName(){ try { return GITHUB_USER || 'apoco211'; } catch(e){ return 'apoco211'; } }
+    function ownerName(){ try { return getActiveRepoOwner() || 'apoco211'; } catch(e){ return 'apoco211'; } }
     function currentFileName(){
       try {
         var v = el('mainFileInput') && el('mainFileInput').value ? el('mainFileInput').value.trim() : '';
