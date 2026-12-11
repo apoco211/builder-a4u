@@ -1507,6 +1507,12 @@ window.__perfToggle = function(){
   function getGoogleClientId() { return getKey('google_client_id') || DEFAULT_GOOGLE_CLIENT_ID; }
   
   let currentRepo = localStorage.getItem('current_repo') || 'builder-a4u';
+  /* v9.6.3: 조직(org) 레포 지원 — 지금 선택된 레포의 실제 owner를 기억해 URL/API 경로에 쓴다 */
+  function getRepoOwnerMap(){ try{ const m = JSON.parse(localStorage.getItem('cached_repo_owners') || '{}'); return (m && typeof m === 'object') ? m : {}; }catch(e){ return {}; } }
+  function saveRepoOwnerMap(m){ try{ safeSetLocalStorage('cached_repo_owners', JSON.stringify(m || {})); }catch(e){} }
+  function rememberRepoOwner(name, owner){ if(!name || !owner) return; const m = getRepoOwnerMap(); if(m[name] !== owner){ m[name] = owner; saveRepoOwnerMap(m); } }
+  function getActiveRepoOwner(repoName){ const nm = repoName || currentRepo; try{ const o = getRepoOwnerMap()[nm]; if(o) return o; }catch(e){} return GITHUB_USER; }
+  function repoLabel(name, owner){ const o = owner || (function(){ try{ return getRepoOwnerMap()[name]; }catch(e){ return ''; } })(); return (o && o !== GITHUB_USER) ? (o + '/' + name) : name; }
   let mainFile = localStorage.getItem('main_file_' + currentRepo) || 'index.html';
   let connectedDoc1 = null, connectedDoc2 = null, extraDocs = [];
   let tokenClient = null;
