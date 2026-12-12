@@ -23,7 +23,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.6.6</title>
+  <title>Builder-a4u v9.6.7</title>
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -510,7 +510,7 @@ window.__perfToggle = function(){
 .sticky-header > div:first-child > div:first-child > div{grid-column:1/-1;grid-row:2;flex-wrap:nowrap!important;overflow:hidden;gap:4px!important;padding:0 6px!important;height:19px;max-width:none!important;}
 .sticky-header > div:first-child > div:first-child > div > span.animate-pulse{font-size:7px;line-height:1;}
 #currentActiveRepoDisplay{max-width:110px;font-size:10px;}
-#dealStatusBadge,#aiWorkerSetupBadge,#aiTierBadge{margin-left:0!important;padding:0 4px!important;font-size:9px!important;line-height:17px!important;}
+#dealStatusBadge,#aiTierBadge{margin-left:0!important;padding:0 4px!important;font-size:9px!important;line-height:17px!important;}
 #repoFavBadge{margin-left:0!important;font-size:9px!important;line-height:17px!important;}
 #topGoogleStatusBadge{min-width:0!important;min-height:20px!important;height:20px;padding:0 6px!important;font-size:8px!important;flex-direction:row!important;gap:3px!important;}
 #topGoogleStatusBadge .badge-sub{font-size:7.5px!important;}
@@ -540,13 +540,13 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex flex-wrap justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.6.6</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.6.7</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit max-w-full min-w-0 overflow-hidden flex-wrap" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
         <span id="currentActiveRepoDisplay" class="text-blue-600 dark:text-blue-400 whitespace-nowrap truncate min-w-0">builder-a4u</span>
         <span id="repoFavBadge" class="shrink-0" title="즐겨찾기 아님" style="margin-left:1px;font-size:8.5px;line-height:15px;white-space:nowrap;color:var(--muted);">♡</span>
-        <span id="dealStatusBadge" class="shrink-0" onclick="dealJumpToCard(event)" title="수주 상태 · 눌러서 수주·이관 도구 열기" style="cursor:pointer;margin-left:1px;padding:0 5px;border-radius:999px;border:1px solid #cbd5e1;background:#f1f5f9;color:#475569;font-size:8.5px;line-height:15px;font-weight:900;white-space:nowrap;">⚪ 일반</span><span id='aiWorkerSetupBadge' class='shrink-0' onclick='openAiWorkerWizard()' title='🤖 AI 워커 세팅 마법사 · @worker/@worker-pr/@claude' style='cursor:pointer;margin-left:1px;padding:0 5px;border-radius:999px;border:1px solid #ddd6fe;background:#f5f3ff;color:#6d28d9;font-size:8.5px;line-height:15px;font-weight:900;white-space:nowrap;'>🤖</span><span id='aiTierBadge' class='shrink-0' onclick='openAiStatsModal()' title='📊 AI 작업 통계 · 무료/유료 전환' style='cursor:pointer;margin-left:1px;padding:0 5px;border-radius:999px;border:1px solid #a7f3d0;background:#ecfdf5;color:#065f46;font-size:8.5px;line-height:15px;font-weight:900;white-space:nowrap;'>🆓 무료AI</span><script>function renderAiTierBadge(){var b=document.getElementById('aiTierBadge');if(!b)return;var paid=false;try{paid=localStorage.getItem('builder_ai_tier')==='paid';}catch(e){}b.textContent=paid?'💳 유료AI':'🆓 무료AI';b.style.background=paid?'#eff6ff':'#ecfdf5';b.style.borderColor=paid?'#bfdbfe':'#a7f3d0';b.style.color=paid?'#1d4ed8':'#065f46';}function toggleAiTierBadge(){try{var paid=localStorage.getItem('builder_ai_tier')==='paid';localStorage.setItem('builder_ai_tier',paid?'free':'paid');}catch(e){}renderAiTierBadge();}renderAiTierBadge();</script>
+        <span id="dealStatusBadge" class="shrink-0" onclick="dealJumpToCard(event)" title="수주 상태 · 눌러서 수주·이관 도구 열기" style="cursor:pointer;margin-left:1px;padding:0 5px;border-radius:999px;border:1px solid #cbd5e1;background:#f1f5f9;color:#475569;font-size:8.5px;line-height:15px;font-weight:900;white-space:nowrap;">⚪ 일반</span><span id='aiTierBadge' class='shrink-0' onclick='openAiStatsModal()' title='📊 AI 작업 통계 · 무료/유료 전환' style='cursor:pointer;margin-left:1px;padding:0 5px;border-radius:999px;border:1px solid #a7f3d0;background:#ecfdf5;color:#065f46;font-size:8.5px;line-height:15px;font-weight:900;white-space:nowrap;'>🆓 무료AI</span><script>function renderAiTierBadge(){var b=document.getElementById('aiTierBadge');if(!b)return;var paid=false;try{paid=localStorage.getItem('builder_ai_tier')==='paid';}catch(e){}b.textContent=paid?'💳 유료AI':'🆓 무료AI';b.style.background=paid?'#eff6ff':'#ecfdf5';b.style.borderColor=paid?'#bfdbfe':'#a7f3d0';b.style.color=paid?'#1d4ed8':'#065f46';}function toggleAiTierBadge(){try{var paid=localStorage.getItem('builder_ai_tier')==='paid';localStorage.setItem('builder_ai_tier',paid?'free':'paid');}catch(e){}renderAiTierBadge();}renderAiTierBadge();</script>
       </div>
     </div>
     <div class="flex gap-1 items-stretch shrink-0 ml-auto">
@@ -1008,8 +1008,28 @@ window.__perfToggle = function(){
           <div id="availableModelsBox" class="log mt-1 hidden text-[9px]"></div>
         </div>
         <div class="col-span-1 md:col-span-2 mt-1">
-          <button onclick="openAiWorkerWizard()" class="btn w-full text-[10.5px] py-2" style="background:#ecfdf5;color:#065f46;border-color:#a7f3d0">🤖 AI 워커 세팅 마법사 · 레포에 @worker · @worker-pr · @claude 설치</button>
-          <div class="text-[8.5px] opacity-60 mt-1 leading-tight">토큰 권한 확인 → 원클릭 설치 → Secrets·Claude App 바로가기까지 한 화면에서.</div>
+          <div id="settingsAiWorkerSection" class="p-2.5 rounded-xl space-y-2" style="border:1px solid var(--line);font-size:11px;">
+            <div class="text-[11px] font-black">🤖 AI 워커 · @claude</div>
+            <div>
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-[10px] font-bold">Anthropic API 키</span>
+                <span id="anthropicKeyStatus" class="text-[10px] opacity-70" style="font-family:monospace;">저장 안 됨</span>
+              </div>
+              <div class="flex gap-1 mt-1 flex-wrap">
+                <input id="anthropicKeyInput" type="password" autocomplete="off" placeholder="sk-ant-... 새 키를 붙여넣으면 교체됩니다" class="input text-[10px] font-mono flex-1" style="min-width:0;">
+                <button type="button" onclick="saveAnthropicKeyFromInput()" class="btn btn-sm text-[10px] py-1 px-2 shrink-0">💾 저장</button>
+                <button type="button" onclick="deleteAnthropicKey()" class="btn btn-sm text-[10px] py-1 px-2 shrink-0">🗑️ 삭제</button>
+                <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener" class="btn btn-sm text-[10px] py-1 px-2 shrink-0" style="text-decoration:none;">키 발급</a>
+              </div>
+              <div class="text-[9.5px] opacity-60 mt-1 leading-tight">키는 이 폰 localStorage(이메일별)에만 저장되고, 새 레포를 만들 때 GitHub Secret으로 자동 등록됩니다.</div>
+            </div>
+            <div>
+              <button type="button" onclick="aiwQuickInstallCurrent()" class="btn w-full text-[10.5px] py-2" style="background:#ecfdf5;color:#065f46;border-color:#a7f3d0">🤖 이 레포에 AI 워커 설치</button>
+              <div class="text-[9.5px] opacity-60 mt-1 leading-tight">새 레포는 만들 때 자동으로 설치됩니다. 지금 선택된 레포에 팩 7개와 ANTHROPIC_API_KEY Secret(키 저장 시)을 넣습니다.</div>
+              <div id="aiwQuickStatus" class="text-[10px] mt-1.5 leading-relaxed"></div>
+            </div>
+            <div class="text-[9.5px] opacity-65 leading-tight">Claude GitHub App을 최초 1회 설치할 때 'All repositories'를 고르면 새 레포마다 권한을 다시 켤 필요가 없어요. <a href="https://github.com/apps/claude/installations/new" target="_blank" rel="noopener" style="color:#0369a1;font-weight:800;">🤖 Claude GitHub App 설치</a><br>@claude는 종량제이고, 무료 워커(@worker · @worker-pr)는 키 없이 동작합니다.</div>
+          </div>
         </div>
       </div>
     </div>
@@ -1319,67 +1339,9 @@ window.__perfToggle = function(){
           </div>
           <div id="aiRepoOwnerHint" class="text-[9.5px] opacity-65 mt-1 leading-tight">개인 계정 또는 조직을 고르세요. 조직을 고르면 그 조직 아래에 레포가 만들어집니다.</div>
         </div>
-        <label class="flex items-start gap-1.5 cursor-pointer select-none">
-          <input type="checkbox" id="aiWorkerIncludeChk" class="w-3.5 h-3.5 text-emerald-600 rounded mt-0.5" checked>
-          <span class="text-[10.5px] font-bold text-emerald-700 dark:text-emerald-400">기본 무료 AI 워커(@worker · @worker-pr) + @claude 템플릿 자동 포함</span>
-        </label>
-        <div class="text-[9.5px] opacity-65 leading-tight pl-5">레포를 만든 직후 <b>.github</b> 파일 7개를 커밋합니다. 무료 워커는 키 없이도 답하고, @claude는 ANTHROPIC_API_KEY + Claude GitHub App이 필요합니다.</div>
+        <div class="text-[9.5px] opacity-65 leading-tight">레포를 만든 직후 <b>.github</b> 파일 7개와 ANTHROPIC_API_KEY Secret을 자동으로 넣습니다(키를 저장해 둔 경우). 무료 워커는 키 없이도 답하고, @claude는 Claude GitHub App이 필요합니다.</div>
       </div>
       <button id="aiFinalCreateBtn" onclick="createNewProjectWithAI()" class="btn btn-emerald w-full mt-2 py-3 text-[13px] font-black shadow-md opacity-50 cursor-not-allowed">🚀 이 설정으로 프로젝트 생성 &amp; 자동 배포</button>
-    </div>
-  </div>
-</div>
-
-<!-- v9.6.0 🤖 AI 워커 세팅 마법사 (무료 AI 워커 팩 원클릭 설치) -->
-<div id="aiWorkerWizardModal" class="drive-modal" style="display: none;">
-  <div class="drive-modal-content" style="max-width: 520px;">
-    <div class="drive-modal-header border-b border-gray-200 dark:border-gray-700">
-      <div class="font-bold flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
-        <span>🤖</span> AI 워커 세팅 마법사
-      </div>
-      <button onclick="closeAiWorkerWizard()" class="btn text-[12px] py-1">✕</button>
-    </div>
-    <div class="p-3 space-y-2.5 drive-modal-body">
-      <div class="text-[10.5px] opacity-70 leading-relaxed">레포에 <b>@worker · @worker-pr · @claude</b>를 한 번에 붙입니다. 무료 워커는 API 키 없이도 동작하고, @claude만 종량제 키가 필요합니다.</div>
-      <!-- STEP 1 -->
-      <div class="p-2.5 rounded-xl" style="border:1px solid var(--line);">
-        <div class="flex items-center justify-between mb-1.5 gap-2">
-          <div class="text-[12px] font-black">1단계 · 토큰 권한 확인</div>
-          <button onclick="aiwCheckScopes()" class="btn btn-sm text-[10px] py-1 px-2" style="min-height:24px;">🔄 다시 확인</button>
-        </div>
-        <div id="aiwScopeBox" class="text-[11px] leading-relaxed">⏳ 토큰 권한 확인 중…</div>
-      </div>
-      <!-- STEP 2 -->
-      <div class="p-2.5 rounded-xl" style="border:1px solid var(--line);">
-        <div class="text-[12px] font-black mb-1.5">2단계 · 레포에 원클릭 설치</div>
-        <div class="grid grid-cols-2 gap-1.5">
-          <div>
-            <label class="text-[10px] font-bold block mb-1">소유자</label>
-            <select id="aiwOwnerSel" class="input text-[11px] py-1.5" onchange="aiwOnOwnerChange()"><option value="">불러오는 중…</option></select>
-          </div>
-          <div>
-            <label class="text-[10px] font-bold block mb-1">레포</label>
-            <div class="flex gap-1">
-              <select id="aiwRepoSel" class="input text-[11px] py-1.5 flex-1" onchange="aiwScanTarget()"><option value="">불러오는 중…</option></select>
-              <button onclick="aiwLoadTargets(true)" class="btn btn-sm text-[10px] py-1 px-1.5" style="min-height:24px;">🔄</button>
-            </div>
-          </div>
-        </div>
-        <div id="aiwPackInfo" class="text-[10px] opacity-70 mt-1.5 leading-tight"></div>
-        <div id="aiwFileState" class="text-[10.5px] mt-1.5 leading-relaxed"></div>
-        <label class="flex items-start gap-1.5 mt-2 cursor-pointer select-none">
-          <input type="checkbox" id="aiwOverwriteChk" class="w-3.5 h-3.5 text-emerald-600 rounded mt-0.5">
-          <span class="text-[10px] font-bold leading-tight">이미 있는 파일도 내 팩으로 덮어쓰기 <span class="font-normal opacity-60">(기본: 기존 파일 유지)</span></span>
-        </label>
-        <button id="aiwInstallBtn" onclick="aiwInstall()" class="btn btn-emerald w-full mt-2 py-2.5 text-[12.5px] font-black shadow-sm">🚀 AI 워커 설치 실행</button>
-        <div id="aiwResultBox" class="text-[10.5px] mt-2 leading-relaxed"></div>
-      </div>
-      <!-- STEP 3 -->
-      <div class="p-2.5 rounded-xl" style="border:1px solid var(--line);">
-        <div class="text-[12px] font-black mb-1.5">3단계 · Secrets · Claude App</div>
-        <div id="aiwSecretsBox" class="text-[10.5px] leading-relaxed">레포를 고르면 자동 확인됩니다.</div>
-        <div id="aiwLinksBox" class="flex flex-col gap-1.5 mt-2"></div>
-      </div>
     </div>
   </div>
 </div>
@@ -2919,7 +2881,7 @@ window.downloadCodeAsTextDoc = function(autoMode = false) {
   }
   var _aiStatsBusy=false;
 function syncAiStatsTierBtn(){var b=document.getElementById('aiStatsTierBtn');if(!b)return;var paid=false;try{paid=localStorage.getItem('builder_ai_tier')==='paid';}catch(e){}b.textContent=paid?'💳 유료 모드 → 무료로 전환':'🆓 무료 모드 → 유료로 전환';b.style.background=paid?'#eff6ff':'';b.style.color=paid?'#1d4ed8':'';}
-function buildAiStatsModal(){var m=document.createElement('div');m.id='aiStatsModal';m.className='drive-modal';m.style.display='none';m.innerHTML=`<div class='drive-modal-content' style='max-width:460px;'><div class='drive-modal-header'><div style='font-weight:800;'>📊 AI 작업 통계</div><button onclick='closeAiStatsModal()' class='btn text-[12px] py-1'>✕</button></div><div class='drive-modal-body' style='padding:14px 16px;'><div id='aiStatsBody' style='font-size:12.5px;line-height:1.65;'>⏳ 불러오는 중…</div><div style='display:flex;flex-direction:column;gap:8px;margin-top:14px;'><button onclick='loadAiStats()' class='btn w-full text-[12px] py-2'>🔄 새로고침</button><button onclick='closeAiStatsModal();openAiWorkerWizard()' class='btn w-full text-[12px] py-2' style='background:#ecfdf5;color:#065f46;border-color:#a7f3d0'>🤖 AI 워커 세팅 마법사</button><a href='https://platform.claude.com/spending/billing' target='_blank' rel='noopener' class='btn w-full text-[12px] py-2 block text-center' style='text-decoration:none;'>💳 Claude 잔액·사용량 확인</a><button id='aiStatsTierBtn' onclick='toggleAiTierBadge();renderAiTierBadge();syncAiStatsTierBtn();' class='btn w-full text-[12px] py-2'></button></div><div style='margin-top:10px;font-size:10.5px;opacity:.65;'>최근 GitHub Actions 실행 30건 · 무료 워커와 @claude 사용량</div></div></div>`;return m;}
+function buildAiStatsModal(){var m=document.createElement('div');m.id='aiStatsModal';m.className='drive-modal';m.style.display='none';m.innerHTML=`<div class='drive-modal-content' style='max-width:460px;'><div class='drive-modal-header'><div style='font-weight:800;'>📊 AI 작업 통계</div><button onclick='closeAiStatsModal()' class='btn text-[12px] py-1'>✕</button></div><div class='drive-modal-body' style='padding:14px 16px;'><div id='aiStatsBody' style='font-size:12.5px;line-height:1.65;'>⏳ 불러오는 중…</div><div style='display:flex;flex-direction:column;gap:8px;margin-top:14px;'><button onclick='loadAiStats()' class='btn w-full text-[12px] py-2'>🔄 새로고침</button><a href='https://platform.claude.com/spending/billing' target='_blank' rel='noopener' class='btn w-full text-[12px] py-2 block text-center' style='text-decoration:none;'>💳 Claude 잔액·사용량 확인</a><button id='aiStatsTierBtn' onclick='toggleAiTierBadge();renderAiTierBadge();syncAiStatsTierBtn();' class='btn w-full text-[12px] py-2'></button></div><div style='margin-top:10px;font-size:10.5px;opacity:.65;'>최근 GitHub Actions 실행 30건 · 무료 워커와 @claude 사용량</div></div></div>`;return m;}
 function openAiStatsModal(){var m=document.getElementById('aiStatsModal');if(!m){m=buildAiStatsModal();document.body.appendChild(m);}m.style.display='flex';syncAiStatsTierBtn();loadAiStats();}
 function closeAiStatsModal(){var m=document.getElementById('aiStatsModal');if(m)m.style.display='none';}
 async function loadAiStats(){var box=document.getElementById('aiStatsBody');if(!box||_aiStatsBusy)return;var pat='';try{pat=(typeof getGitHubPat==='function'?getGitHubPat():'')||'';}catch(e){pat='';}if(!pat||pat.length<10){box.innerHTML=`<div style='background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;'>⚠️ GitHub 토큰이 없어 실행 통계를 읽을 수 없습니다.<br>설정 탭에서 GitHub PAT를 저장하면 최근 실행 통계가 표시됩니다.</div>`;return;}_aiStatsBusy=true;box.innerHTML='⏳ 최근 실행을 불러오는 중…';try{var data=await bpApi('/repos/'+getActiveRepoOwner()+'/'+(currentRepo||'builder-a4u')+'/actions/runs?per_page=30');var runs=(data&&data.workflow_runs)||[];var fT=0,fOk=0,fFail=0,cT=0,cOk=0,cFail=0,etc=0,last='';runs.forEach(function(r){var n=String(r.name||'');var ok=r.conclusion==='success';var bad=r.conclusion==='failure'||r.conclusion==='timed_out';if(n.indexOf('Free AI')>=0||n.indexOf('AI Worker')>=0){fT++;if(ok)fOk++;else if(bad)fFail++;}else if(n.indexOf('Claude')>=0){cT++;if(ok)cOk++;else if(bad)cFail++;}else{etc++;}if(!last&&r.created_at)last=String(r.created_at).slice(0,16).replace('T',' ');});box.innerHTML=`<div style='display:flex;flex-direction:column;gap:10px;'><div><b>🆓 무료 AI 워커</b> <span style='opacity:.6;font-size:11px;'>Free AI Worker</span><br>실행 ${fT}건 · <span style='color:#059669;font-weight:700;'>성공 ${fOk}</span> · <span style='color:#dc2626;font-weight:700;'>실패 ${fFail}</span></div><div><b>💳 @claude 호출</b> <span style='opacity:.6;font-size:11px;'>Claude Code</span><br>실행 ${cT}건 · <span style='color:#059669;font-weight:700;'>성공 ${cOk}</span> · <span style='color:#dc2626;font-weight:700;'>실패 ${cFail}</span></div><div style='font-size:11px;opacity:.65;'>최근 ${runs.length}건 집계 · 기타 워크플로 ${etc}건${last?' · 최종 '+last+' UTC':''}</div></div>`;}catch(e){box.innerHTML='❌ 통계를 불러오지 못했습니다: '+((e&&(e.status?('HTTP '+e.status):e.message))||'알 수 없는 오류');}finally{_aiStatsBusy=false;}}
@@ -3608,7 +3570,7 @@ function closeArtifactCleanupModal(){
     const d = new Date();
     const stamp = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
     const lines = [];
-    var builderVer = 'v9.6.6';
+    var builderVer = 'v9.6.7';
     try { var verMatch = String(document.title || '').match(/Builder-a4u\s+(v\d+\.\d+\.\d+)/i); if (verMatch) builderVer = verMatch[1]; } catch (e) {}
     lines.push('> 마지막 업데이트: ' + stamp + ' (KST) · Builder-a4u ' + builderVer + ' · ' + getActiveRepoOwner() + '/' + currentRepo);
     lines.push('');
@@ -8630,219 +8592,115 @@ ${contextConstraint}`;
     }
   };
 
-  /* ── 마법사 1단계: 토큰 권한 ──────────────────────────────────────────── */
-  function aiwBadge(label, state, detail){
-    // state: 'ok' | 'no' | 'unknown'
-    const color = state === 'ok' ? ['#ecfdf5', '#a7f3d0', '#065f46'] : (state === 'no' ? ['#fef2f2', '#fecaca', '#991b1b'] : ['#fffbeb', '#fde68a', '#92400e']);
-    const icon = state === 'ok' ? '✅' : (state === 'no' ? '❌' : '❔');
-    return '<span style="display:inline-flex;align-items:center;gap:3px;margin:0 4px 4px 0;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:900;border:1px solid ' + color[1] + ';background:' + color[0] + ';color:' + color[2] + ';">' + icon + ' ' + aiwEsc(label) + '</span>'
-      + (detail ? '<div style="font-size:10px;opacity:.7;line-height:1.45;margin:-1px 0 5px 2px;">' + aiwEsc(detail) + '</div>' : '');
-  }
-  window.aiwCheckScopes = async function(){
-    const box = $('aiwScopeBox');
-    if (!box) return;
-    const pat = getGitHubPat();
-    if (!pat || pat.length < 10) {
-      box.innerHTML = '<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px;line-height:1.55;">⚠️ 설정 탭에 GitHub PAT가 없습니다. 토큰을 저장한 뒤 [🔄 다시 확인]을 눌러 주세요.'
-        + '<br><span style="opacity:.75">미리보기 화면에서는 폰에 저장된 토큰을 읽을 수 없어 이 경고가 뜹니다. 실제 앱(라이브)에서 열면 바로 확인됩니다.</span></div>';
-      return;
-    }
-    box.innerHTML = '⏳ 토큰 권한을 확인하는 중…';
-    let scopesHeader = null, login = '', orgsOk = null, reposOk = null, errMsg = '';
+  /* ── v9.6.7 Anthropic 키 저장 + GitHub Secret 자동 주입 + 설정 섹션 ────── */
+  window.refreshAnthropicKeyUI = function(){
     try {
-      const res = await fetch('https://api.github.com/user', {
-        headers: { 'Authorization': 'Bearer ' + pat, 'Accept': 'application/vnd.github+json' },
-        cache: 'no-store'
+      const el = $('anthropicKeyStatus');
+      if (!el) return;
+      const v = (getKey('anthropic_api_key') || '').trim();
+      el.textContent = v ? ('저장됨: ' + v.slice(0, 7) + '...' + v.slice(-4)) : '저장 안 됨';
+    } catch (e) {}
+  };
+  window.saveAnthropicKeyFromInput = function(){
+    const input = $('anthropicKeyInput');
+    const v = ((input && input.value) || '').trim();
+    if (!v.startsWith('sk-ant-')) { showToast('Anthropic 키는 sk-ant- 로 시작합니다', 'err'); return; }
+    setKey('anthropic_api_key', v);
+    if (input) input.value = '';
+    refreshAnthropicKeyUI();
+    showToast('🔐 Anthropic 키 저장 완료', 'ok');
+    log('🔐 Anthropic 키 저장 완료 (새 레포부터 Secret 자동 등록)', 'ok');
+  };
+  window.deleteAnthropicKey = function(){
+    if (!confirm('저장된 Anthropic 키를 삭제할까요?')) return;
+    setKey('anthropic_api_key', '');
+    const input = $('anthropicKeyInput');
+    if (input) input.value = '';
+    refreshAnthropicKeyUI();
+    showToast('🗑️ Anthropic 키 삭제 완료', 'ok');
+  };
+
+  /* libsodium 지연 로드 (jszip·html2canvas 로더와 같은 패턴, 실패 시 unpkg 1회 재시도) */
+  window.loadLibsodium = function(){
+    if (window.libsodium && window.libsodium.crypto_box_seal && window.libsodium.ready) return window.libsodium.ready.then(function(){ return window.libsodium; });
+    if (window._libsodiumLoading) return window._libsodiumLoading;
+    const loadFrom = function(src){
+      return new Promise(function(res, rej){
+        const sc = document.createElement('script');
+        sc.src = src;
+        sc.onload = function(){ res(); };
+        sc.onerror = function(){ rej(new Error('libsodium load failed: ' + src)); };
+        document.head.appendChild(sc);
       });
-      scopesHeader = res.headers.get('x-oauth-scopes');   // classic PAT만 값이 있고, App/세밀한 토큰은 비어 있습니다
-      if (res.status === 401) throw new Error('토큰이 만료되었거나 잘못되었습니다 (401)');
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const d = await res.json();
-      login = (d && d.login) || '';
-      if (login) window._aiwMeCache = { login: login, at: Date.now() };
-    } catch (e) { errMsg = e.message; }
-    if (!errMsg) {
-      try { await bpApi('/user/orgs?per_page=1'); orgsOk = true; } catch (e) { orgsOk = false; }
-      try { await bpApi('/user/repos?per_page=1'); reposOk = true; } catch (e) { reposOk = false; }
-    }
-    if (errMsg) {
-      box.innerHTML = '<div style="background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:8px;">❌ ' + aiwEsc(errMsg)
-        + '<br><a href="https://github.com/settings/tokens/new?scopes=repo,workflow,read:org&description=builder-a4u-ai-worker" target="_blank" rel="noopener" style="font-weight:800;color:#0369a1;">🔑 새 PAT 만들기 (repo · workflow · read:org 미리 체크)</a></div>';
-      return;
-    }
-    const list = String(scopesHeader || '').toLowerCase().split(',').map(s => s.trim()).filter(Boolean);
-    const hasScopeHeader = !!(scopesHeader && scopesHeader.trim());
-    const hasRepo = list.indexOf('repo') >= 0;
-    const hasWorkflow = list.indexOf('workflow') >= 0;
-    const hasReadOrg = list.indexOf('read:org') >= 0 || list.indexOf('admin:org') >= 0 || list.indexOf('write:org') >= 0;
-    let html = '';
-    html += '<div style="font-size:10.5px;opacity:.75;margin-bottom:5px;">' + (login ? ('👤 ' + aiwEsc(login) + ' · ') : '') + '토큰 ' + aiwEsc(pat.slice(0, 4)) + '…' + aiwEsc(pat.slice(-4)) + '</div>';
-    if (hasScopeHeader) {
-      html += aiwBadge('repo', hasRepo ? 'ok' : 'no', hasRepo ? '레포 생성·파일 쓰기 가능' : 'repo 없으면 레포/파일 쓰기가 403입니다');
-      html += aiwBadge('workflow', hasWorkflow ? 'ok' : 'no', hasWorkflow ? '.github/workflows 쓰기 가능' : 'workflow 없으면 워크플로 파일만 403 — 토큰 재발급 필요');
-      html += aiwBadge('read:org', hasReadOrg ? 'ok' : 'no', hasReadOrg ? '조직 목록을 읽을 수 있음' : 'read:org 없으면 조직 선택 드롭다운이 비어 보입니다');
-      html += '<div style="font-size:10px;opacity:.65;margin-top:2px;">classic PAT 스코프: ' + (list.length ? aiwEsc(list.join(', ')) : '(없음)') + '</div>';
-    } else {
-      // GitHub App 설치 토큰이나 fine-grained 토큰은 OAuth 스코프 헤더가 없습니다. 실제로 되는지로 판단합니다.
-      html += '<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:7px;font-size:10.5px;line-height:1.5;margin-bottom:5px;">ℹ️ 세밀한 토큰(fine-grained) 또는 GitHub App 연결이라 <b>OAuth 스코프 헤더가 없습니다</b>. 스코프 대신 실제 접근으로 확인했어요.</div>';
-      html += aiwBadge('repo (레포 접근)', reposOk ? 'ok' : 'no', reposOk ? '레포 목록 읽기 확인' : '레포 목록을 못 읽었어요');
-      html += aiwBadge('workflow', 'unknown', '설치할 때 판별됩니다 (워크플로 파일에서 403이 나면 workflow 권한 필요)');
-      html += aiwBadge('read:org', orgsOk ? 'ok' : 'no', orgsOk ? '조직 목록 읽기 확인' : '조직 목록을 못 읽었어요 (조직 사용 시 read:org 필요)');
-    }
-    if ((hasScopeHeader && !hasRepo) || (!hasScopeHeader && !reposOk)) {
-      html += '<div style="margin-top:6px;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px;font-size:10.5px;line-height:1.55;">'
-        + '<b>토큰을 다시 만들어 주세요.</b> 기존에 만든 토큰에 권한이 모자라면 레포 생성이나 워크플로 업로드에서 403이 납니다.<br>'
-        + '<a href="https://github.com/settings/tokens/new?scopes=repo,workflow,read:org&description=builder-a4u-ai-worker" target="_blank" rel="noopener" style="font-weight:800;color:#0369a1;">🔑 새 PAT 만들기 (repo · workflow · read:org 미리 체크)</a> '
-        + '→ 만든 토큰을 설정 탭 GitHub PAT에 저장 → [🔄 다시 확인]</div>';
-    } else if (hasScopeHeader && !hasWorkflow) {
-      html += '<div style="margin-top:6px;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px;font-size:10.5px;line-height:1.55;">'
-        + '<b>workflow 스코프가 없습니다.</b> 스크립트는 설치되지만 워크플로 2개는 403으로 빠집니다. '
-        + '<a href="https://github.com/settings/tokens/new?scopes=repo,workflow,read:org&description=builder-a4u-ai-worker" target="_blank" rel="noopener" style="font-weight:800;color:#0369a1;">🔑 토큰 재발급(workflow 포함)</a></div>';
-    } else {
-      html += '<div style="margin-top:4px;font-size:10.5px;color:#065f46;font-weight:800;">권한 확인 완료 — 2단계로 넘어가세요.</div>';
-    }
-    box.innerHTML = html;
+    };
+    const loadPair = function(base){
+      return loadFrom(base + '/libsodium@0.7.15/dist/modules/libsodium.js')
+        .then(function(){ return loadFrom(base + '/libsodium-wrappers@0.7.15/dist/modules/libsodium-wrappers.js'); });
+    };
+    window._libsodiumLoading = loadPair('https://cdn.jsdelivr.net/npm')
+      .catch(function(){ return loadPair('https://unpkg.com'); })
+      .then(async function(){
+        // crypto_box_seal 등 JS API는 wrappers(window.sodium)에 있다
+        const sodium = window.sodium || window.libsodium;
+        if (!sodium || !sodium.ready) throw new Error('libsodium not available');
+        await sodium.ready;
+        window.libsodium = sodium;
+        return sodium;
+      })
+      .catch(function(e){ window._libsodiumLoading = null; throw e; });
+    return window._libsodiumLoading;
   };
 
-  /* ── 마법사 2단계: 대상 선택 + 설치 ──────────────────────────────────── */
-  async function aiwLoadTargetsInner(force){
-    const ownerSel = $('aiwOwnerSel'), repoSel = $('aiwRepoSel');
-    if (!ownerSel || !repoSel) return;
-    const pat = getGitHubPat();
-    if (!pat || pat.length < 10) {
-      ownerSel.innerHTML = '<option value="">PAT 없음</option>';
-      repoSel.innerHTML = '<option value="">PAT 없음</option>';
-      const info = $('aiwPackInfo');
-      if (info) info.innerHTML = '<span style="color:#b45309">⚠️ 설정 탭에서 GitHub PAT를 먼저 저장해 주세요. (미리보기 화면에서는 토큰을 읽지 못해 비어 보입니다)</span>';
-      return;
-    }
-    try {
-      const me = await aiwGetMe(force);
-      let orgs = [];
-      try { orgs = await aiwGetOrgs(force); } catch (e) { orgs = []; }
-      const wantedOwner = window._aiwPreselectOwner || ownerSel.value;
-      ownerSel.innerHTML = [{ v: '', label: '개인 계정 (' + me.login + ')' }]
-        .concat(orgs.map(o => ({ v: o.login, label: '조직 (' + o.login + ')' })))
-        .map(o => '<option value="' + aiwEsc(o.v) + '">' + aiwEsc(o.label) + '</option>').join('');
-      const useOwner = (wantedOwner && orgs.some(o => o.login === wantedOwner)) ? wantedOwner : '';
-      ownerSel.value = useOwner;
-      const wantedRepo = window._aiwPreselectRepo || currentRepo || '';
-      window._aiwPreselectOwner = null;
-      window._aiwPreselectRepo = null;
-      await aiwLoadReposForOwner(useOwner || me.login, wantedRepo);
-    } catch (e) {
-      ownerSel.innerHTML = '<option value="">' + aiwEsc(GITHUB_USER) + '</option>';
-      repoSel.innerHTML = '<option value="">불러오기 실패</option>';
-      const info = $('aiwPackInfo');
-      if (info) info.innerHTML = '<span style="color:#dc2626">❌ ' + aiwEsc(e.message) + '</span>';
-    }
-  }
-  async function aiwLoadReposForOwner(owner, preselect){
-    const repoSel = $('aiwRepoSel');
-    if (!repoSel) return;
-    repoSel.innerHTML = '<option value="">⏳…</option>';
-    const me = (window._aiwMeCache && window._aiwMeCache.login) || GITHUB_USER;
-    let repos = [];
-    if (!owner || owner === me) {
-      const list = await bpApi('/user/repos?per_page=100&sort=updated&affiliation=owner,collaborator,organization_member');
-      repos = (Array.isArray(list) ? list : []).filter(r => !owner || (r.owner && r.owner.login === owner));
-    } else {
-      const list = await bpApi('/orgs/' + owner + '/repos?per_page=100&sort=updated');
-      repos = Array.isArray(list) ? list : [];
-    }
-    if (!repos.length) {
-      repoSel.innerHTML = '<option value="">레포가 없습니다</option>';
-      const box = $('aiwFileState');
-      if (box) box.innerHTML = '이 소유자에는 아직 레포가 없어요. [✨ AI 프로젝트 자동 설계소]로 먼저 만들어 주세요.';
-      return;
-    }
-    repoSel.innerHTML = repos.map(r => '<option value="' + aiwEsc(r.name) + '">' + aiwEsc(r.name) + (r.private ? ' 🔒' : '') + '</option>').join('');
-    repoSel.value = repos.some(r => r.name === preselect) ? preselect : repos[0].name;
-    aiwScanTarget();
-  }
-  window.aiwOnOwnerChange = async function(){
-    const ownerSel = $('aiwOwnerSel');
-    if (!ownerSel) return;
-    const me = (window._aiwMeCache && window._aiwMeCache.login) || GITHUB_USER;
-    try { await aiwLoadReposForOwner(ownerSel.value || me, currentRepo); }
-    catch (e) {
-      const box = $('aiwFileState');
-      if (box) box.innerHTML = '<span style="color:#dc2626">❌ ' + aiwEsc(e.message) + '</span>';
-    }
-  };
-  window.aiwLoadTargets = function(force){ return aiwLoadTargetsInner(!!force); };
-  window.aiwRefreshPack = async function(){
-    const box = $('aiwFileState');
-    if (box) box.innerHTML = '⏳ 팩을 새로 받는 중…';
-    try {
-      const pack = await aiwLoadPack(true);
-      log('📦 AI 워커 팩 새로 받음: ' + aiwPackSourceLabel(pack.source) + ' (' + pack.files.length + '개 파일)', 'ok');
-      showToast('📦 워커 팩 새로고침 완료 (' + aiwPackSourceLabel(pack.source) + ')', 'ok');
-    } catch (e) {
-      showToast('팩 새로고침 실패: ' + e.message, 'err');
-    }
-    aiwScanTarget();
+  /* 검증용 순수 함수: libsodium sealed box → 표준 Base64(ORIGINAL, 패딩 포함) */
+  window.aiwSealSecret = function(secretText, publicKeyB64){
+    const libsodium = (window.sodium && window.sodium.crypto_box_seal) ? window.sodium : window.libsodium;
+    if (!libsodium || !libsodium.crypto_box_seal) throw new Error('libsodium이 아직 로드되지 않았어요 — loadLibsodium()을 먼저 호출하세요');
+    const pk = libsodium.from_base64(publicKeyB64, libsodium.base64_variants.ORIGINAL);
+    const sealed = libsodium.crypto_box_seal(libsodium.from_string(secretText), pk);
+    return libsodium.to_base64(sealed, libsodium.base64_variants.ORIGINAL);
   };
 
-  window.aiwScanTarget = async function(){
-    const box = $('aiwFileState');
-    if (!box) return;
-    const repoSel = $('aiwRepoSel');
-    const ownerSel = $('aiwOwnerSel');
-    const repo = (repoSel && repoSel.value) || '';
-    const me = (window._aiwMeCache && window._aiwMeCache.login) || GITHUB_USER;
-    const owner = (ownerSel && ownerSel.value) || me;
-    const info = $('aiwPackInfo');
-    if (!repo) { box.innerHTML = ''; return; }
-    box.innerHTML = '⏳ 레포 상태 확인 중…';
+  window.aiwPushAnthropicSecret = async function(owner, repo, keyText){
+    const key = (keyText || getKey('anthropic_api_key') || '').trim();
+    if (!key) return { ok: false, reason: 'no_key' };
     try {
-      const scan = await aiwScanRepo(owner, repo);
-      const n = { new: 0, same: 0, diff: 0, error: 0 };
-      scan.rows.forEach(r => { n[r.state] = (n[r.state] || 0) + 1; });
-      if (info) {
-        info.innerHTML = '📦 워커 팩 ' + AIW_PACK_FILES.length + '개 파일 · 소스 <b>' + aiwEsc(aiwPackSourceLabel(scan.source)) + '</b> · 브랜치 <b>' + aiwEsc(scan.branch) + '</b> · 대상 <b>' + aiwEsc(scan.owner + '/' + scan.repo) + '</b>'
-          + ' <span onclick="aiwRefreshPack()" style="cursor:pointer;text-decoration:underline;color:#0369a1;">팩 새로고침</span>';
-      }
-      const mark = { new: '🆕 신규', same: '✅ 동일', diff: '⚠️ 내용 다름', error: '❌ 확인 실패' };
-      box.innerHTML = '<div style="margin-bottom:3px;font-weight:800;">신규 ' + n.new + ' · 동일 ' + n.same + ' · 다름 ' + n.diff + ' · 확인 실패 ' + n.error + '</div>'
-        + scan.rows.map(r => '<div style="display:flex;gap:5px;align-items:baseline;font-size:10px;opacity:' + (r.state === 'same' ? '.55' : '.9') + ';line-height:1.5;">'
-          + '<span style="flex:0 0 auto;">' + mark[r.state] + '</span><span style="font-family:monospace;word-break:break-all;">' + aiwEsc(r.path) + '</span></div>'
-          + (r.error ? '<div style="font-size:9.5px;color:#dc2626;margin-left:44px;">' + aiwEsc(r.error) + '</div>' : '')).join('')
-        + '<div style="font-size:10px;opacity:.6;margin-top:4px;">⚠️ 다름 = 레포에 이미 다른 내용이 있음. 기본은 <b>기존 파일 유지</b>이고, 덮어쓰려면 아래 체크박스를 켜세요.</div>';
-      aiwRenderLinks(owner, repo, scan.branch);
-      aiwCheckSecrets(owner, repo);
+      await loadLibsodium();
     } catch (e) {
-      box.innerHTML = '<span style="color:#dc2626">❌ ' + aiwEsc(e.message) + '</span>';
+      return { ok: false, reason: 'cdn', message: '암호화 라이브러리(libsodium)를 불러오지 못했어요 — 네트워크 확인' };
+    }
+    try {
+      const pub = await bpApi('/repos/' + owner + '/' + repo + '/actions/secrets/public-key');
+      const enc = aiwSealSecret(key, pub.key);
+      await bpApi('/repos/' + owner + '/' + repo + '/actions/secrets/ANTHROPIC_API_KEY', { method: 'PUT', body: { encrypted_value: enc, key_id: pub.key_id } });
+      return { ok: true, key_id: pub.key_id };
+    } catch (e) {
+      const status = (e && e.status) || null;
+      let message = (e && e.message) || 'Secret 등록 실패';
+      if (status === 401) message = '토큰이 만료되었거나 잘못되었습니다 (401) — 설정 탭에서 GitHub PAT를 다시 저장해 주세요';
+      else if (status === 403 || status === 404) message = '토큰 권한 부족 — classic PAT은 repo(+workflow), fine-grained는 Secrets: Read and write 필요';
+      else if (status === 422) message = '암호화 형식이 거부됨(422) — libsodium sealed box/Base64 확인';
+      return { ok: false, reason: 'http', status: status, message: message };
     }
   };
 
-  window.aiwInstall = async function(){
-    const btn = $('aiwInstallBtn');
-    const box = $('aiwResultBox');
-    const ownerSel = $('aiwOwnerSel'), repoSel = $('aiwRepoSel');
-    const me = (window._aiwMeCache && window._aiwMeCache.login) || GITHUB_USER;
-    const owner = (ownerSel && ownerSel.value) || me;
-    const repo = (repoSel && repoSel.value) || '';
-    const overwrite = !!($('aiwOverwriteChk') && $('aiwOverwriteChk').checked);
-    if (!repo) return showToast('설치할 레포를 먼저 고르세요', 'err');
+  window.aiwQuickInstallCurrent = async function(){
+    const repo = (currentRepo || '').trim();
+    const box = $('aiwQuickStatus');
+    if (!repo) return showToast('먼저 레포를 선택하세요', 'err');
     if (!getGitHubPat()) return showToast('PAT 필요 - 설정 탭에서 입력', 'err');
-    if (btn) { btn.disabled = true; btn.textContent = '⏳ 설치 중… (파일 7개)'; }
-    if (box) box.innerHTML = '⏳ 시작…';
-    const lines = [];
-    const render = () => { if (box) box.innerHTML = lines.join(''); };
-    log('🤖 AI 워커 설치 시작: ' + owner + '/' + repo + (overwrite ? ' (덮어쓰기)' : ' (기존 파일 유지)'), 'info');
+    const owner = getActiveRepoOwner(repo);
+    if (!confirm(owner + '/' + repo + ' 레포에 AI 워커 팩 7개를 설치할까요?\n(이미 있는 파일은 유지합니다)')) return;
+    if (box) box.innerHTML = '⏳ 설치 중…';
+    log('🤖 AI 워커 설치 시작: ' + owner + '/' + repo + ' (기존 파일 유지)', 'info');
+    const linksHtml = '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:5px;">'
+      + '<a href="https://github.com/' + aiwEsc(owner) + '/' + aiwEsc(repo) + '/settings/secrets/actions" target="_blank" rel="noopener" style="color:#0369a1;font-weight:800;">🔑 레포 Secrets 열기</a>'
+      + '<a href="https://github.com/apps/claude/installations/new" target="_blank" rel="noopener" style="color:#0369a1;font-weight:800;">🤖 Claude GitHub App</a></div>';
     try {
       const res = await installAiWorkerPack({
-        owner: owner, repo: repo, overwrite: overwrite,
+        owner: owner, repo: repo, overwrite: false,
         onProgress: function(p){
-          if (p.phase === 'pack') { lines.push('<div style="opacity:.7;font-size:10px;">📦 팩 소스: ' + aiwEsc(aiwPackSourceLabel(p.source)) + '</div>'); render(); }
-          else if (p.phase === 'start') { lines.push('<div style="opacity:.7;font-size:10px;">⏳ ' + aiwEsc(p.path) + '</div>'); render(); }
-          else if (p.phase === 'done') {
-            const icon = p.status === 'installed' ? '✨' : p.status === 'updated' ? '🔧' : p.status === 'same' ? '✅' : p.status === 'kept' ? '⏭️' : '❌';
-            const tail = p.status === 'kept' ? ' (기존 파일 유지)' : p.status === 'same' ? ' (이미 같음)' : p.error ? (' — ' + p.error) : '';
-            lines[lines.length - 1] = '<div style="font-size:10px;line-height:1.5;">' + icon + ' <span style="font-family:monospace;">' + aiwEsc(p.path) + '</span>' + aiwEsc(tail) + '</div>';
-            render();
-          }
+          if (p.phase === 'pack') log('📦 팩 소스: ' + aiwPackSourceLabel(p.source), 'info');
+          else if (p.phase === 'done') log((p.status === 'failed' ? '❌ ' : '✅ ') + p.path + ' (' + p.status + ')', p.status === 'failed' ? 'warn' : 'info');
         }
       });
       const summary = [];
@@ -8851,101 +8709,43 @@ ${contextConstraint}`;
       if (res.same.length) summary.push('✅ 같음 ' + res.same.length);
       if (res.kept.length) summary.push('⏭️ 유지 ' + res.kept.length);
       if (res.failed.length) summary.push('❌ 실패 ' + res.failed.length);
-      lines.push('<div style="margin-top:5px;font-weight:900;font-size:11px;">' + (res.failed.length && !res.installed.length && !res.updated.length ? '⚠️' : '🎉') + ' ' + aiwEsc(summary.join(' · ')) + ' <span style="opacity:.6;font-weight:600;">(' + aiwEsc(res.branch) + ' 브랜치)</span></div>');
-      if (res.missingWorkflowScope) {
-        lines.push('<div style="margin-top:5px;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:7px;font-size:10px;line-height:1.5;">⚠️ <b>workflow 권한이 없어 워크플로 2개를 못 올렸어요.</b> 스크립트는 설치됐습니다. '
-          + '<a href="https://github.com/settings/tokens/new?scopes=repo,workflow,read:org&description=builder-a4u-ai-worker" target="_blank" rel="noopener" style="font-weight:800;color:#0369a1;">🔑 workflow 포함 PAT 재발급</a> 후 [🔄 다시 확인] → 설치를 한 번 더 누르면 됩니다.</div>');
+      let secretLine = '';
+      try {
+        const sec = await aiwPushAnthropicSecret(owner, repo);
+        if (sec.ok) { secretLine = '🔐 ANTHROPIC_API_KEY Secret 자동 등록 완료'; log(secretLine, 'ok'); }
+        else if (sec.reason === 'no_key') { secretLine = '🔐 저장된 Anthropic 키가 없어 Secret 주입은 건너뜀 (설정에서 저장하면 다음 레포부터 자동)'; log(secretLine, 'info'); }
+        else { secretLine = '⚠️ Secret 주입 실패: ' + (sec.message || sec.reason); log(secretLine, 'warn'); }
+      } catch (se) {
+        secretLine = '⚠️ Secret 주입 실패: ' + se.message;
+        log(secretLine, 'warn');
       }
-      if (res.kept.length) lines.push('<div style="margin-top:4px;font-size:10px;opacity:.7;">기존 파일이 달라서 건너뛴 파일: ' + aiwEsc(res.kept.join(', ')) + '<br>덮어쓰려면 체크박스를 켜고 다시 실행하세요.</div>');
-      render();
-      if (res.installed.length || res.updated.length) {
-        showToast('🤖 AI 워커 설치 완료: ' + (res.installed.length + res.updated.length) + '개 파일', 'ok');
-        log('🤖 AI 워커 설치 완료: ' + owner + '/' + repo + ' → ' + summary.join(' · '), 'ok');
-      } else if (res.failed.length) {
-        showToast('AI 워커 설치 실패: ' + (res.failed[0] ? res.failed[0].error : '알 수 없는 오류'), 'err');
-      } else {
-        showToast('이미 최신 상태예요 (변경 없음)', 'info');
-      }
-      aiwRenderLinks(owner, repo, res.branch);
-      aiwCheckSecrets(owner, repo);
-      aiwScanTarget();
+      log('🤖 AI 워커 설치 완료: ' + owner + '/' + repo + ' → ' + summary.join(' · '), res.failed.length ? 'warn' : 'ok');
+      const workflowWarnHtml = res.missingWorkflowScope
+        ? '<div style="margin-top:5px;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:7px;font-size:10px;line-height:1.5;">⚠️ workflow 권한이 없어 워크플로 2개는 못 올렸어요. 스크립트 설치는 됐고 워크플로만 빠졌습니다.<br>PAT에 workflow 스코프를 넣어 재발급한 뒤 다시 실행하세요. '
+          + '<a href="https://github.com/settings/tokens/new?scopes=repo,workflow,read:org&description=builder-a4u-ai-worker" target="_blank" rel="noopener" style="font-weight:800;color:#0369a1;">🔑 workflow 포함 PAT 재발급</a></div>'
+        : '';
+      if (box) box.innerHTML = '<div style="font-weight:800;">' + aiwEsc(summary.join(' · ') || '변경 없음') + '</div>'
+        + workflowWarnHtml
+        + '<div>' + aiwEsc(secretLine) + '</div>' + linksHtml;
+      showToast('🤖 AI 워커 설치 완료', 'ok');
     } catch (e) {
-      if (box) box.innerHTML = lines.join('') + '<div style="color:#dc2626;font-size:10.5px;margin-top:4px;">❌ ' + aiwEsc(e.message) + '</div>';
-      showToast('설치 실패: ' + e.message, 'err');
       log('❌ AI 워커 설치 실패: ' + e.message, 'err');
-    } finally {
-      if (btn) { btn.disabled = false; btn.textContent = '🚀 AI 워커 설치 실행'; }
+      if (box) box.innerHTML = '<div style="color:#dc2626;">❌ ' + aiwEsc(e.message) + '</div>' + linksHtml;
+      showToast('설치 실패: ' + e.message, 'err');
     }
   };
 
-  /* ── Secrets 상태 + 바로가기 링크 ─────────────────────────────────────── */
-  window.aiwCheckSecrets = async function(ownerArg, repoArg){
-    const box = $('aiwSecretsBox');
-    if (!box) return;
-    const me = (window._aiwMeCache && window._aiwMeCache.login) || GITHUB_USER;
-    const owner = ownerArg || (($('aiwOwnerSel') || {}).value) || me;
-    const repo = repoArg || (($('aiwRepoSel') || {}).value) || '';
-    if (!repo) { box.textContent = '레포를 고르면 Secrets 상태를 확인합니다.'; return; }
-    box.innerHTML = '⏳ Secrets 확인 중…';
+  /* 옛 마법사 진입점 호환 스텁: 설정 탭 AI 워커 섹션으로 안내 */
+  window.openAiWorkerWizard = function(){
+    try { if (typeof switchTab === 'function') switchTab('settings'); } catch (e) {}
+    try { refreshAnthropicKeyUI(); } catch (e) {}
     try {
-      const data = await bpApi('/repos/' + owner + '/' + repo + '/actions/secrets?per_page=100');
-      const have = {};
-      ((data && data.secrets) || []).forEach(s => { have[s.name] = true; });
-      const rows = AIW_SECRET_WANT.map(s => (have[s.name] ? '✅' : '⚪') + ' <b>' + aiwEsc(s.name) + '</b> <span style="opacity:.6">(' + aiwEsc(s.why) + ')</span>');
-      box.innerHTML = rows.join('<br>')
-        + '<div style="margin-top:4px;font-size:10px;opacity:.7;line-height:1.5;">⚪는 아직 없는 키입니다. 키가 하나도 없어도 @worker는 마지막 단계(Pollinations·키 불필요)로 답합니다. @claude는 ANTHROPIC_API_KEY + Claude GitHub App이 있어야 실행됩니다.</div>';
-    } catch (e) {
-      const hint = (e.status === 403 || e.status === 404)
-        ? '토큰에 Secrets 읽기 권한이 없어 목록을 못 읽었어요. 아래 [레포 Secrets] 링크에서 직접 확인해 주세요.'
-        : ('Secrets 목록을 못 읽었어요: ' + e.message);
-      box.innerHTML = '<span style="opacity:.85">ℹ️ ' + aiwEsc(hint) + '</span>';
-    }
+      const sec = $('settingsAiWorkerSection');
+      if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (e) {}
+    showToast('설정 탭의 AI 워커 섹션에서 관리해요', 'info');
   };
-  function aiwRenderLinks(ownerArg, repoArg, branch){
-    const box = $('aiwLinksBox');
-    if (!box) return;
-    const me = (window._aiwMeCache && window._aiwMeCache.login) || GITHUB_USER;
-    const owner = ownerArg || (($('aiwOwnerSel') || {}).value) || me;
-    const repo = repoArg || (($('aiwRepoSel') || {}).value) || currentRepo || '';
-    const items = [];
-    if (repo) {
-      items.push({ href: 'https://github.com/' + owner + '/' + repo + '/settings/secrets/actions', label: '🔑 레포 Secrets 열기', note: 'ANTHROPIC_API_KEY · GEMINI · GROQ · OPENROUTER (New repository secret)' });
-      items.push({ href: 'https://github.com/' + owner + '/' + repo + '/issues/new?title=' + encodeURIComponent('@worker 첫 테스트') + '&body=' + encodeURIComponent('@worker 이 레포 구조를 3줄로 요약해줘.'), label: '🧪 @worker 테스트 이슈 열기', note: '이슈를 만들면 무료 워커가 답변 댓글을 답니다 (키 없이도 동작)' });
-      items.push({ href: 'https://github.com/' + owner + '/' + repo + '/issues/new?title=' + encodeURIComponent('@worker-pr 첫 테스트') + '&body=' + encodeURIComponent('@worker-pr README 맨 아래에 "AI 워커 연결됨" 한 줄을 추가해줘.'), label: '🛠️ @worker-pr 테스트 이슈 열기', note: '무료 AI가 브랜치·PR까지 만듭니다. 병합은 직접 승인' });
-      items.push({ href: 'https://github.com/' + owner + '/' + repo + '/issues/new?title=' + encodeURIComponent('@claude 첫 테스트') + '&body=' + encodeURIComponent('@claude 이 레포에서 고칠 점 3가지를 제안해줘.'), label: '💳 @claude 테스트 이슈 열기', note: 'ANTHROPIC_API_KEY + Claude App 필요 (종량제)' });
-    }
-    if (owner !== me) {
-      items.push({ href: 'https://github.com/organizations/' + owner + '/settings/secrets/actions', label: '🏢 조직 공용 Secrets', note: '조직 레포 여러 개에 같은 키를 쓸 때' });
-    }
-    items.push({ href: 'https://github.com/apps/claude/installations/new', label: '🤖 Claude GitHub App 설치', note: '@claude 실행에 필요 (레포 선택 후 설치)' });
-    items.push({ href: 'https://console.anthropic.com/settings/keys', label: '💳 Anthropic API 키 만들기', note: '종량제 — 무료 워커만 쓸 거면 필요 없음' });
-    box.innerHTML = items.map(it => '<a href="' + aiwEsc(it.href) + '" target="_blank" rel="noopener" style="display:block;text-decoration:none;border:1px solid var(--line);border-radius:9px;padding:6px 8px;background:var(--card);">'
-      + '<div style="font-size:11px;font-weight:800;color:#0369a1;">' + aiwEsc(it.label) + '</div>'
-      + '<div style="font-size:9.5px;opacity:.65;line-height:1.4;">' + aiwEsc(it.note) + '</div></a>').join('');
-  }
-
-  /* ── 마법사 열기/닫기 ─────────────────────────────────────────────────── */
-  window.openAiWorkerWizard = function(repoName, ownerName){
-    const m = $('aiWorkerWizardModal');
-    if (!m) return;
-    if (repoName) window._aiwPreselectRepo = repoName;
-    if (ownerName) window._aiwPreselectOwner = ownerName;
-    const resultBox = $('aiwResultBox');
-    if (resultBox) resultBox.innerHTML = '';
-    m.style.display = 'flex';
-    try { document.body.classList.add('modal-open'); document.body.style.top = '-' + window.scrollY + 'px'; } catch (e) {}
-    aiwCheckScopes();
-    aiwLoadTargets(true);
-    aiwRenderLinks(getActiveRepoOwner(), currentRepo || '');
-    log('🤖 AI 워커 세팅 마법사 열기', 'info');
-  };
-  window.closeAiWorkerWizard = function(){
-    const m = $('aiWorkerWizardModal');
-    if (m) m.style.display = 'none';
-    let top = '';
-    try { top = document.body.style.top; document.body.classList.remove('modal-open'); document.body.style.top = ''; } catch (e) {}
-    if (top) { try { window.scrollTo(0, parseInt(top || '0') * -1); } catch (e) {} }
-  };
+  window.closeAiWorkerWizard = function(){};
 
   window.setupPWA = async function(presetRepoName = null, presetIconOptions = null, isNewProject = false, ownerOverride = null) {
     // v9.6.0: 조직(org) 레포에도 배포할 수 있게 소유자만 갈아 끼운다. 나머지 흐름은 그대로.
@@ -9378,9 +9178,8 @@ if ('serviceWorker' in navigator) {
       // v9.6.0: 개인/조직 선택 + 기본 무료 AI 워커 자동 포함
       const ownerSelEl = $('aiRepoOwnerSelect');
       const targetOwner = (ownerSelEl && ownerSelEl.value) ? String(ownerSelEl.value).trim() : '';
-      const includeWorker = !$('aiWorkerIncludeChk') || $('aiWorkerIncludeChk').checked;
       const ownerLabel = targetOwner || GITHUB_USER;
-      log(`🚀 AI 프로젝트 생성: ${ownerLabel}/${repoName} / 아이콘 ${iconOpts.emoji} ${iconOpts.color}${includeWorker ? ' / 워커 포함' : ''}`, 'info');
+      log(`🚀 AI 프로젝트 생성: ${ownerLabel}/${repoName} / 아이콘 ${iconOpts.emoji} ${iconOpts.color} / 워커 포함`, 'info');
       $('aiRepoModal').style.display = 'none';
       try {
           showToast(`🚀 ${repoName} 생성 중...`, 'info');
@@ -9396,19 +9195,25 @@ if ('serviceWorker' in navigator) {
             throw new Error(`레포 생성 실패: ${err.slice(0,200)}`);
           }
           log(`✅ 레포 생성 성공: ${ownerLabel}/${repoName}`, 'ok');
-          // v9.6.0: 체크되어 있으면 무료 AI 워커 + @claude 템플릿을 레포 생성 직후 커밋
-          if (includeWorker) {
-            try {
-              showToast('🤖 AI 워커 템플릿 설치 중...', 'info');
-              const wres = await installAiWorkerPack({ owner: ownerLabel, repo: repoName, overwrite: false });
-              const wOk = wres.installed.length + wres.updated.length;
-              log(`🤖 AI 워커: 신규 ${wres.installed.length} · 업데이트 ${wres.updated.length} · 실패 ${wres.failed.length}${wres.missingWorkflowScope ? ' (workflow 권한 필요)' : ''}`, wres.failed.length ? 'warn' : 'ok');
-              if (wOk) showToast(`🤖 무료 AI 워커 ${wOk}개 파일 설치 완료`, 'ok');
-              if (wres.failed.length) showToast('⚠️ AI 워커 일부 실패: ' + wres.failed.map(f => f.path.split('/').pop()).join(', '), 'warn');
-            } catch (we) {
-              log(`⚠️ AI 워커 템플릿 설치 실패: ${we.message}`, 'warn');
-              showToast('레포는 만들어졌지만 AI 워커 설치 실패: ' + we.message, 'err');
-            }
+          // v9.6.7: 체크박스 없이 무조건 무료 AI 워커 팩 7개 설치 + Anthropic Secret 자동 주입
+          try {
+            showToast('🤖 AI 워커 템플릿 설치 중...', 'info');
+            const wres = await installAiWorkerPack({ owner: ownerLabel, repo: repoName, overwrite: false });
+            const wOk = wres.installed.length + wres.updated.length;
+            log(`🤖 AI 워커: 신규 ${wres.installed.length} · 업데이트 ${wres.updated.length} · 실패 ${wres.failed.length}${wres.missingWorkflowScope ? ' (workflow 권한 필요)' : ''}`, wres.failed.length ? 'warn' : 'ok');
+            if (wOk) showToast(`🤖 무료 AI 워커 ${wOk}개 파일 설치 완료`, 'ok');
+            if (wres.failed.length) showToast('⚠️ AI 워커 일부 실패: ' + wres.failed.map(f => f.path.split('/').pop()).join(', '), 'warn');
+          } catch (we) {
+            log(`⚠️ AI 워커 템플릿 설치 실패: ${we.message}`, 'warn');
+            showToast('레포는 만들어졌지만 AI 워커 설치 실패: ' + we.message, 'err');
+          }
+          try {
+            const sec = await aiwPushAnthropicSecret(ownerLabel, repoName);
+            if (sec.ok) log('🔐 ANTHROPIC_API_KEY Secret 자동 등록 완료', 'ok');
+            else if (sec.reason === 'no_key') log('🔐 저장된 Anthropic 키가 없어 Secret 주입은 건너뜀 (설정에서 저장하면 다음 레포부터 자동)', 'info');
+            else log('⚠️ ANTHROPIC_API_KEY Secret 주입 실패: ' + (sec.message || sec.reason), 'warn');
+          } catch (se) {
+            log('⚠️ ANTHROPIC_API_KEY Secret 주입 실패: ' + se.message, 'warn');
           }
           // v9.0.50 FIX: 아이콘 옵션 전달 (기존 버그: 전달 안 함)
           await setupPWA(repoName, iconOpts, true, targetOwner || null);
@@ -9725,6 +9530,13 @@ if ('serviceWorker' in navigator) {
         if ($('geminiApiKeyInput')) $('geminiApiKeyInput').value = value;
         applied.push('Gemini API Key');
         count++;
+      } else if (['ANTHROPIC_API_KEY', 'ANTHROPIC_KEY'].includes(key)) {
+        if (value.startsWith('sk-ant-')) {
+          setKey('anthropic_api_key', value);
+          applied.push('Anthropic API Key');
+          count++;
+          try { refreshAnthropicKeyUI(); } catch(e) {}
+        }
       }
     }
     if (count > 0) {
@@ -9738,11 +9550,12 @@ if ('serviceWorker' in navigator) {
   }
 
   function exportKeysJson() {
-    if (!confirm('키 JSON에는 PAT, Gemini 키가 그대로 들어있어. 카톡, 시트에 올리지 말고 폰에만 보관해. 그래도 내보낼까?')) return;
+    if (!confirm('키 JSON에는 PAT, Gemini 키가 그대로 들어있어. Anthropic 키도 함께 들어갑니다. 카톡, 시트에 올리지 말고 폰에만 보관해. 그래도 내보낼까?')) return;
     const data = {
       github_pat: getKey('github_pat') || '',
       google_client_id: getKey('google_client_id') || '',
       gemini_api_key: getKey('gemini_api_key') || '',
+      anthropic_api_key: getKey('anthropic_api_key') || '',
       exported_at: new Date().toISOString(),
       version: 'v8.9.64'
     };
@@ -9786,6 +9599,8 @@ if ('serviceWorker' in navigator) {
         if (data.GITHUB_PAT) { setKey('github_pat', data.GITHUB_PAT); if ($('githubPatInput')) $('githubPatInput').value = data.GITHUB_PAT; count++; }
         if (data.GOOGLE_CLIENT_ID) { setKey('google_client_id', data.GOOGLE_CLIENT_ID); if ($('googleClientIdInput')) $('googleClientIdInput').value = data.GOOGLE_CLIENT_ID; count++; }
         if (data.GEMINI_API_KEY) { setKey('gemini_api_key', data.GEMINI_API_KEY); if ($('geminiApiKeyInput')) $('geminiApiKeyInput').value = data.GEMINI_API_KEY; count++; }
+        const anthropicKey = data.anthropic_api_key || data.ANTHROPIC_API_KEY;
+        if (anthropicKey) { setKey('anthropic_api_key', String(anthropicKey).trim()); count++; try { refreshAnthropicKeyUI(); } catch(err) {} }
 
         if (count > 0) {
           try { loadRepos(); detectGithubUser(); initGis(); } catch(err) {}
@@ -9812,6 +9627,7 @@ if ('serviceWorker' in navigator) {
     $('googleClientIdInput')?.addEventListener('input', e => { setKey('google_client_id', e.target.value.trim()); initGis(); });
     $('githubPatInput')?.addEventListener('input', e => { setKey('github_pat', e.target.value.trim()); loadRepos(); detectGithubUser(); });
     $('geminiApiKeyInput')?.addEventListener('input', e => setKey('gemini_api_key', e.target.value.trim()));
+    try { if (typeof refreshAnthropicKeyUI === 'function') refreshAnthropicKeyUI(); } catch(e) {}
     
     let savedModelRaw = localStorage.getItem('builder_gemini_model') || '';
     if (savedModelRaw.includes('1.5') || savedModelRaw.includes('2.0-flash-lite-001') || savedModelRaw.includes('2.0-flash-001') || savedModelRaw.includes('3.1-')) {
@@ -10175,9 +9991,9 @@ function setupEventListeners() {
   function getKey(base){ try{ var emKey=keyFor(base); var v=localStorage.getItem(emKey); if(v) return v; var old=localStorage.getItem(base); if(old){ try{ if(getGateEmailForKeys()) localStorage.setItem(emKey, old); }catch(e){} return old; } if(base==='gemini_api_key'){ var alt=getKey('gemini_api_key'); if(alt){ try{ if(getGateEmailForKeys()) localStorage.setItem(emKey, alt); }catch(e){} return alt; } } return ''; }catch(e){ return ''; } }
   function setKey(base,val){ try{ var emKey=keyFor(base); if(getGateEmailForKeys()){ localStorage.setItem(emKey, val||''); try{ if(localStorage.getItem(base)) localStorage.removeItem(base); }catch(e){} } else { localStorage.setItem(base, val||''); } }catch(e){} }
   function removeKey(base){ try{ var emKey=keyFor(base); localStorage.removeItem(emKey); }catch(e){} }
-  function migrateKeysToEmail(){ try{ var em=getGateEmailForKeys(); if(!em) return; ['gemini_api_key','github_pat','google_client_id','google_access_token','google_token_expiry'].forEach(function(k){ var emKey=k+'__'+em; if(!localStorage.getItem(emKey)){ var old=localStorage.getItem(k); if(old) localStorage.setItem(emKey, old); } if(k==='gemini_api_key' && !localStorage.getItem(emKey)){ var alt=getKey('gemini_api_key'); if(alt) localStorage.setItem(emKey, alt); } }); ['gemini_api_key','github_pat','google_client_id','google_access_token','google_token_expiry'].forEach(function(k){ try{ if(localStorage.getItem(k)) localStorage.removeItem(k); }catch(e){} }); try{ if(getKey('gemini_api_key')) localStorage.removeItem('GEMINI_API_KEY'); }catch(e){} }catch(e){} }
-  function refreshKeyInputsForEmail(){ try{ var map={google_client_id:'googleClientIdInput', github_pat:'githubPatInput', gemini_api_key:'geminiApiKeyInput'}; Object.keys(map).forEach(function(k){ var el=$(map[k]); if(el){ var v=getKey(k); el.value=v||''; } }); }catch(e){} }
-  function clearKeyInputs(){ try{ ['googleClientIdInput','githubPatInput','geminiApiKeyInput'].forEach(function(id){ var el=$(id); if(el) el.value=''; }); }catch(e){} }
+  function migrateKeysToEmail(){ try{ var em=getGateEmailForKeys(); if(!em) return; ['gemini_api_key','github_pat','google_client_id','google_access_token','google_token_expiry','anthropic_api_key'].forEach(function(k){ var emKey=k+'__'+em; if(!localStorage.getItem(emKey)){ var old=localStorage.getItem(k); if(old) localStorage.setItem(emKey, old); } if(k==='gemini_api_key' && !localStorage.getItem(emKey)){ var alt=getKey('gemini_api_key'); if(alt) localStorage.setItem(emKey, alt); } }); ['gemini_api_key','github_pat','google_client_id','google_access_token','google_token_expiry','anthropic_api_key'].forEach(function(k){ try{ if(localStorage.getItem(k)) localStorage.removeItem(k); }catch(e){} }); try{ if(getKey('gemini_api_key')) localStorage.removeItem('GEMINI_API_KEY'); }catch(e){} }catch(e){} }
+  function refreshKeyInputsForEmail(){ try{ var map={google_client_id:'googleClientIdInput', github_pat:'githubPatInput', gemini_api_key:'geminiApiKeyInput'}; Object.keys(map).forEach(function(k){ var el=$(map[k]); if(el){ var v=getKey(k); el.value=v||''; } }); }catch(e){} try{ if(typeof refreshAnthropicKeyUI==='function') refreshAnthropicKeyUI(); }catch(e){} }
+  function clearKeyInputs(){ try{ ['googleClientIdInput','githubPatInput','geminiApiKeyInput','anthropicKeyInput'].forEach(function(id){ var el=$(id); if(el) el.value=''; }); }catch(e){} try{ if(typeof refreshAnthropicKeyUI==='function') refreshAnthropicKeyUI(); }catch(e){} }
   function getGateEmail(){ try{ return (localStorage.getItem('gate_email')||'').trim().toLowerCase(); }catch(e){ return ''; } }
   function getGateLoginAt(){ try{ var v=parseInt(localStorage.getItem('gate_login_at')||'0',10); return isNaN(v)?0:v; }catch(e){ return 0; } }
   function isGateSessionValid(){ var em=getGateEmail(); if(!em) return false; var at=getGateLoginAt(); if(!at) return false; return (Date.now()-at) < 3600000; }

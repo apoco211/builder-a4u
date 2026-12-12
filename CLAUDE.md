@@ -85,19 +85,35 @@
 
 ---
 
-## 7. AI 워커 팩 · 세팅 마법사 (v9.6.0)
+## 7. AI 워커 팩 · 설정 섹션 (v9.6.7)
 
-- 앱의 **🤖 AI 워커 세팅 마법사**는 `ai-worker-pack/.github/` 7개 파일을 읽어 사용자가 고른 레포에
-  `PUT /repos/{owner}/{repo}/contents/...` 로 커밋한다. **배포 원본은 `ai-worker-pack/` 폴더다.**
+- v9.6.7부터 **AI 워커 세팅 마법사 UI(헤더 알약·모달)는 없고**, 설정 탭의 작은 섹션
+  `settingsAiWorkerSection` 한 곳으로 통합됐다. 옛 `openAiWorkerWizard()`는 설정 탭의
+  이 섹션으로 스크롤하는 스텁이고, `closeAiWorkerWizard()`는 no-op이다.
+- 설정 섹션에서 Anthropic API 키를 한 번 저장해 두면(`anthropic_api_key`, 이메일별
+  localStorage, 쓰기 전용 입력 + `sk-ant-...뒤4자` 마스킹 표시), 새 레포를 만들 때마다
+  **체크박스 없이 무조건** `ai-worker-pack/.github/` 7개 파일을 커밋하고, 키가 있으면
+  GitHub Actions Secret `ANTHROPIC_API_KEY`까지 자동 등록한다. 지금 선택된 레포에는
+  설정 섹션의 `aiwQuickInstallCurrent()`로 같은 설치를 수동 실행할 수 있다.
+  **배포 원본은 `ai-worker-pack/` 폴더다.**
+- Secret 암호화는 libsodium CDN(jsDelivr `libsodium@0.7.15` 코어 + `libsodium-wrappers@0.7.15`
+  — `crypto_box_seal` JS API는 wrappers에 있다 — 실패 시 unpkg 1회 재시도)을 지연 로드해 `crypto_box_seal`로 봉인하고, 결과는 **표준 Base64
+  (`base64_variants.ORIGINAL`, 패딩 포함)** 로 보낸다. 직접 만든 base64나 URL-safe
+  변형은 금지. 검증용 순수 함수는 `window.aiwSealSecret(secretText, publicKeyB64)`,
+  주입 함수는 `window.aiwPushAnthropicSecret(owner, repo, keyText)`다. Secret 주입
+  실패가 레포 생성·워커 설치를 실패로 만들면 안 된다(각각 try/catch, 결과는 log 한 줄).
 - 이 저장소 자신이 쓰는 `.github/`(루트) 사본과 `ai-worker-pack/`이 갈라지면 사용자마다 다른 워커가 깔린다.
   워커 스크립트·워크플로를 고칠 때는 **두 곳을 함께** 맞춘다.
-- 마법사 읽기 순서: 폰 캐시(24h) → `raw.githubusercontent.com`(main) → GitHub Contents API → **index.html 내장 사본(gzip)**.
+- 팩 읽기 순서: 폰 캐시(24h) → `raw.githubusercontent.com`(main) → GitHub Contents API → **index.html 내장 사본(gzip)**.
 - 팩을 고치면 `python3 ai-worker-pack/embed_ai_worker_pack.py`로 내장 사본을 다시 굽는다(안 구우면 병합 전 미리보기에서 옛 팩이 나간다).
 - 새 레포 만들기 모달은 `GET /user/orgs`로 개인/조직을 고르고(`POST /user/repos` 또는 `POST /orgs/{org}/repos`),
-  체크되어 있으면 레포 생성 직후 워커 7개 파일을 자동 커밋한다.
+  레포 생성 직후 워커 7개 파일과 (키가 있으면) `ANTHROPIC_API_KEY` Secret을 자동으로 넣는다.
 - 조직(org) 레포는 **생성 + 워커 설치까지만** 앱에서 자동이다. 앱의 편집·배포 경로는 소유자 = 로그인을
   가정하므로, 조직 레포를 만들면 현재 레포로 물지 않고 github.com 링크만 남긴다.
-- 토큰은 여전히 폰 `localStorage`에만 둔다. 마법사도 PAT를 화면에 다시 쓰지 않고 `ghp_…`로 가려서 보여준다.
+- 토큰과 Anthropic 키는 폰 `localStorage`(이메일별 키)에만 둔다. 키 원문은 log·console·
+  innerHTML·URL에 넣지 않고, 드라이브로 보내지 않는다. PAT도 화면에 다시 쓰지 않고
+  `ghp_…`로 가려서 보여준다. Claude GitHub App은 최초 1회 설치 때 'All repositories'를
+  고르면 새 레포마다 권한을 다시 켤 필요가 없다.
 
 ---
 
