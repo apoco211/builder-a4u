@@ -1,7 +1,7 @@
 # 🤖 AI 워커 팩 (ai-worker-pack)
 
 `builder-a4u`의 **🤖 AI 워커 세팅 마법사**가 이 폴더를 원본으로 읽어, 사용자가 고른 레포에
-`.github/` 파일 6개를 그대로 커밋합니다. 어느 레포에 붙여도 그 레포 기준으로 동작하도록
+`.github/` 파일 7개를 그대로 커밋합니다. 어느 레포에 붙여도 그 레포 기준으로 동작하도록
 저장소 이름·파일 구조를 코드에 박아 두지 않은 범용 세트입니다.
 
 ## 들어 있는 파일
@@ -14,6 +14,7 @@
 | `.github/scripts/worker_answer.py` | `@worker` 답변 워커 |
 | `.github/scripts/worker_pr.py` | `@worker-pr` 코드 수정 + 문법 검사(`node --check`, `ast.parse`) 후 PR |
 | `.github/scripts/.gitignore` | `__pycache__/`, `*.pyc` |
+| `.github/PULL_REQUEST_TEMPLATE.md` | PR 본문 템플릿 (처리 주체 `[AI:____]` 태그) |
 
 ## 규칙
 

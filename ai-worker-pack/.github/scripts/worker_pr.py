@@ -907,6 +907,8 @@ def main():
             f"- `{p}`: +{a} / -{d}" for a, d, p in (l.split("\t") for l in diffstat.splitlines() if l.count("\t") == 2)
         )
         check_summary = "\n".join(f"- {d}" for _, d in notes)
+        # 본문 맨 아래의 `Closes #N`은 GitHub이 PR 병합 때 그 이슈를 자동으로 닫게 하는 연결선이다.
+        # 모델이 본문을 어떻게 쓰든 빠지지 않도록, 모델 출력에 맡기지 않고 여기서 결정적으로 붙인다.
         pr_body = f"""## 🤖 무료 AI 자동 PR (worker-pr 모드)
 
 이슈 #{issue_no} 의 요청으로 **{used}** 가 코드를 고쳐 자동으로 만든 PR입니다.
@@ -933,7 +935,9 @@ def main():
 
 </details>
 
-🤖 이 PR은 사용자가 승인 버튼을 누를 때만 병합합니다. 문제가 있으면 이 브랜치를 지우면 됩니다."""
+🤖 이 PR은 사용자가 승인 버튼을 누를 때만 병합합니다. 문제가 있으면 이 브랜치를 지우면 됩니다.
+
+Closes #{issue_no}"""
         try:
             pr = gh_api(
                 "POST",
