@@ -174,3 +174,11 @@
   git push -u origin claude-작업명-20261208
   gh pr create --title "v9.5.0 ✨ 작업 요약" --body-file pr-body.md
   ```
+
+## 11. 모든 레포 · PR 화면 미리보기 · 배포 상태 (v9.7.0)
+
+- 개인+조직 레포 로딩: `bpFetchAllRepos()`가 `/user/repos?affiliation=owner,collaborator,organization_member`를 최대 3페이지 읽고, 발견한 조직마다 `/orgs/{org}/repos`를 try/catch로 추가한다(read:org 스코프가 없어도 공개 레포는 잡힘). `full_name` 중복 제거, 이름이 겹치면 개인 레포 우선(조직 쪽은 log warn 후 건너뜀). 드롭다운은 🏠 내 저장소 / 🏢 조직 저장소 optgroup, option value는 레포 이름 그대로(localStorage 키 호환).
+- 모든 레포 PR 모아보기: 🌐 카드의 `bpAllPrLoad()`는 온디맨드로만 동작하고, 캐시된 레포 목록 최대 40개를 동시 4개 제한으로 조회하며 90초 메모리 캐시(`window._allPrCache`)를 쓴다. 줄을 누르면 그 레포·PR로 이동한다.
+- PR 화면 미리보기: `bpPreviewPullPage()` + `bpInlineLocalAssets(html, baseDir, ref)` — 상대경로 CSS/JS는 인라인 치환, 이미지·poster는 raw.githubusercontent URL로 치환. 파일 8개·합계 3MB 상한, 실패 자산은 failed로 반환하고 전체를 실패시키지 않는다. 정규식 치환으로 원문 구조를 보존하며 DOMParser 전체 재직렬화는 금지(대용량 문서 손상 위험). 편집기 내용은 건드리지 않는다.
+- Pages 배포 상태: `bpPagesStatus()`는 404를 "Pages 없음"으로 조용히 처리하고, 병합 성공 후 `building`이면 10초 간격 최대 90초 폴링한다.
+- 토큰은 폰 localStorage에만 둔다. PAT를 URL·log·innerHTML·커밋에 남기지 않는다.

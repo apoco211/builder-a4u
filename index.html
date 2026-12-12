@@ -23,7 +23,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.6.7</title>
+  <title>Builder-a4u v9.7.0</title>
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -540,7 +540,7 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex flex-wrap justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.6.7</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.7.0</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit max-w-full min-w-0 overflow-hidden flex-wrap" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
@@ -792,6 +792,10 @@ window.__perfToggle = function(){
       <button id="bpPreviewBtn" class="btn btn-sm text-[10px] py-2" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe" onclick="bpPreviewBranch()" disabled>👁️ 브랜치 미리보기</button>
     </div>
     <div class="grid grid-cols-2 gap-1.5 mb-1.5">
+      <button id="bpPullPageBtn" class="btn btn-sm text-[10px] py-2" style="background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe" onclick="bpPreviewPullPage()" disabled>🖥️ PR 화면 미리보기</button>
+      <button id="bpNewTabBtn" class="btn btn-sm text-[10px] py-2" style="background:#fff7ed;color:#9a3412;border-color:#fed7aa" onclick="bpOpenPreviewInNewTab()" disabled>🔗 새 탭에서 크게 보기</button>
+    </div>
+    <div class="grid grid-cols-2 gap-1.5 mb-1.5">
       <button id="bpDeployBtn" class="btn btn-sm text-[10px] py-2" style="background:#fef3c7;color:#92400e;border-color:#fde68a" onclick="bpTestDeploy()" disabled>🧪 임시 테스트 배포</button>
       <button id="bpDiffBtn" class="btn btn-sm text-[10px] py-2" style="background:#f1f5f9;color:#334155;border-color:#cbd5e1" onclick="bpToggleDiff()" disabled>📄 Diff 보기</button>
     </div>
@@ -805,9 +809,19 @@ window.__perfToggle = function(){
       </div>
     </div>
     <button id="bpMergeBtn" class="btn btn-sm btn-emerald text-[11px] py-2 w-full font-extrabold" onclick="bpMergePR()" disabled>✅ 최종 승인(병합)</button>
+    <div id="bpPagesBox" class="text-[10px] mt-1.5 leading-relaxed"><button class="btn btn-sm text-[9.5px] py-0.5 px-2" onclick="bpPagesCheck()">🌐 배포 상태 확인</button></div>
 
     <div id="bpDiffBox" class="hidden mt-1.5 p-2 rounded-lg border bg-gray-50 dark:bg-gray-800/50 text-[10px]" style="border-color:var(--line)"></div>
     <div id="bpStatus" class="text-[9.5px] opacity-60 mt-1.5 leading-relaxed">※ 원본(main)은 그대로 유지됩니다. 미리보기로 확인한 뒤 최종 승인할 때만 main에 반영돼요.</div>
+  </div>
+
+  <!-- v9.7.0: 🌐 모든 레포 열린 PR 모아보기 (독립 카드) -->
+  <div class="card mb-3" style="border:1px solid var(--line)">
+    <div class="flex justify-between items-center gap-1.5">
+      <div class="text-[11px] font-bold">🌐 모든 레포 열린 PR</div>
+      <button class="btn btn-sm text-[9.5px] py-1 px-2 shrink-0" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe" onclick="bpAllPrLoad()">🔄 불러오기</button>
+    </div>
+    <div id="allPrBox" class="text-[10px] mt-1.5 leading-relaxed"><span class="opacity-60">개인·조직 모든 레포의 열린 PR을 한 화면에 모아 보여줘요. 줄을 누르면 그 레포·PR로 이동합니다.</span></div>
   </div>
 
   <!-- v9.6.4: 📜 업데이트 내역 (병합된 PR + 최근 커밋) — 독립 블록 -->
@@ -3570,7 +3584,7 @@ function closeArtifactCleanupModal(){
     const d = new Date();
     const stamp = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
     const lines = [];
-    var builderVer = 'v9.6.7';
+    var builderVer = 'v9.7.0';
     try { var verMatch = String(document.title || '').match(/Builder-a4u\s+(v\d+\.\d+\.\d+)/i); if (verMatch) builderVer = verMatch[1]; } catch (e) {}
     lines.push('> 마지막 업데이트: ' + stamp + ' (KST) · Builder-a4u ' + builderVer + ' · ' + getActiveRepoOwner() + '/' + currentRepo);
     lines.push('');
@@ -4948,6 +4962,35 @@ ${contextConstraint}`;
     }
   }
 
+  /* v9.7.0: 개인 + 조직(Org) 레포 전부 불러오기 */
+  async function bpFetchAllRepos() {
+    const pat = getGitHubPat();
+    const headers = { Authorization: 'Bearer ' + pat, Accept: 'application/vnd.github.v3+json' };
+    const byFull = new Map();
+    const addAll = (list) => { (Array.isArray(list) ? list : []).forEach(r => { if (r && r.full_name && !byFull.has(r.full_name)) byFull.set(r.full_name, r); }); };
+    let firstErr = null;
+    for (let page = 1; page <= 3; page++) {
+      try {
+        const res = await fetch('https://api.github.com/user/repos?affiliation=owner,collaborator,organization_member&per_page=100&sort=updated&page=' + page, { headers, cache: 'no-store' });
+        if (!res.ok) { if (page === 1) firstErr = new Error('HTTP ' + res.status); else log('⚠️ 레포 목록 ' + page + '페이지 실패 (HTTP ' + res.status + ')', 'warn'); break; }
+        const list = await res.json();
+        addAll(list);
+        if (!Array.isArray(list) || list.length < 100) break;
+      } catch(e) { if (page === 1) firstErr = e; else log('⚠️ 레포 목록 ' + page + '페이지 실패: ' + e.message, 'warn'); break; }
+    }
+    if (firstErr && byFull.size === 0) throw firstErr;
+    const orgs = [...new Set([...byFull.values()].filter(r => r.owner && r.owner.type === 'Organization').map(r => r.owner.login))];
+    for (const org of orgs) {
+      try {
+        const res = await fetch('https://api.github.com/orgs/' + encodeURIComponent(org) + '/repos?per_page=100&sort=updated&page=1', { headers, cache: 'no-store' });
+        if (res.ok) addAll(await res.json());
+        else log('⚠️ 조직 레포 추가 조회 실패 (' + org + ', HTTP ' + res.status + ')', 'warn');
+      } catch(e) { log('⚠️ 조직 레포 추가 조회 실패 (' + org + '): ' + e.message, 'warn'); }
+    }
+    return [...byFull.values()];
+  }
+  window.bpFetchAllRepos = bpFetchAllRepos;
+
   async function loadRepos(newRepoSelect = null) {
     const select = $('repoSelect'); if (!select) return;
     const pat = getGitHubPat();
@@ -4976,35 +5019,39 @@ ${contextConstraint}`;
       loadRepoDocuments(); scanRepoFileTree(); syncLatestSourceFromGithub(); return;
     }
     try {
-      const res = await fetch('https://api.github.com/user/repos?per_page=100&sort=updated', { headers: { Authorization: 'Bearer ' + pat, Accept: 'application/vnd.github.v3+json' }, cache: 'no-store' });
-      if (res.ok) {
-        const repos = await res.json();
+      const reposAll = await bpFetchAllRepos();
+      if (reposAll.length > 0) {
+        const isOrg = r => r.owner && r.owner.type === 'Organization' && r.owner.login !== GITHUB_USER;
+        const mine = reposAll.filter(r => !isOrg(r));
+        const seenNames = new Set(mine.map(r => r.name));
+        const orgRepos = [];
+        reposAll.filter(isOrg).forEach(r => {
+          if (seenNames.has(r.name)) { log('⚠️ 이름이 겹치는 조직 레포 건너뜀: ' + r.full_name + ' (개인 레포 우선)', 'warn'); return; }
+          seenNames.add(r.name); orgRepos.push(r);
+        });
+        const repos = mine.concat(orgRepos);
         try { repos.forEach(r => rememberRepoOwner(r.name, r.owner && r.owner.login)); } catch(e) {}
-        if (repos.length > 0) {
-          select.innerHTML = '';
-          const sortedRepoNames938 = sortRepoNames(repos.map(r=>r.name));
-          sortedRepoNames938.forEach(nm => {
-            const r = repos.find(x=>x.name===nm) || { name: nm };
+        select.innerHTML = '';
+        const addGroup = (label, list) => {
+          if (!list.length) return;
+          const grp = document.createElement('optgroup');
+          grp.label = label + ' (' + list.length + ')';
+          sortRepoNames(list.map(r => r.name)).forEach(nm => {
+            const r = list.find(x => x.name === nm) || { name: nm };
             const opt = document.createElement('option'); opt.value = r.name; opt.textContent = (getFavRepos().includes(r.name) ? '♥ ' : '') + repoLabel(r.name, r.owner && r.owner.login) + (r.private ? ' 🔒' : '');
             if (newRepoSelect && r.name === newRepoSelect) { opt.selected = true; currentRepo = newRepoSelect; }
             else if (!newRepoSelect && r.name === currentRepo) opt.selected = true;
-            select.appendChild(opt);
+            grp.appendChild(opt);
           });
-          if (!newRepoSelect && !repos.some(r => r.name === currentRepo)) { currentRepo = sortedRepoNames938[0] || repos[0].name; select.value = currentRepo; }
-          localStorage.setItem('current_repo', currentRepo); updateActiveRepoDisplay();
-          syncSecondaryRepoSelects(repos);
-        }
+          select.appendChild(grp);
+        };
+        addGroup('🏠 내 저장소', mine);
+        addGroup('🏢 조직 저장소', orgRepos);
+        if (!newRepoSelect && !repos.some(r => r.name === currentRepo)) { currentRepo = sortRepoNames(repos.map(r => r.name))[0] || repos[0].name; select.value = currentRepo; }
+        localStorage.setItem('current_repo', currentRepo); updateActiveRepoDisplay();
+        syncSecondaryRepoSelects(repos);
       } else {
-        const cachedNames = getCachedNames ? getCachedNames() : [currentRepo];
-        select.innerHTML = '';
-        sortRepoNames(cachedNames).forEach(name => {
-          const opt = document.createElement('option');
-          opt.value = name; opt.textContent = (getFavRepos().includes(name) ? '♥ ' : '') + repoLabel(name);
-          if (name === currentRepo) opt.selected = true;
-          select.appendChild(opt);
-        });
-        log(`⚠️ GitHub API 실패 (HTTP ${res.status}) - 캐시로 폴백`, 'warn');
-        syncSecondaryRepoSelects(cachedNames);
+        throw new Error('레포 목록이 비어 있습니다');
       }
     } catch(e) {
       const cachedNames = (typeof getCachedNames === 'function' ? getCachedNames() : [currentRepo]);
@@ -5728,7 +5775,7 @@ ${contextConstraint}`;
   }
 
   function bpSetButtons(on) {
-    ['bpLoadBtn', 'bpPreviewBtn', 'bpDeployBtn', 'bpDiffBtn'].forEach(function(id) {
+    ['bpLoadBtn', 'bpPreviewBtn', 'bpDeployBtn', 'bpDiffBtn', 'bpPullPageBtn'].forEach(function(id) {
       var b = $(id); if (b) b.disabled = !on;
     });
     var m = $('bpMergeBtn');
@@ -6004,6 +6051,7 @@ ${contextConstraint}`;
       html += '<div class="text-[10px] opacity-60">💡 PR 본문이 비어 있어요. Diff 보기로 변경 파일을 확인하세요.</div>';
     }
     if (draftTxt) html += '<div class="text-[10px] mt-1" style="color:#6d28d9">📝 _draft.json: ' + escapeHtmlStar(draftTxt) + '</div>';
+    if (s.hasHtml) html += '<div class="text-[10px] mt-1" style="color:#6d28d9">🖥️ 화면 미리보기 가능</div>';
     if (s.htmlUrl) html += '<div class="mt-1"><a href="' + escapeHtmlStar(s.htmlUrl) + '" target="_blank" rel="noopener" class="text-[9.5px] text-blue-600 underline">GitHub에서 열기 ↗</a></div>';
     box.innerHTML = html;
   }
@@ -6067,6 +6115,12 @@ ${contextConstraint}`;
     }
     sel.draft = await bpReadDraft(sel.ref);
     if (bpState.sel !== sel) return;
+    try {
+      var flist = await bpApi(bpRepoSeg() + '/pulls/' + sel.number + '/files?per_page=100');
+      sel.htmlFiles = (Array.isArray(flist) ? flist : []).filter(function(f) { return /\.html?$/i.test(f.filename || '') && f.status !== 'removed'; }).map(function(f) { return f.filename; });
+      sel.hasHtml = sel.htmlFiles.length > 0;
+    } catch (e) { sel.hasHtml = false; }
+    if (bpState.sel !== sel) return;
     bpRenderSummary();
   }
 
@@ -6086,6 +6140,7 @@ ${contextConstraint}`;
       sel.files = files.length;
       files.forEach(function(f) { sel.add += (f.additions || 0); sel.del += (f.deletions || 0); });
       sel.commits = (cmp && cmp.total_commits) || 0;
+      sel.hasHtml = files.some(function(f) { return /\.html?$/i.test(f.filename || ''); });
       if (sel.commits > 250 || files.length >= 300) sel.compareNote = '(비교 결과 일부만 표시)';
     } catch (e) {
       if (bpState.sel !== sel) return;
@@ -6292,6 +6347,7 @@ ${contextConstraint}`;
       setTimeout(() => { try { syncIdeasFromGitHub({ reason: 'merge' }).catch(() => {}); } catch (e) {} }, 1500);
       bpState.sel = null;
       await bpRefreshPulls(true);
+      bpPagesPoll();
     } catch (e) {
       var msg = e.message || '병합 실패';
       if (e.status === 405) msg = '병합할 수 없는 상태예요 (충돌·이미 병합됨·권한 부족). GitHub에서 확인해 주세요.';
@@ -6324,6 +6380,265 @@ ${contextConstraint}`;
       showToast('⚠️ ' + e.message, 'err');
     }
   }
+
+  /* ===== v9.7.0: 모든 레포 PR 모아보기 · PR 화면 미리보기 · Pages 배포 상태 ===== */
+  function bpRelTime(iso) {
+    var t = Date.parse(iso || '');
+    if (!t) return '';
+    var m = Math.max(0, Math.floor((Date.now() - t) / 60000));
+    if (m < 1) return '방금';
+    if (m < 60) return m + '분 전';
+    if (m < 1440) return Math.floor(m / 60) + '시간 전';
+    return Math.floor(m / 1440) + '일 전';
+  }
+
+  async function bpAllPrLoad() {
+    var box = $('allPrBox');
+    var names = [], owners = {};
+    try { names = JSON.parse(localStorage.getItem('cached_repo_names') || '[]'); } catch (e) {}
+    try { owners = JSON.parse(localStorage.getItem('cached_repo_owners') || '{}'); } catch (e) {}
+    if (!Array.isArray(names) || !names.length) { showToast('먼저 레포 목록을 새로고침해 주세요', 'err'); return; }
+    var repos = names.slice(0, 40).map(function(n) { return { name: n, owner: owners[n] || GITHUB_USER }; });
+    if (window._allPrCache && Date.now() - window._allPrCache.at < 90000) { bpAllPrRender(window._allPrCache); return; }
+    var items = [], failed = 0, rateLimited = false, done = 0, idx = 0;
+    if (box) box.innerHTML = '불러오는 중… (0/' + repos.length + ')';
+    async function worker() {
+      while (idx < repos.length) {
+        var r = repos[idx++];
+        try {
+          var prs = await bpApi('/repos/' + encodeURIComponent(r.owner) + '/' + encodeURIComponent(r.name) + '/pulls?state=open&per_page=10&sort=updated');
+          (Array.isArray(prs) ? prs : []).forEach(function(pr) {
+            items.push({ owner: r.owner, repo: r.name, number: pr.number, title: pr.title || '', updated: pr.updated_at || '', branch: (pr.head && pr.head.ref) || '', author: (pr.user && pr.user.login) || '' });
+          });
+        } catch (e) {
+          failed++;
+          if (e.status === 403 || e.status === 429) rateLimited = true;
+        }
+        done++;
+        if (box) box.innerHTML = '불러오는 중… (' + done + '/' + repos.length + ')';
+      }
+    }
+    await Promise.all([worker(), worker(), worker(), worker()]);
+    items.sort(function(a, b) { return String(b.updated).localeCompare(String(a.updated)); });
+    window._allPrCache = { at: Date.now(), items: items, failed: failed, rateLimited: rateLimited };
+    bpAllPrRender(window._allPrCache);
+  }
+
+  function bpAllPrRender(cache) {
+    var box = $('allPrBox');
+    if (!box) return;
+    var items = cache.items || [];
+    if (!items.length) {
+      box.innerHTML = '<span class="opacity-70">모든 레포에 열린 PR이 없어요</span>' + (cache.failed ? '<div class="mt-1" style="color:#b45309">⚠️ ' + cache.failed + '개 레포는 못 읽었어요(권한/한도)' + (cache.rateLimited ? ' · PAT를 입력하면 한도가 넉넉해져요' : '') + '</div>' : '');
+      return;
+    }
+    var html = '';
+    items.forEach(function(it) {
+      var title = it.title.length > 40 ? it.title.slice(0, 40) + '…' : it.title;
+      var pill = '';
+      try { pill = aiStagePillHtml({ title: it.title, branch: it.branch, author: it.author }); } catch (e) {}
+      var repoTxt = (it.owner && it.owner !== GITHUB_USER) ? (it.owner + '/' + it.repo) : it.repo;
+      html += '<button class="btn btn-sm w-full text-left text-[10px] py-1.5 px-2 mb-1" style="display:block;white-space:normal;line-height:1.5" data-owner="' + escapeHtmlStar(it.owner) + '" data-repo="' + escapeHtmlStar(it.repo) + '" data-num="' + it.number + '" onclick="bpAllPrPick(this.dataset.owner,this.dataset.repo,this.dataset.num)">' +
+        '<b>' + escapeHtmlStar(repoTxt) + '</b> · PR #' + it.number + ' · ' + escapeHtmlStar(title) + ' ' + pill + ' <span class="opacity-60">' + escapeHtmlStar(bpRelTime(it.updated)) + '</span></button>';
+    });
+    if (cache.failed) html += '<div class="mt-1" style="color:#b45309">⚠️ ' + cache.failed + '개 레포는 못 읽었어요(권한/한도)' + (cache.rateLimited ? ' · PAT를 입력하면 한도가 넉넉해져요' : '') + '</div>';
+    box.innerHTML = html;
+  }
+
+  async function bpAllPrPick(owner, repo, number) {
+    try { rememberRepoOwner(repo, owner); } catch (e) {}
+    currentRepo = repo;
+    try { localStorage.setItem('current_repo', repo); } catch (e) {}
+    var selEl = $('repoSelect'); if (selEl) selEl.value = repo;
+    try { updateActiveRepoDisplay(); } catch (e) {}
+    await bpOnRepoChange();
+    var bpSel = $('bpSelect'); if (bpSel) bpSel.value = 'pr:' + number;
+    await bpOnSelectChange('pr:' + number);
+    var card = $('branchPreviewCard');
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function bpResolveRelPath(baseDir, rel) {
+    var clean = String(rel || '').split('#')[0].split('?')[0];
+    try { clean = decodeURIComponent(clean); } catch (e) {}
+    var parts = (clean.charAt(0) === '/' ? [] : String(baseDir || '').split('/').filter(Boolean));
+    var escaped = false;
+    clean.split('/').forEach(function(seg) {
+      if (!seg || seg === '.') return;
+      if (seg === '..') { if (parts.length) parts.pop(); else escaped = true; }
+      else parts.push(seg);
+    });
+    return escaped ? null : parts.join('/');
+  }
+  function bpIsRelativeUrl(u) {
+    return !!u && !/^(https?:)?\/\//i.test(u) && !/^(data:|#|mailto:|tel:|javascript:)/i.test(u);
+  }
+
+  async function bpInlineLocalAssets(htmlText, baseDir, ref) {
+    var html = String(htmlText || '');
+    var inlined = [], failed = [];
+    var owner = getActiveRepoOwner(), repo = currentRepo;
+    var tasks = [];
+    var m;
+    var linkRe = /<link\b[^>]*>/gi;
+    while ((m = linkRe.exec(html))) {
+      var tag = m[0];
+      if (!/rel\s*=\s*["']?stylesheet/i.test(tag)) continue;
+      var href = (tag.match(/href\s*=\s*["']([^"']+)["']/i) || [])[1];
+      if (bpIsRelativeUrl(href)) tasks.push({ tag: tag, url: href, kind: 'css' });
+    }
+    var scriptRe = /<script\b([^>]*)\bsrc\s*=\s*["']([^"']+)["'][^>]*>\s*<\/script\s*>/gi;
+    while ((m = scriptRe.exec(html))) {
+      if (bpIsRelativeUrl(m[2])) tasks.push({ tag: m[0], url: m[2], kind: 'js', attrs: m[1] || '' });
+    }
+    var total = 0;
+    for (var i = 0; i < tasks.length; i++) {
+      var t = tasks[i];
+      var path = bpResolveRelPath(baseDir, t.url);
+      if (!path) { failed.push(t.url + ' (레포 루트 밖 경로)'); continue; }
+      if (inlined.length >= 8) { failed.push(path + ' (최대 8개 초과)'); continue; }
+      if (total > 3 * 1024 * 1024) { failed.push(path + ' (합계 3MB 초과)'); continue; }
+      try {
+        var got = await bpGetFile(ref, path);
+        if (got.text.length > 400 * 1024) { failed.push(path + ' (개별 400KB 초과)'); continue; }
+        if (total + got.text.length > 3 * 1024 * 1024) { failed.push(path + ' (합계 3MB 초과)'); continue; }
+        total += got.text.length;
+        var replacement;
+        if (t.kind === 'css') {
+          replacement = '<style>\n' + got.text.replace(/<\/style/gi, '<\\/style') + '\n<' + '/style>';
+        } else {
+          var typeM = t.attrs.match(/type\s*=\s*["']([^"']+)["']/i);
+          replacement = '<script' + (typeM ? ' type="' + escapeHtmlStar(typeM[1]) + '"' : '') + '>\n' + got.text.replace(/<\/script/gi, '<\\/script') + '\n<' + '/script>';
+        }
+        html = html.split(t.tag).join(replacement);
+        inlined.push(path);
+      } catch (e) {
+        failed.push(path + ' (' + (e.status ? 'HTTP ' + e.status : e.message) + ')');
+      }
+    }
+    var rawBase = 'https://raw.githubusercontent.com/' + encodeURIComponent(owner) + '/' + encodeURIComponent(repo) + '/' + bpEncRef(ref) + '/';
+    html = html.replace(/<(img|source)\b([^>]*?)\bsrc\s*=\s*["']([^"']+)["']/gi, function(all, tagName, mid, url) {
+      if (!bpIsRelativeUrl(url)) return all;
+      var rp = bpResolveRelPath(baseDir, url);
+      if (!rp) return all;
+      return '<' + tagName + mid + 'src="' + rawBase + bpEncPath(rp) + '"';
+    });
+    html = html.replace(/<video\b([^>]*?)\bposter\s*=\s*["']([^"']+)["']/gi, function(all, mid, url) {
+      if (!bpIsRelativeUrl(url)) return all;
+      var rp2 = bpResolveRelPath(baseDir, url);
+      if (!rp2) return all;
+      return '<video' + mid + 'poster="' + rawBase + bpEncPath(rp2) + '"';
+    });
+    return { html: html, inlined: inlined, failed: failed };
+  }
+
+  async function bpPreviewPullPage() {
+    var s = bpState.sel;
+    if (!s || !s.ref) return showToast('PR 또는 브랜치를 먼저 선택하세요', 'err');
+    bpStatus('⏳ PR 화면 미리보기를 만드는 중...');
+    try {
+      var path = null, got = null;
+      if (s.type === 'pr') {
+        var files = s.htmlFiles;
+        if (!files) {
+          var list = await bpApi(bpRepoSeg() + '/pulls/' + s.number + '/files?per_page=100');
+          files = (Array.isArray(list) ? list : []).filter(function(f) { return /\.html?$/i.test(f.filename || '') && f.status !== 'removed'; }).map(function(f) { return f.filename; });
+          s.htmlFiles = files; s.hasHtml = files.length > 0;
+        }
+        if (files.length) {
+          path = files.indexOf('index.html') !== -1 ? 'index.html' : files.slice().sort(function(a, b) { return a.split('/').length - b.split('/').length; })[0];
+        }
+      }
+      if (!path) {
+        var cands = [];
+        var tf = bpTargetFile();
+        if (tf) cands.push(tf);
+        if (cands.indexOf('index.html') === -1) cands.push('index.html');
+        for (var i = 0; i < cands.length; i++) {
+          try { got = await bpGetFile(s.ref, cands[i]); path = cands[i]; break; }
+          catch (e) { if (e.status !== 404) throw e; }
+        }
+        if (!got) {
+          bpStatus('⚠️ 이 PR에는 화면(HTML) 파일이 없어요 — 📄 Diff 보기로 확인하세요', 'err');
+          showToast('이 PR에는 화면(HTML) 파일이 없어요', 'err');
+          return;
+        }
+      }
+      if (!got) got = await bpGetFile(s.ref, path);
+      if (got.text.length > 4 * 1024 * 1024) {
+        bpStatus('⚠️ ' + escapeHtmlStar(path) + ' 파일이 너무 커서 미리보기를 못 띄워요', 'err');
+        showToast('너무 커서 미리보기를 못 띄워요', 'err');
+        return;
+      }
+      var baseDir = path.indexOf('/') !== -1 ? path.slice(0, path.lastIndexOf('/')) : '';
+      var out = await bpInlineLocalAssets(got.text, baseDir, s.ref);
+      window._bpLastPreviewHtml = out.html;
+      var nt = $('bpNewTabBtn'); if (nt) nt.disabled = false;
+      var title = s.type === 'pr' ? ('🖥️ PR #' + s.number + ' 화면 미리보기') : ('🖥️ ' + s.ref + ' 화면 미리보기');
+      if (typeof showLivePreviewCurrent === 'function') showLivePreviewCurrent(out.html, title);
+      bpStatus('✅ 화면 미리보기 · ' + escapeHtmlStar(path) + ' · 인라인 ' + out.inlined.length + '개(스킵 ' + out.failed.length + '개) · 편집기 내용은 그대로예요', 'ok');
+      log('🖥️ [' + currentRepo + '] ' + title + ' (' + path + ', 인라인 ' + out.inlined.length + '개, 스킵 ' + out.failed.length + '개)', 'ok');
+    } catch (e) {
+      bpStatus('⚠️ 화면 미리보기 실패: ' + escapeHtmlStar(e.message), 'err');
+      showToast('⚠️ 화면 미리보기 실패: ' + e.message, 'err');
+    }
+  }
+
+  function bpOpenPreviewInNewTab() {
+    if (!window._bpLastPreviewHtml) return showToast('먼저 🖥️ PR 화면 미리보기를 만들어 주세요', 'err');
+    var url = URL.createObjectURL(new Blob([window._bpLastPreviewHtml], { type: 'text/html' }));
+    window.open(url, '_blank');
+  }
+
+  async function bpPagesStatus() {
+    try {
+      var d = await bpApi(bpRepoSeg() + '/pages');
+      return { status: (d && d.status) || 'unknown', html_url: (d && d.html_url) || '' };
+    } catch (e) {
+      if (e.status === 404) return { status: 'none', html_url: '' };
+      return { status: 'error', html_url: '', message: e.message };
+    }
+  }
+
+  function bpPagesRender(st) {
+    var box = $('bpPagesBox');
+    if (!box) return;
+    var url = (st && st.html_url) || ('https://' + getActiveRepoOwner() + '.github.io/' + currentRepo + '/');
+    if (!st || st.status === 'none') {
+      box.innerHTML = '🌐 배포: Pages 없음 <button class="btn btn-sm text-[9.5px] py-0.5 px-2" onclick="bpPagesCheck()">🌐 배포 상태 확인</button>';
+    } else if (st.status === 'error') {
+      box.innerHTML = '🌐 배포 상태 확인 실패: ' + escapeHtmlStar(st.message || '') + ' <button class="btn btn-sm text-[9.5px] py-0.5 px-2" onclick="bpPagesCheck()">다시 확인</button>';
+    } else {
+      box.innerHTML = '🌐 배포: ' + escapeHtmlStar(st.status) + ' · <a href="' + escapeHtmlStar(url) + '" target="_blank" rel="noopener" class="text-blue-600 underline">라이브 열기 ↗</a> <button class="btn btn-sm text-[9.5px] py-0.5 px-2" onclick="bpPagesCheck()">새로고침</button>';
+    }
+  }
+
+  async function bpPagesCheck() {
+    var box = $('bpPagesBox');
+    if (box) box.innerHTML = '🌐 배포 상태 확인 중…';
+    var st = await bpPagesStatus();
+    bpPagesRender(st);
+    return st;
+  }
+
+  async function bpPagesPoll() {
+    var started = Date.now();
+    var st = await bpPagesCheck();
+    while (st && st.status === 'building' && Date.now() - started < 90000) {
+      await new Promise(function(r) { setTimeout(r, 10000); });
+      st = await bpPagesCheck();
+    }
+    return st;
+  }
+
+  window.bpAllPrLoad = bpAllPrLoad;
+  window.bpAllPrPick = bpAllPrPick;
+  window.bpPreviewPullPage = bpPreviewPullPage;
+  window.bpInlineLocalAssets = bpInlineLocalAssets;
+  window.bpOpenPreviewInNewTab = bpOpenPreviewInNewTab;
+  window.bpPagesStatus = bpPagesStatus;
+  window.bpPagesCheck = bpPagesCheck;
+  window.bpPagesPoll = bpPagesPoll;
 
   window.bpRefreshPulls = bpRefreshPulls;
   window.bpOnRepoChange = bpOnRepoChange;
