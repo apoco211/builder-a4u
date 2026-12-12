@@ -23,7 +23,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.6.4</title>
+  <title>Builder-a4u v9.6.5</title>
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -540,7 +540,7 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex flex-wrap justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.6.4</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.6.5</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit max-w-full min-w-0 overflow-hidden flex-wrap" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
@@ -5863,6 +5863,50 @@ ${contextConstraint}`;
     return out;
   }
 
+  /* ===== v9.6.5: AI 작업 단계 배지 (무료/뮤즈/클로드/피클) ===== */
+  function aiStageInfo(key) {
+    var map = {
+      free: { key: 'free', emoji: '🆓', label: '무료', color: '#047857', bg: '#ecfdf5' },
+      muse: { key: 'muse', emoji: '🤖', label: '뮤즈', color: '#1d4ed8', bg: '#eff6ff' },
+      claude: { key: 'claude', emoji: '💎', label: '클로드', color: '#6d28d9', bg: '#f5f3ff' },
+      pickle: { key: 'pickle', emoji: '🥒', label: '피클', color: '#3f6212', bg: '#f7fee7' }
+    };
+    return map[key] || map.pickle;
+  }
+  function aiStageDetect(item) {
+    var o = (item && typeof item === 'object') ? item : { title: String(item || '') };
+    var title = String(o.title || '');
+    var body = String(o.body || '');
+    var message = String(o.message || o.commitMessage || '');
+    var branch = String(o.branch || o.ref || (o.head && o.head.ref) || '');
+    var author = String(o.author || o.login || (o.user && o.user.login) || '');
+    var text = title + '\n' + body + '\n' + message;
+    var tag = text.match(/\[AI:\s*(무료|뮤즈|클로드|피클)\]/i);
+    if (tag) {
+      if (tag[1] === '무료') return aiStageInfo('free');
+      if (tag[1] === '뮤즈') return aiStageInfo('muse');
+      if (tag[1] === '클로드') return aiStageInfo('claude');
+      return aiStageInfo('pickle');
+    }
+    if (/^worker-pr\//i.test(branch)) return aiStageInfo('free');
+    if (/^muse-/i.test(branch)) return aiStageInfo('muse');
+    if (/^claude-/i.test(branch)) return aiStageInfo('claude');
+    var hay = (text + '\n' + branch + '\n' + author).toLowerCase();
+    if (hay.indexOf('worker-pr/') !== -1 || hay.indexOf('worker-pr') !== -1 || hay.indexOf('gemini') !== -1 || hay.indexOf('무료') !== -1) return aiStageInfo('free');
+    if (hay.indexOf('muse-') !== -1 || hay.indexOf('muse') !== -1 || hay.indexOf('뮤즈') !== -1) return aiStageInfo('muse');
+    if (hay.indexOf('claude-') !== -1 || hay.indexOf('claude') !== -1 || hay.indexOf('클로드') !== -1) return aiStageInfo('claude');
+    if (hay.indexOf('pickle') !== -1 || hay.indexOf('피클') !== -1) return aiStageInfo('pickle');
+    return aiStageInfo('pickle');
+  }
+  function aiStagePillHtml(item) {
+    var st = (item && item.key && item.emoji && item.label) ? aiStageInfo(item.key) : aiStageDetect(item);
+    return '<span class="inline-flex items-center text-[9px] font-black px-1.5 py-0.5 rounded-full shrink-0" style="color:' + st.color + ';background:' + st.bg + '">' + st.emoji + ' ' + escapeHtmlStar(st.label) + '</span>';
+  }
+  function aiStageOptionText(item) {
+    var st = aiStageDetect(item);
+    return st.emoji + ' ' + st.label + ' ';
+  }
+
   function bpRenderOptions() {
     var sel = $('bpSelect');
     if (!sel) return;
@@ -5872,7 +5916,9 @@ ${contextConstraint}`;
       html += '<optgroup label="열린 PR ' + bpState.prs.length + '개">';
       bpState.prs.forEach(function(pr) {
         var head = (pr.head && pr.head.ref) ? pr.head.ref : '';
-        html += '<option value="pr:' + pr.number + '">PR #' + pr.number + ' · ' + escapeHtmlStar(pr.title || '(제목 없음)') + (head ? ' (' + escapeHtmlStar(head) + ')' : '') + '</option>';
+        var aiTxt = '';
+        try { aiTxt = aiStageOptionText({ title: pr.title || '', body: pr.body || '', branch: head, author: (pr.user && pr.user.login) || '' }); } catch (e) { aiTxt = ''; }
+        html += '<option value="pr:' + pr.number + '">' + escapeHtmlStar(aiTxt) + 'PR #' + pr.number + ' · ' + escapeHtmlStar(pr.title || '(제목 없음)') + (head ? ' (' + escapeHtmlStar(head) + ')' : '') + '</option>';
       });
       html += '</optgroup>';
     }
@@ -5882,7 +5928,9 @@ ${contextConstraint}`;
     if (only.length) {
       html += '<optgroup label="PR 없는 작업 브랜치 ' + only.length + '개">';
       only.forEach(function(b) {
-        html += '<option value="branch:' + escapeHtmlStar(b.name) + '">🌿 ' + escapeHtmlStar(b.name) + '</option>';
+        var aiTxt = '';
+        try { aiTxt = aiStageOptionText({ title: b.name || '', branch: b.name || '' }); } catch (e) { aiTxt = ''; }
+        html += '<option value="branch:' + escapeHtmlStar(b.name) + '">' + escapeHtmlStar(aiTxt) + '🌿 ' + escapeHtmlStar(b.name) + '</option>';
       });
       html += '</optgroup>';
     }
@@ -5979,8 +6027,10 @@ ${contextConstraint}`;
     bodyTxt = bodyTxt.replace(/^#{1,6}\s*/gm, '').replace(/\*\*/g, '').replace(/`/g, '').replace(/\n{3,}/g, '\n\n');
     if (bodyTxt.length > 420) bodyTxt = bodyTxt.slice(0, 420) + '…';
     var draftTxt = bpFormatDraft(s.draft);
+    var aiPill = '';
+    try { aiPill = aiStagePillHtml({ title: s.title || '', body: s.body || '', branch: s.ref || '', author: s.author || '' }); } catch (e) { aiPill = ''; }
     var html = '';
-    html += '<div class="flex items-start justify-between gap-2 mb-1"><span class="font-extrabold text-[11px]">' + escapeHtmlStar(badge) + ' · ' + escapeHtmlStar(s.title || '') + '</span></div>';
+    html += '<div class="flex items-start justify-between gap-2 mb-1"><span class="font-extrabold text-[11px]">' + (aiPill ? aiPill + ' ' : '') + escapeHtmlStar(badge) + ' · ' + escapeHtmlStar(s.title || '') + '</span></div>';
     html += '<div class="opacity-70 text-[9.5px] mb-1">작성자 ' + escapeHtmlStar(s.author || '-') + ' · ' + escapeHtmlStar(s.ref || '-') + ' → ' + escapeHtmlStar(s.base || 'main') + (s.draftPR ? ' · 📝 초안 PR' : '') + (s.mergeableState ? ' · ' + escapeHtmlStar(s.mergeableState) : '') + '</div>';
     html += '<div class="text-[10px] mb-1">📊 변경: 파일 ' + (s.files || 0) + '개 · <span style="color:#047857">+' + (s.add || 0) + '</span> / <span style="color:#dc2626">-' + (s.del || 0) + '</span>' + (s.compareNote ? ' ' + escapeHtmlStar(s.compareNote) : '') + '</div>';
     if (s.compareErr) html += '<div class="text-[9.5px] mb-1" style="color:#b45309">⚠️ 변경 통계를 못 가져왔어요: ' + escapeHtmlStar(s.compareErr) + '</div>';
@@ -6340,8 +6390,10 @@ ${contextConstraint}`;
   function uhRowHtml(o) {
     var v = o && o.version ? '<span class="inline-flex items-center text-[9px] font-black px-1.5 py-0.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-200 shrink-0">' + escapeHtmlStar(o.version) + '</span>'
                             : '<span class="inline-flex items-center text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-400 shrink-0">·</span>';
+    var aiPill = '';
+    try { aiPill = (o && o.aiStage) ? aiStagePillHtml(o.aiStage) : ''; } catch (e) { aiPill = ''; }
     return '<a href="' + escapeHtmlStar((o && o.url) || '#') + '" target="_blank" rel="noopener noreferrer" class="block p-2 rounded-lg border bg-[var(--card)] no-underline mb-1.5" style="border-color:var(--line)">'
-      + '<div class="flex items-center gap-1.5">' + v + '<span class="text-[9px] opacity-60 ml-auto shrink-0">' + escapeHtmlStar((o && o.when) || '') + '</span></div>'
+      + '<div class="flex items-center gap-1.5">' + v + aiPill + '<span class="text-[9px] opacity-60 ml-auto shrink-0">' + escapeHtmlStar((o && o.when) || '') + '</span></div>'
       + '<div class="text-[10.5px] font-bold mt-1 break-words leading-snug">' + escapeHtmlStar((o && o.title) || '') + '</div>'
       + '<div class="text-[9px] opacity-50 mt-0.5">↗ ' + escapeHtmlStar((o && o.meta) || '') + '</div>'
       + '</a>';
@@ -6395,7 +6447,8 @@ ${contextConstraint}`;
         title: t,
         when: uhWhen(p.merged_at),
         url: p.html_url,
-        meta: 'PR #' + p.number + (p.user && p.user.login ? ' · ' + p.user.login : '')
+        meta: 'PR #' + p.number + (p.user && p.user.login ? ' · ' + p.user.login : ''),
+        aiStage: { title: t, body: p.body || '', branch: (p.head && p.head.ref) || '', author: (p.user && p.user.login) || '' }
       });
     });
 
@@ -6409,7 +6462,8 @@ ${contextConstraint}`;
         title: msgFull,
         when: uhWhen(cm.author && cm.author.date),
         url: c && c.html_url,
-        meta: (c && c.sha ? c.sha.slice(0, 7) : '') + (c && c.author && c.author.login ? ' · ' + c.author.login : '')
+        meta: (c && c.sha ? c.sha.slice(0, 7) : '') + (c && c.author && c.author.login ? ' · ' + c.author.login : ''),
+        aiStage: { title: msgFull, message: cm.message || '', author: (c && c.author && c.author.login) || (cm.author && cm.author.name) || '' }
       });
     });
 
