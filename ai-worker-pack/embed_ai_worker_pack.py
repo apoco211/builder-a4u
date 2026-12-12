@@ -25,6 +25,7 @@ FILES = [
     '.github/scripts/worker_answer.py',
     '.github/scripts/worker_pr.py',
     '.github/scripts/.gitignore',
+    '.github/PULL_REQUEST_TEMPLATE.md',
     '.github/workflows/ai-worker.yml',
     '.github/workflows/claude.yml',
 ]
