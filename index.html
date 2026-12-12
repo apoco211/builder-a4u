@@ -8676,7 +8676,8 @@ ${contextConstraint}`;
     } catch (e) {
       const status = (e && e.status) || null;
       let message = (e && e.message) || 'Secret 등록 실패';
-      if (status === 403 || status === 404) message = '토큰 권한 부족 — classic PAT은 repo(+workflow), fine-grained는 Secrets: Read and write 필요';
+      if (status === 401) message = '토큰이 만료되었거나 잘못되었습니다 (401) — 설정 탭에서 GitHub PAT를 다시 저장해 주세요';
+      else if (status === 403 || status === 404) message = '토큰 권한 부족 — classic PAT은 repo(+workflow), fine-grained는 Secrets: Read and write 필요';
       else if (status === 422) message = '암호화 형식이 거부됨(422) — libsodium sealed box/Base64 확인';
       return { ok: false, reason: 'http', status: status, message: message };
     }
@@ -8719,7 +8720,12 @@ ${contextConstraint}`;
         log(secretLine, 'warn');
       }
       log('🤖 AI 워커 설치 완료: ' + owner + '/' + repo + ' → ' + summary.join(' · '), res.failed.length ? 'warn' : 'ok');
+      const workflowWarnHtml = res.missingWorkflowScope
+        ? '<div style="margin-top:5px;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:7px;font-size:10px;line-height:1.5;">⚠️ workflow 권한이 없어 워크플로 2개는 못 올렸어요. 스크립트 설치는 됐고 워크플로만 빠졌습니다.<br>PAT에 workflow 스코프를 넣어 재발급한 뒤 다시 실행하세요. '
+          + '<a href="https://github.com/settings/tokens/new?scopes=repo,workflow,read:org&description=builder-a4u-ai-worker" target="_blank" rel="noopener" style="font-weight:800;color:#0369a1;">🔑 workflow 포함 PAT 재발급</a></div>'
+        : '';
       if (box) box.innerHTML = '<div style="font-weight:800;">' + aiwEsc(summary.join(' · ') || '변경 없음') + '</div>'
+        + workflowWarnHtml
         + '<div>' + aiwEsc(secretLine) + '</div>' + linksHtml;
       showToast('🤖 AI 워커 설치 완료', 'ok');
     } catch (e) {
