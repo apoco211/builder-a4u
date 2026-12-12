@@ -3608,7 +3608,9 @@ function closeArtifactCleanupModal(){
     const d = new Date();
     const stamp = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
     const lines = [];
-    lines.push('> 마지막 업데이트: ' + stamp + ' (KST) · Builder-a4u v9.6.4 · ' + getActiveRepoOwner() + '/' + currentRepo);
+    var builderVer = 'v9.6.5';
+    try { var verMatch = String(document.title || '').match(/Builder-a4u\s+(v\d+\.\d+\.\d+)/i); if (verMatch) builderVer = verMatch[1]; } catch (e) {}
+    lines.push('> 마지막 업데이트: ' + stamp + ' (KST) · Builder-a4u ' + builderVer + ' · ' + getActiveRepoOwner() + '/' + currentRepo);
     lines.push('');
     items.forEach((it) => {
       const body = String(it.text || '').replace(/\r/g, '').trim().split('\n').map(l => l.replace(/\s+$/, '')).join('\n  ');
@@ -5891,7 +5893,7 @@ ${contextConstraint}`;
     if (/^worker-pr\//i.test(branch)) return aiStageInfo('free');
     if (/^muse-/i.test(branch)) return aiStageInfo('muse');
     if (/^claude-/i.test(branch)) return aiStageInfo('claude');
-    var hay = (text + '\n' + branch + '\n' + author).toLowerCase();
+    var hay = (text + '\n' + branch + '\n' + author).toLowerCase().replace(/\b(claude|muse|gemini|pickle|worker[_-]pr)\.(md|yml|yaml|py|js|json|html)\b/g, ' ');
     if (hay.indexOf('worker-pr/') !== -1 || hay.indexOf('worker-pr') !== -1 || hay.indexOf('gemini') !== -1 || hay.indexOf('무료') !== -1) return aiStageInfo('free');
     if (hay.indexOf('muse-') !== -1 || hay.indexOf('muse') !== -1 || hay.indexOf('뮤즈') !== -1) return aiStageInfo('muse');
     if (hay.indexOf('claude-') !== -1 || hay.indexOf('claude') !== -1 || hay.indexOf('클로드') !== -1) return aiStageInfo('claude');
