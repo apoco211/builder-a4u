@@ -23,7 +23,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.7.0</title>
+  <title>Builder-a4u v9.7.1</title>
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -542,7 +542,7 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex flex-wrap justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.7.0</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.7.1</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit max-w-full min-w-0 overflow-hidden flex-wrap" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
@@ -2103,7 +2103,9 @@ ${currentCode.substring(0, 8000)}
             checked: !!item.checked,
             status: item.status || null,
             buildAt: item.buildAt || null,
-            images: Array.isArray(item.images) ? item.images : (item.image ? [item.image] : [])
+            images: Array.isArray(item.images) ? item.images : (item.image ? [item.image] : []),
+            uploadedToGithub: item.uploadedToGithub === true,
+            uploadedAt: item.uploadedAt || null
           };
         } else {
           return { id: Date.now()+Math.random(), text: item, checked: false, status: null, buildAt: null, images: [] };
@@ -3285,6 +3287,12 @@ function closeArtifactCleanupModal(){
       const isPatched = idea.status === 'patched';
       const borderClass = isBuilding ? 'border-yellow-400 bg-yellow-50 dark:bg-yellow-900/20' : isPatched ? 'border-blue-300 bg-blue-50 dark:bg-blue-900/20' : isDone ? 'border-green-300 bg-green-50 dark:bg-green-900/20' : isFailed ? 'border-red-300 bg-red-50 dark:bg-red-900/20' : (idea.status === 'working' ? 'border-orange-400 bg-orange-50 dark:bg-orange-900/20' : 'border-[var(--line)] bg-[var(--card)]');
       const isWorking = idea.status === 'working';
+      /* v9.7.1: 📤 GitHub 올림 — 예전에 IDEAS.md로 올린 항목(완료 전)에만 표시. status는 건드리지 않는다 */
+      const uploadChip = (!isDone && idea.uploadedToGithub) ? (function(){
+        const upAt = new Date(idea.uploadedAt || Date.now());
+        const shortDate = upAt.toLocaleDateString('ko-KR', { month: 'numeric', day: 'numeric' });
+        return `<span title="${upAt.toLocaleString('ko-KR')} GitHub(IDEAS.md)에 올림" class="inline-flex items-center gap-1 text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-100">📤 GitHub 올림</span> <span class="text-[8px] opacity-60">${shortDate}</span>`;
+      })() : '';
       const badge = isBuilding ? '<span class="inline-flex items-center gap-1 text-[9px] font-black px-1.5 py-0.5 rounded-full bg-yellow-200 text-yellow-800 dark:bg-yellow-800 dark:text-yellow-100 animate-pulse">🚧 빌드중</span>' :
                      isPatched ? '<span class="inline-flex items-center gap-1 text-[9px] font-black px-1.5 py-0.5 rounded-full bg-blue-200 text-blue-800 dark:bg-blue-800 dark:text-blue-100">👀 검토중 - 빌드 전</span>' :
                     isDone ? `<span class="inline-flex items-center gap-1 text-[9px] font-black px-1.5 py-0.5 rounded-full bg-green-200 text-green-800 dark:bg-green-800 dark:text-green-100">${idea.doneVia === 'ideas-md' ? '📜 [완료됨] IDEAS.md' : '✅ 빌드완료'}</span>` :
@@ -3300,7 +3308,7 @@ function closeArtifactCleanupModal(){
       <div class="flex items-start gap-2 p-2 rounded-xl border shadow-sm ${borderClass} transition-all">
         <input type="checkbox" ${idea.checked ? 'checked' : ''} onchange="onRepoIdeaCheck(${i}, this.checked)" class="mt-1.5 w-4 h-4 text-emerald-600 rounded cursor-pointer">
         <div class="flex-1 min-w-0">
-          ${badge ? `<div class="mb-1">${badge}${idea.buildAt ? ` <span class="text-[8px] opacity-60">${new Date(idea.buildAt).toLocaleTimeString()}</span>` : ''}</div>` : ''}
+          ${(badge || uploadChip) ? `<div class="mb-1">${badge}${uploadChip ? ' ' + uploadChip : ''}${idea.buildAt ? ` <span class="text-[8px] opacity-60">${new Date(idea.buildAt).toLocaleTimeString()}</span>` : ''}</div>` : ''}
           <textarea class="textarea w-full text-[12px] !min-h-[32px] !p-1.5 resize-none overflow-hidden bg-transparent border-none shadow-none focus:ring-0 ${isDone ? 'opacity-60 line-through' : ''}" rows="1" onfocus="window._lastFocusedIdeaIdx=${i}" oninput="currentRepoIdeas[${i}].text=this.value; autoResizeTextarea(this); window._lastFocusedIdeaIdx=${i}; saveRepoIdea(null, false);" data-idea-idx="${i}">${escapeHtmlStar(idea.text)}</textarea>
           ${imgHtml}
         </div>
@@ -3586,7 +3594,7 @@ function closeArtifactCleanupModal(){
     const d = new Date();
     const stamp = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
     const lines = [];
-    var builderVer = 'v9.7.0';
+    var builderVer = 'v9.7.1';
     try { var verMatch = String(document.title || '').match(/Builder-a4u\s+(v\d+\.\d+\.\d+)/i); if (verMatch) builderVer = verMatch[1]; } catch (e) {}
     lines.push('> 마지막 업데이트: ' + stamp + ' (KST) · Builder-a4u ' + builderVer + ' · ' + getActiveRepoOwner() + '/' + currentRepo);
     lines.push('');
@@ -3674,6 +3682,13 @@ function closeArtifactCleanupModal(){
       /* v9.6.4: 이번에 우리가 [x]로 올린 항목을 기억해 둔다 — 새로고침 동기화 때
          "내가 올린 [x]"를 완료로 잘못 처리하지 않기 위한 기준선(baseline). */
       try { localStorage.setItem('ideas_md_baseline_' + repo, JSON.stringify(items.map(it => normalizeIdeaForMatch(it.text)).filter(Boolean))); } catch (e) {}
+      /* v9.7.1: 이번에 올린 항목에 '📤 GitHub 올림' 표시를 남긴다 (status·checked는 그대로 두고 별도 플래그만) */
+      try {
+        const upNow = Date.now();
+        (items || []).forEach(it => { if (it) { it.uploadedToGithub = true; it.uploadedAt = upNow; } });
+        renderRepoIdeas();
+        saveRepoIdea(null, false);
+      } catch (e2) {}
     } catch (e) {
       const m = (e && e.message) || '알 수 없는 오류';
       setStatus('❌ ' + repo + '/' + fileName + ' 올리기 실패: ' + m, '#dc2626');
