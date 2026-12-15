@@ -23,7 +23,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.7.4</title>
+  <title>Builder-a4u v9.7.5</title>
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -519,6 +519,29 @@ window.__perfToggle = function(){
 #themeToggle{width:22px!important;height:22px!important;min-height:22px!important;font-size:11px!important;}
 }
 </style>
+<style id="v975-ui-fold">
+/* ── v9.7.5: 접이식(아코디언) UI 정리 ──
+   첫 화면에는 핵심 작업 동선만 남기고 보조 영역은 <details>로 접는다.
+   기존 HTML 요소·ID·이벤트 핸들러는 그대로 두고 감싸기만 한다.
+   이 스타일 블록을 지우면 접힘 모양만 사라지고 기능은 그대로 동작한다. */
+.uid-fold { padding: 0 !important; overflow: hidden; }
+.uid-fold > summary { display: flex; align-items: center; gap: 6px; padding: 11px 12px; min-height: 44px; cursor: pointer; list-style: none; user-select: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.uid-fold > summary::-webkit-details-marker { display: none; }
+.uid-fold > summary::-moz-list-bullet { list-style: none; }
+.uid-fold > summary::after { content: '▾'; margin-left: auto; font-size: 11px; opacity: .5; flex-shrink: 0; }
+.uid-fold:not([open]) > summary::after { content: '▸'; }
+.uid-fold[open] > summary { border-bottom: 1px solid var(--line); }
+.uid-fold .uid-fold-hint { font-size: 9px; font-weight: 700; opacity: .55; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.uid-fold .uid-fold-body { padding: 10px 10px 12px; }
+.uid-fold-inline { border: 1px dashed var(--line); border-radius: 12px; background: var(--bg); margin-top: 10px; }
+.uid-fold-inline > summary { padding: 8px 10px; min-height: 40px; }
+.uid-fold-inline .uid-fold-body { padding: 0 10px 10px; }
+@media ( max-width: 767px ) {
+  .uid-fold > summary { padding: 10px; }
+  .uid-fold .uid-fold-body { padding: 8px 8px 10px; }
+  .uid-fold .uid-fold-hint { font-size: 8.5px; }
+}
+</style>
 <body class="" style="">
 <div id="gateOverlay" style="display: block; position: fixed; inset: 0px; z-index: 9999; background: rgb(255, 255, 255); color: rgb(17, 17, 17); color-scheme: light; padding: 20px; overflow: auto;">
   <!-- BUILD_VERSION: 첫로그인 버전라벨. <title>의 버전에서 자동 동기화됨. 앞으로 버전 올릴 땐 title + 아래 h1만 바꾸면 라벨도 따라감 -->
@@ -542,7 +565,7 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex flex-wrap justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.7.4</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.7.5</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit max-w-full min-w-0 overflow-hidden flex-wrap" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
@@ -663,9 +686,16 @@ window.__perfToggle = function(){
       <div class="text-[9px] opacity-60 mt-1 leading-relaxed">항목을 누르면 그 저장소로 <b>전환 + 미리보기</b>, <b>🔀</b>로 열린 PR 확인·PR 브랜치 미리보기까지 바로 이어져요. 상태 배지를 누르면 <b>상담→시연중→제작중→검수중→이관완료</b> 순서로 바뀌고, 폰에서 바꾼 값은 <b>⬇️ JSON 내보내기</b>로 orders.json에 올려 PR 하면 모두에게 반영돼요.</div>
     </div>
 
-    <div class="p-3 rounded-[12px] border bg-[var(--bg)] space-y-2" style="border-color:var(--line)">
-      <div class="flex justify-between items-center card-header-mobile-col">
+    <!-- v9.7.5: 📄 히스토리 백업 구글 문서 → 기본 접힘(보조 영역). 내부 요소·ID는 그대로 -->
+    <details id="histBackupFold" class="uid-fold mb-3" style="border:1px solid var(--line);border-radius:16px;background:var(--card)">
+      <summary>
         <span class="font-bold text-[11px] text-blue-600 dark:text-blue-400">📄 히스토리 백업 구글 문서</span>
+        <span class="uid-fold-hint">구글 문서 연동 · 눌러서 펼치기</span>
+      </summary>
+      <div class="uid-fold-body" style="padding-top:0">
+    <div class="space-y-2">
+      <div class="flex justify-between items-center card-header-mobile-col">
+        <span class="font-bold text-[10.5px] opacity-70">📄 히스토리 백업 구글 문서</span>
         <button onclick="autoCreateMainDocs()" class="btn btn-sm text-[9px] py-0.5 px-2" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe">✨ 문서 자동 탐색/생성/연동</button>
       </div>
       <div class="grid grid-cols-1 gap-2 text-[10px]">
@@ -694,6 +724,8 @@ window.__perfToggle = function(){
         <div id="extraDocsContainer" class="space-y-1"><div class="text-[9.5px] opacity-50 italic">추가 연결된 문서가 없습니다.</div></div>
       </div>
     </div>
+      </div>
+    </details>
   </div>
 </div>
   
@@ -761,6 +793,13 @@ window.__perfToggle = function(){
         <button id="bottomGoogleLoginBtn" onclick="handleGoogleLogin()" class="btn btn-primary flex-1 py-3 text-[11px] hidden" style="display: inline-flex;">🔑 구글 연동(로그인)</button>
         <button id="buildBtn" class="btn btn-yellow flex-1 py-3 text-[12px] font-black shadow-lg">🚀 최종 빌드 &amp; 히스토리 기록</button>
       </div>
+      <!-- v9.7.5: 📁 폴더째·다중 파일·ZIP 업로드 → 기본 접힘(보조 영역). 내부 input·핸들러 그대로 -->
+      <details id="multiUploadFold" class="uid-fold uid-fold-inline">
+        <summary>
+          <span class="text-[10.5px] font-bold">📁 폴더째 · 다중 파일 · ZIP 업로드</span>
+          <span class="uid-fold-hint">보조 · 눌러서 펼치기</span>
+        </summary>
+        <div class="uid-fold-body">
       <div class="flex flex-col gap-2 w-full mt-2">
         <input id="multiFileTargetDir" oninput="window.updatePathPreview &amp;&amp; window.updatePathPreview()" class="input text-[11px] w-full" placeholder="📁 대상 폴더 (예: notices/ 또는 src/components/ - 비우면 루트, 파일명 쓰지 마세요)" value="">
         <div class="flex gap-2 w-full">
@@ -787,6 +826,8 @@ window.__perfToggle = function(){
       💡 폴더 자동 생성: 대상 폴더에 <code>new-folder/</code> 입력하고 파일 선택하면 자동 생성. 기존 폴더면 그 안에 업로드.<br>
       📱 iPhone: 다운로드한 파일이 안 보이면 파일 선택 후 <b>찾아보기 → 나의 iPhone → 다운로드</b> 폴더로 들어가면 있어요. 필터 제거했으니 이제 다 보입니다.
       </div>
+        </div>
+      </details>
     </div>
   </div>
   
@@ -851,23 +892,8 @@ window.__perfToggle = function(){
     <div class="text-[9px] opacity-60 mt-1 leading-relaxed">※ 줄을 누르면 위 🌿 작업 브랜치 카드로 이동하며 <b>저장소 전환 · 브랜치·PR 세팅 · 미리보기 버튼 활성화</b>까지 한 번에 돼요. <b>👁️ 미리보기</b>는 미리보기 화면까지 바로 열어 주고, ⚡는 확인 창을 거쳐 Squash 병합합니다. (main 원본은 그대로 유지)</div>
   </div>
 
-  <!-- v9.7.0: 🌐 모든 레포 열린 PR 모아보기 (독립 카드) -->
-  <div class="card mb-3" style="border:1px solid var(--line)">
-    <div class="flex justify-between items-center gap-1.5">
-      <div class="text-[11px] font-bold">🌐 모든 레포 열린 PR</div>
-      <button class="btn btn-sm text-[9.5px] py-1 px-2 shrink-0" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe" onclick="bpAllPrLoad()">🔄 불러오기</button>
-    </div>
-    <div id="allPrBox" class="text-[10px] mt-1.5 leading-relaxed"><span class="opacity-60">개인·조직 모든 레포의 열린 PR을 한 화면에 모아 보여줘요. 줄을 누르면 그 레포·PR로 이동합니다.</span></div>
-  </div>
-
-  <!-- v9.6.4: 📜 업데이트 내역 (병합된 PR + 최근 커밋) — 독립 블록 -->
-  <div class="card mb-3" style="border:1px solid var(--line)">
-    <div class="flex justify-between items-center gap-1.5">
-      <div class="text-[11px] font-bold">📜 업데이트 내역</div>
-      <button id="showUpdateHistoryBtn" class="btn btn-sm text-[9.5px] py-1 px-2 shrink-0" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe">📜 보기</button>
-    </div>
-    <div class="text-[9px] opacity-60 mt-1 leading-relaxed">최근 버전·날짜·PR/커밋 제목·GitHub 링크를 모아서 보여줘요.</div>
-  </div>
+  <!-- v9.7.5: 🌐 모든 레포 열린 PR · 📜 업데이트 내역 카드는 아래 📜 히스토리 & 타임머신 접이식 섹션으로 옮겼다.
+       (기존 요소·ID·핸들러·문구 보존 · 여기 있던 중복 카드만 걷어냄) -->
 
   <div id="livePreviewBox" class="live-preview-box mb-4 shadow-lg">
     <div class="live-preview-header">
@@ -883,26 +909,64 @@ window.__perfToggle = function(){
     <iframe id="livePreviewFrame" class="live-preview-iframe" sandbox="allow-scripts allow-forms allow-popups allow-modals"></iframe>
   </div>
   
-  <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
-    <div class="card mb-0 md:col-span-2">
-      <h2 class="font-bold text-[11px] mb-2">⏰ 타임머신 - 과거 버전 롤백</h2>
-      <div class="grid grid-cols-3 gap-1 mb-2">
-        <button id="showGithubCommitHistoryBtn" class="btn btn-sm btn-primary text-[9px] sm:text-[10px] w-full py-1.5 px-1 min-h-[32px] leading-tight truncate">🐙 GitHub</button>
-        <button id="showDraftHistoryBtn" class="btn btn-sm text-[9px] sm:text-[10px] w-full py-1.5 px-1 min-h-[32px] leading-tight truncate">📦 로컬</button>
-        <button onclick="restorePartialPatch()" class="btn btn-sm text-[9px] sm:text-[10px] w-full py-1.5 px-1 min-h-[32px] leading-tight truncate" style="background:#fef3c7;color:#92400e;border-color:#fde68a">♻️ 복구</button>
+  <!-- v9.7.5: 📜 히스토리 & 타임머신 — 📜 업데이트 내역 + ⏰ 타임머신(🐙 GitHub / 📦 로컬 / ♻️ 복구) + 🌐 모든 레포 열린 PR을
+       하나의 접이식 섹션(기본 접힘)으로 통합. 기존 버튼·목록 ID와 핸들러, 문구는 그대로 산다. -->
+  <details id="historyTimemachineFold" class="card uid-fold mb-4" style="border:1px solid var(--line)">
+    <summary>
+      <span class="font-bold text-[11px]">📜 히스토리 &amp; 타임머신</span>
+      <span class="uid-fold-hint">업데이트 내역 · GitHub/로컬 롤백 · 모든 레포 PR</span>
+    </summary>
+    <div class="uid-fold-body">
+
+      <!-- 📜 업데이트 내역 (v9.6.4 · 기존 블록·ID 그대로) -->
+      <div class="p-2.5 rounded-xl border bg-[var(--bg)] mb-2" style="border-color:var(--line)">
+        <div class="flex justify-between items-center gap-1.5">
+          <div class="text-[11px] font-bold">📜 업데이트 내역</div>
+          <button id="showUpdateHistoryBtn" class="btn btn-sm text-[9.5px] py-1 px-2 shrink-0" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe">📜 보기</button>
+        </div>
+        <div class="text-[9px] opacity-60 mt-1 leading-relaxed">최근 버전·날짜·PR/커밋 제목·GitHub 링크를 모아서 보여줘요.</div>
       </div>
-      <div class="text-[9px] opacity-60 leading-relaxed mb-1">⭐ = 이 기기에서 저장한 잘 작동하는 빌드 표시 (GitHub 서버 별표 아님 · 레포별로 저장됨)</div>
-      <div id="versionHistoryBox" class="version-history">
-        <div class="text-[10px] text-gray-400 p-3 text-center">버튼을 눌러 과거 기록을 조회하세요</div>
+
+      <!-- ⏰ 타임머신 (기존 버튼·목록 ID 그대로) -->
+      <div class="p-2.5 rounded-xl border bg-[var(--bg)] mb-2" style="border-color:var(--line)">
+        <h2 class="font-bold text-[11px] mb-2">⏰ 타임머신 - 과거 버전 롤백</h2>
+        <div class="grid grid-cols-3 gap-1 mb-2">
+          <button id="showGithubCommitHistoryBtn" class="btn btn-sm btn-primary text-[9px] sm:text-[10px] w-full py-1.5 px-1 min-h-[32px] leading-tight truncate">🐙 GitHub</button>
+          <button id="showDraftHistoryBtn" class="btn btn-sm text-[9px] sm:text-[10px] w-full py-1.5 px-1 min-h-[32px] leading-tight truncate">📦 로컬</button>
+          <button onclick="restorePartialPatch()" class="btn btn-sm text-[9px] sm:text-[10px] w-full py-1.5 px-1 min-h-[32px] leading-tight truncate" style="background:#fef3c7;color:#92400e;border-color:#fde68a">♻️ 복구</button>
+        </div>
+        <!-- v9.7.5 NEW: 🐙 GitHub 커밋 범위 전환 (현재 파일 / 저장소 전체) -->
+        <div id="ghCommitScopeBar" class="flex items-center gap-1 mb-1.5 flex-wrap">
+          <span class="text-[9px] font-bold opacity-60 shrink-0">🐙 커밋 범위</span>
+          <button id="ghScopeFileBtn" type="button" onclick="setGhCommitScope('file')" class="btn btn-sm text-[9px] py-0.5 px-2" style="min-height:26px">📄 현재 파일</button>
+          <button id="ghScopeRepoBtn" type="button" onclick="setGhCommitScope('repo')" class="btn btn-sm text-[9px] py-0.5 px-2" style="min-height:26px">📚 저장소 전체</button>
+        </div>
+        <div id="ghScopeHint" class="text-[8.5px] opacity-55 leading-relaxed mb-1">🐙 GitHub을 누르면 현재 대상 파일의 커밋부터 보여줘요. [📚 저장소 전체]를 고르면 파일과 상관없이 저장소 전체 최신 커밋을 봅니다.</div>
+        <div class="text-[9px] opacity-60 leading-relaxed mb-1">⭐ = 이 기기에서 저장한 잘 작동하는 빌드 표시 (GitHub 서버 별표 아님 · 레포별로 저장됨)</div>
+        <div id="versionHistoryBox" class="version-history">
+          <div class="text-[10px] text-gray-400 p-3 text-center">버튼을 눌러 과거 기록을 조회하세요</div>
+        </div>
       </div>
+
+      <!-- 🌐 모든 레포 열린 PR (v9.7.0 · 기존 블록 그대로) -->
+      <div class="p-2.5 rounded-xl border bg-[var(--bg)]" style="border-color:var(--line)">
+        <div class="flex justify-between items-center gap-1.5">
+          <div class="text-[11px] font-bold">🌐 모든 레포 열린 PR</div>
+          <button class="btn btn-sm text-[9.5px] py-1 px-2 shrink-0" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe" onclick="bpAllPrLoad()">🔄 불러오기</button>
+        </div>
+        <div id="allPrBox" class="text-[10px] mt-1.5 leading-relaxed"><span class="opacity-60">개인·조직 모든 레포의 열린 PR을 한 화면에 모아 보여줘요. 줄을 누르면 그 레포·PR로 이동합니다.</span></div>
+      </div>
+
     </div>
-    <div class="card mb-0 md:col-span-1 bg-gray-50 dark:bg-gray-900 border-gray-300 dark:border-gray-700">
-      <div class="flex justify-between items-center mb-1">
-        <h2 class="font-bold text-[11.5px] text-blue-600 dark:text-blue-400 flex items-center gap-1"><span class="animate-pulse">📡</span> 실시간 빌드 로그</h2>
-        <button id="clearLogBtn" class="btn text-[9px] py-0.5 px-2 border-gray-300">지우기</button>
-      </div>
-      <div id="logArea" class="log h-[210px] bg-white dark:bg-[#0a0c10] shadow-inner text-[11px]"></div></div>
+  </details>
+
+  <!-- 📡 실시간 빌드 로그 (기존 그대로 · 이제 전체 폭 카드) -->
+  <div class="card mb-4 bg-gray-50 dark:bg-gray-900 border-gray-300 dark:border-gray-700">
+    <div class="flex justify-between items-center mb-1">
+      <h2 class="font-bold text-[11.5px] text-blue-600 dark:text-blue-400 flex items-center gap-1"><span class="animate-pulse">📡</span> 실시간 빌드 로그</h2>
+      <button id="clearLogBtn" class="btn text-[9px] py-0.5 px-2 border-gray-300">지우기</button>
     </div>
+    <div id="logArea" class="log h-[210px] bg-white dark:bg-[#0a0c10] shadow-inner text-[11px]"></div>
   </div>
 </div>
   
@@ -3628,7 +3692,7 @@ function closeArtifactCleanupModal(){
     const d = new Date();
     const stamp = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
     const lines = [];
-    var builderVer = 'v9.7.4';
+    var builderVer = 'v9.7.5';
     try { var verMatch = String(document.title || '').match(/Builder-a4u\s+(v\d+\.\d+\.\d+)/i); if (verMatch) builderVer = verMatch[1]; } catch (e) {}
     lines.push('> 마지막 업데이트: ' + stamp + ' (KST) · Builder-a4u ' + builderVer + ' · ' + getActiveRepoOwner() + '/' + currentRepo);
     lines.push('');
@@ -8139,14 +8203,46 @@ ${contextConstraint}`;
     } catch(e) { return false; }
   }
   
+  /* ===== v9.7.5: 🐙 타임머신 커밋 범위 전환 (📄 현재 파일 ↔ 📚 저장소 전체) =====
+     - 기존 동작(현재 대상 파일의 커밋만 조회)을 기본값으로 그대로 두고, 범위만 전환할 수 있게 덧붙인다.
+     - 저장소 전체를 고르면 파일과 상관없이 그 레포의 최신 커밋을 본다(👁️ 보기·↺ 롤백은 현재 대상 파일 기준). */
+  window._ghCommitScope = window._ghCommitScope || 'file';
+  window.renderGhScopeBar = function() {
+    var scope = window._ghCommitScope === 'repo' ? 'repo' : 'file';
+    var fb = $('ghScopeFileBtn'), rb = $('ghScopeRepoBtn'), hint = $('ghScopeHint');
+    if (fb) {
+      fb.style.background = scope === 'file' ? '#111111' : 'var(--card)';
+      fb.style.color = scope === 'file' ? '#ffffff' : 'var(--txt)';
+      fb.style.borderColor = scope === 'file' ? '#111111' : 'var(--line)';
+      fb.style.fontWeight = scope === 'file' ? '900' : '700';
+    }
+    if (rb) {
+      rb.style.background = scope === 'repo' ? '#111111' : 'var(--card)';
+      rb.style.color = scope === 'repo' ? '#ffffff' : 'var(--txt)';
+      rb.style.borderColor = scope === 'repo' ? '#111111' : 'var(--line)';
+      rb.style.fontWeight = scope === 'repo' ? '900' : '700';
+    }
+    if (hint) hint.textContent = scope === 'repo'
+      ? '저장소 전체 최신 커밋을 보는 중 (파일 무관) · 👁️ 보기/↺ 롤백은 현재 대상 파일 기준'
+      : '현재 대상 파일의 커밋만 보는 중 · [📚 저장소 전체]를 누르면 파일과 상관없이 전체 커밋';
+  };
+  window.setGhCommitScope = function(scope) {
+    window._ghCommitScope = (scope === 'repo') ? 'repo' : 'file';
+    try { renderGhScopeBar(); } catch(e) {}
+    try { loadGitHubCommitHistory(); } catch(e) {}
+  };
+
   async function loadGitHubCommitHistory() {
     const box = $('versionHistoryBox'); if (!box) return;
     const file = $('mainFileInput')?.value?.trim() || mainFile || 'index.html';
+    const ghScope = window._ghCommitScope === 'repo' ? 'repo' : 'file';
     box.innerHTML = `<div class="text-[10px] text-gray-400 p-3 text-center">로드 중...</div>`;
     const pat = getGitHubPat(); const headers = { 'Accept': 'application/vnd.github.v3+json' };
     if (pat && pat.length > 10) headers.Authorization = 'Bearer ' + pat;
     try {
-      const res = await fetch(`https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/commits?path=${encodeURIComponent(file)}&per_page=15`, { headers });
+      const commitsUrl = `https://api.github.com/repos/${getActiveRepoOwner()}/${currentRepo}/commits?per_page=15`
+        + (ghScope === 'file' ? `&path=${encodeURIComponent(file)}` : '');
+      const res = await fetch(commitsUrl, { headers });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const commits = await res.json();
       const starred = loadStarredCommits();
@@ -8162,7 +8258,7 @@ ${contextConstraint}`;
       });
       let shown = filterOn ? items.filter((x) => x.star) : items.slice();
       if (!filterOn) shown = shown.sort((a, b) => ((b.star ? 1 : 0) - (a.star ? 1 : 0)));
-      let html = `<div class="flex items-center justify-between gap-1 mb-2 px-1"><span class="text-[10px] font-bold">⭐ 별표 ${starredCount}개 · 전체 ${commits.length}개</span><button onclick="toggleStarFilter()" class="btn btn-sm text-[9px] py-0.5 px-2" style="${filterOn ? 'background:#facc15;color:#111;border-color:#facc15;' : ''}">${filterOn ? '⭐ 별표만 보는 중 (전체 보기)' : '⭐ 별표만 보기'}</button><button onclick="exportAllStarred()" class="btn btn-sm text-[9px] py-0.5 px-2" style="background:#e0e7ff;border-color:#c7d2fe;">별표 전체 복사</button><button onclick="importAllStarred()" class="btn btn-sm text-[9px] py-0.5 px-2" style="background:#dcfce7;border-color:#bbf7d0;">별표 전체 가져오기</button></div>`;
+      let html = `<div class="flex items-center justify-between gap-1 mb-2 px-1 flex-wrap"><span class="text-[10px] font-bold">⭐ 별표 ${starredCount}개 · 전체 ${commits.length}개 · ${ghScope === 'repo' ? '📚 저장소 전체' : '📄 ' + escapeHtmlStar(file)}</span><button onclick="toggleStarFilter()" class="btn btn-sm text-[9px] py-0.5 px-2" style="${filterOn ? 'background:#facc15;color:#111;border-color:#facc15;' : ''}">${filterOn ? '⭐ 별표만 보는 중 (전체 보기)' : '⭐ 별표만 보기'}</button><button onclick="exportAllStarred()" class="btn btn-sm text-[9px] py-0.5 px-2" style="background:#e0e7ff;border-color:#c7d2fe;">별표 전체 복사</button><button onclick="importAllStarred()" class="btn btn-sm text-[9px] py-0.5 px-2" style="background:#dcfce7;border-color:#bbf7d0;">별표 전체 가져오기</button></div>`;
       if (shown.length === 0) {
         html += filterOn ? `<div class="text-[10px] text-gray-400 p-3 text-center">별표한 빌드가 없어요.<br>잘 작동하는 빌드에서 ⭐ 별표를 눌러보세요.</div>` : `<div class="text-[10px] text-gray-400 p-3 text-center">기록 없음</div>`;
       }
@@ -8192,7 +8288,11 @@ ${contextConstraint}`;
   }
   
   window.previewGitHubCommit = async function(sha, shortSha) {
-    try { showLivePreviewCurrent(await fetchGitHubCommitContent(sha), `👁️ 미리보기 (#${shortSha})`); } catch(e) {}
+    try { showLivePreviewCurrent(await fetchGitHubCommitContent(sha), `👁️ 미리보기 (#${shortSha})`); }
+    catch(e) {
+      /* v9.7.5: 📚 저장소 전체 커밋 중에는 현재 대상 파일이 없는 커밋도 있다 → 침몰하지 않고 안내 */
+      try { showToast(`⚠️ #${shortSha} 커밋에는 현재 대상 파일이 없어 미리보기를 열 수 없어요`, 'warn'); } catch(_e) {}
+    }
   };
   window.rollbackGitHubCommit = async function(sha, shortSha) {
     try {
@@ -10671,6 +10771,7 @@ function setupEventListeners() {
         }
     });
     $('showGithubCommitHistoryBtn')?.addEventListener('click', loadGitHubCommitHistory);
+    try { if (typeof renderGhScopeBar === 'function') renderGhScopeBar(); } catch(e) {}  /* v9.7.5: 🐙 커밋 범위 버튼 초기 표시 */
     $('showUpdateHistoryBtn')?.addEventListener('click', () => { if (typeof openUpdateHistory === 'function') openUpdateHistory(); });
     $('showDraftHistoryBtn')?.addEventListener('click', loadDraftHistory);
     $('googleLoginBtn')?.addEventListener('click', handleGoogleLogin);
