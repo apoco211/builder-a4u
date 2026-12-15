@@ -1,0 +1,19 @@
+{
+  "schema": "builder-orders/v1",
+  "updatedAt": "2026-12-15",
+  "_howto": "이 파일을 PR로 고치면 빌더의 📋 수주 프로젝트 카드에 바로 반영됩니다. status 키: consult(상담) | demo(시연중) | build(제작중) | review(검수중) | delivered(이관완료). repo는 owner/repo 형식(조직 레포 포함). 폰에서 바꾼 값은 카드의 [⬇️ JSON 내보내기]로 받은 파일을 이 자리에 올리면 됩니다.",
+  "orders": [
+    {
+      "id": "ord-2026-0001",
+      "client": "손윤혁",
+      "project": "퍼스플러스 MVP",
+      "status": "demo",
+      "package": "79만/49만 조율중",
+      "repo": "builder-studio-lab/demo-quote-mvp",
+      "demo": "https://builder-studio-lab.github.io/demo-quote-mvp/",
+      "note": "시연 진행 중 · 최종 금액 조율",
+      "createdAt": "2026-12-15",
+      "updatedAt": "2026-12-15"
+    }
+  ]
+}
