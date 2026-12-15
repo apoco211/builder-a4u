@@ -11743,10 +11743,13 @@ function startApp() {
       var st = localState();
       var item = normalize(obj);
       var i;
-      var addedIdx = -1;
+      var addedIdx = -1, inBase = false;
       for (i = 0; i < st.added.length; i++) { if (normalize(st.added[i]).id === item.id) { addedIdx = i; break; } }
+      for (i = 0; i < _base.length; i++) { if (normalize(_base[i]).id === item.id) { inBase = true; break; } }
+      /* 원본(orders.json)에 있는 건은 덮어쓰기(edit), 이 폰에서 새로 만든 건은 추가(added) */
       if (addedIdx >= 0) st.added[addedIdx] = item;
-      else st.edit[item.id] = item;
+      else if (inBase) st.edit[item.id] = item;
+      else st.added.push(item);
       if (st.del.length) st.del = st.del.filter(function(x) { return x !== item.id; });
       saveLocalState(st);
       return item;
