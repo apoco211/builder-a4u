@@ -23,7 +23,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.7.3</title>
+  <title>Builder-a4u v9.7.4</title>
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -542,7 +542,7 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex flex-wrap justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.7.3</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.7.4</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit max-w-full min-w-0 overflow-hidden flex-wrap" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
@@ -642,6 +642,25 @@ window.__perfToggle = function(){
 
       <button type="button" onclick="dealCleanExport()" class="btn w-full py-3 text-[12px] font-black" style="background:#ede9fe;color:#4c1d95;border:1px solid #ddd6fe">📦 클린 내보내기 (고객 전달용)</button>
       <div class="text-[9px] opacity-60 mt-1 leading-relaxed">토큰·내부 주소를 빼고, GitHub Pages 켜는 순서와 Firebase·API 키 교체 안내가 담긴 README.md를 함께 ZIP으로 내려받아요.</div>
+    </div>
+
+    <!-- v9.7.4 NEW: 📋 수주 프로젝트 카드 (📦 수주·이관 도구 바로 아래, 기존 카드·요소는 그대로) -->
+    <div id="orderTrackerCard" class="p-3 rounded-[12px] border bg-[var(--bg)] mb-3" style="border-color:#bfdbfe">
+      <div class="flex justify-between items-center mb-2 card-header-mobile-col">
+        <h2 class="font-bold text-[12px]" style="color:#1d4ed8">📋 수주 프로젝트 <span id="ordCountLabel" class="text-[9.5px] font-normal opacity-60">불러오는 중…</span></h2>
+        <span class="text-[9px] opacity-60">orders.json + 폰 수정</span>
+      </div>
+      <div id="ordListBox" class="space-y-1.5"><div class="text-[10px] opacity-60">⏳ 수주 목록을 불러오는 중…</div></div>
+      <div class="grid grid-cols-2 gap-1.5 mt-2">
+        <button type="button" onclick="ordOpenAdd()" class="btn btn-sm py-2 text-[10.5px] w-full font-black" style="background:#dbeafe;color:#1e40af;border-color:#bfdbfe">➕ 새 수주 건</button>
+        <button type="button" onclick="ordReload(true)" class="btn btn-sm py-2 text-[10.5px] w-full" style="background:#ffffff;color:#334155;border-color:#e2e8f0">🔄 새로고침</button>
+      </div>
+      <div class="grid grid-cols-3 gap-1.5 mt-1.5">
+        <button type="button" onclick="ordExportJson()" class="btn btn-sm py-2 text-[9.5px] w-full" style="background:#f0fdf4;color:#166534;border-color:#bbf7d0">⬇️ JSON 내보내기</button>
+        <label class="btn btn-sm py-2 text-[9.5px] w-full text-center cursor-pointer" style="background:#f8fafc;color:#334155;border-color:#e2e8f0">⬆️ JSON 가져오기<input type="file" id="ordImportInput" accept=".json,application/json" class="hidden" onchange="ordImportFile(this)"></label>
+        <button type="button" onclick="ordResetLocal()" class="btn btn-sm py-2 text-[9.5px] w-full" style="background:#ffffff;color:#64748b;border-color:#e2e8f0">↺ 초기화</button>
+      </div>
+      <div class="text-[9px] opacity-60 mt-1 leading-relaxed">항목을 누르면 그 저장소로 <b>전환 + 미리보기</b>, <b>🔀</b>로 열린 PR 확인·PR 브랜치 미리보기까지 바로 이어져요. 상태 배지를 누르면 <b>상담→시연중→제작중→검수중→이관완료</b> 순서로 바뀌고, 폰에서 바꾼 값은 <b>⬇️ JSON 내보내기</b>로 orders.json에 올려 PR 하면 모두에게 반영돼요.</div>
     </div>
 
     <div class="p-3 rounded-[12px] border bg-[var(--bg)] space-y-2" style="border-color:var(--line)">
@@ -3609,7 +3628,7 @@ function closeArtifactCleanupModal(){
     const d = new Date();
     const stamp = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
     const lines = [];
-    var builderVer = 'v9.7.3';
+    var builderVer = 'v9.7.4';
     try { var verMatch = String(document.title || '').match(/Builder-a4u\s+(v\d+\.\d+\.\d+)/i); if (verMatch) builderVer = verMatch[1]; } catch (e) {}
     lines.push('> 마지막 업데이트: ' + stamp + ' (KST) · Builder-a4u ' + builderVer + ' · ' + getActiveRepoOwner() + '/' + currentRepo);
     lines.push('');
@@ -11525,6 +11544,736 @@ function startApp() {
       try { patchPreviewForBanner(); refreshUI(); } catch(e){}
     });
   })();
+
+
+  /* ============================================================
+     v9.7.4: 📋 수주 프로젝트 트래커 (orders.json + 폰 수정 + 다이렉트 연결)
+       1) 저장소 루트의 orders.json 을 읽어 수주 건 목록 카드로 표시
+          (고객명·프로젝트명 / 진행 상태(상담·시연중·제작중·검수중·이관완료) / 패키지·금액 / 연결 저장소 owner/repo)
+       2) 폰(localStorage)에서 상태 변경·새 수주 건 추가·수정·삭제 + 원본과 병합, 초기화, JSON 내보내기/가져오기
+       3) 항목을 누르면 그 저장소로 즉시 전환 → 미리보기 + 그 저장소의 열린 PR 확인까지 한 번에 연결
+     - 기존 카드·기능·디자인은 그대로 두고 이 블록만 덧붙인다.
+     - PR #50(fix/pr-inbox-preview-flow)이 만든 🌿 작업 브랜치 카드(bpState·bpSelectPR·bpPreviewBranch)를
+       그대로 재사용하므로 두 기능이 함께 병합돼도 같은 함수만 다시 쓸 뿐 서로 덮어쓰지 않는다.
+     ============================================================ */
+  (function(){
+    'use strict';
+
+    var ORD_STATUSES = [
+      { key:'consult',   label:'상담',     emoji:'💬', color:'#1d4ed8', bg:'#eff6ff', line:'#bfdbfe' },
+      { key:'demo',      label:'시연중',   emoji:'🟢', color:'#065f46', bg:'#ecfdf5', line:'#a7f3d0' },
+      { key:'build',     label:'제작중',   emoji:'🛠️', color:'#92400e', bg:'#fffbeb', line:'#fde68a' },
+      { key:'review',    label:'검수중',   emoji:'🔍', color:'#6b21a8', bg:'#f3e8ff', line:'#e9d5ff' },
+      { key:'delivered', label:'이관완료', emoji:'📦', color:'#475569', bg:'#f1f5f9', line:'#cbd5e1' }
+    ];
+    var LS_LOCAL   = 'builder_orders_local_v1';    /* 폰 수정분: { added:[], edit:{}, del:[] } */
+    var LS_PRCACHE = 'builder_orders_prcache_v1';  /* 열린 PR 개수 캐시(10분) */
+    var PR_TTL     = 10 * 60 * 1000;
+    var ORD_BASE_FALLBACK = { owner:'apoco211', repo:'builder-a4u' };
+
+    var _base = [];          /* orders.json 원본 */
+    var _baseFrom = '';      /* 실제로 읽어온 주소 */
+    var _baseErr = '';
+    var _loading = false;
+    var _prCache = null;     /* { 'owner/repo': { at, prs:[...] } } */
+    var _editingId = '';
+    var _busy = {};
+
+    function el(id){ return document.getElementById(id); }
+    function $(id){ return document.getElementById(id); }
+    function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+    function lsSet(k, v){ try { localStorage.setItem(k, v); return true; } catch(e){ return false; } }
+    function lsDel(k){ try { localStorage.removeItem(k); return true; } catch(e){ return false; } }
+    function toast(msg, type){
+      try { if (typeof showToast === 'function') { showToast(msg, type || 'info'); return; } } catch(e){}
+      try { if (typeof log === 'function') log(msg, type === 'ok' ? 'ok' : (type === 'err' ? 'err' : 'info')); } catch(e){}
+    }
+    function esc(s){
+      var v = (s === null || s === undefined) ? '' : String(s);
+      /* 속성(onclick·href)과 본문에 모두 쓰므로 따옴표까지 직접 막는다 */
+      return v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function today(){
+      var d = new Date();
+      function p(n){ return (n < 10 ? '0' : '') + n; }
+      return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+    }
+    function newId(){ return 'ord-' + Date.now().toString(36) + '-' + Math.floor(Math.random() * 900 + 100); }
+    function cloneObj(o){
+      var out = {};
+      for (var k in o) { if (Object.prototype.hasOwnProperty.call(o, k)) out[k] = o[k]; }
+      return out;
+    }
+
+    /* ---------- 상태 ---------- */
+    function statusOf(key){
+      var s = String(key || '').toLowerCase();
+      for (var i = 0; i < ORD_STATUSES.length; i++) { if (ORD_STATUSES[i].key === s) return ORD_STATUSES[i]; }
+      return ORD_STATUSES[0];
+    }
+    function statusKey(v){
+      var s = String(v === null || v === undefined ? '' : v).trim().toLowerCase();
+      if (!s) return 'consult';
+      if (s === 'consult' || s === '상담' || s === '문의' || s === '상담중') return 'consult';
+      if (s === 'demo' || s === '시연중' || s === '시연' || s === '데모' || s === 'demoing') return 'demo';
+      if (s === 'build' || s === '제작중' || s === '제작' || s === '작업중' || s === '개발중') return 'build';
+      if (s === 'review' || s === '검수중' || s === '검수' || s === '확인중') return 'review';
+      if (s === 'delivered' || s === '이관완료' || s === '이관' || s === '완료' || s === '납품완료') return 'delivered';
+      return 'consult';
+    }
+    function statusIndex(key){
+      for (var i = 0; i < ORD_STATUSES.length; i++) { if (ORD_STATUSES[i].key === key) return i; }
+      return 0;
+    }
+
+    /* ---------- 데이터 정규화 (영문 키·한글 키 둘 다 받아준다) ---------- */
+    function normalize(o){
+      o = o || {};
+      function pick(){
+        for (var i = 0; i < arguments.length; i++) {
+          var k = arguments[i];
+          if (o[k] !== undefined && o[k] !== null && String(o[k]).trim() !== '') return o[k];
+        }
+        return '';
+      }
+      var id = String(pick('id', 'ID', 'uid', 'key') || newId()).trim();
+      return {
+        id: id,
+        client: String(pick('client', 'customer', '고객명', '고객') || '').trim(),
+        project: String(pick('project', 'projectName', '프로젝트명', '프로젝트') || '').trim(),
+        status: statusKey(pick('status', 'state', '진행상태', '상태', 'progress')),
+        package: String(pick('package', 'packageName', 'plan', '금액', '패키지', '견적', 'price') || '').trim(),
+        repo: splitRepo(pick('repo', 'repository', 'repoFull', '저장소', '레포')).full,
+        demo: String(pick('demo', 'demoUrl', 'previewUrl', '시연링크', '시연', '미리보기') || '').trim(),
+        note: String(pick('note', 'memo', '메모', '비고') || '').trim(),
+        createdAt: String(pick('createdAt', 'created', '등록일', '시작일') || '').trim(),
+        updatedAt: String(pick('updatedAt', 'updated', '수정일') || '').trim()
+      };
+    }
+    function splitRepo(v){
+      var raw = String(v === null || v === undefined ? '' : v).trim()
+        .replace(/^https?:\/\/(www\.)?github\.com\//i, '')
+        .replace(/\.git$/i, '')
+        .replace(/^\/+|\/+$/g, '');
+      var parts = raw.split('/').filter(function(s) { return s !== ''; });
+      if (parts.length >= 2) return { owner: parts[0], repo: parts[1], full: parts[0] + '/' + parts[1] };
+      if (parts.length === 1) return { owner: '', repo: parts[0], full: parts[0] };
+      return { owner: '', repo: '', full: '' };
+    }
+    function repoFullOf(it){
+      var t = splitRepo(it && it.repo);
+      return t.full;
+    }
+    function extractList(data){
+      if (Array.isArray(data)) return data;
+      if (!data || typeof data !== 'object') return null;
+      var keys = ['orders', 'items', 'list', '수주', '수주목록'];
+      for (var i = 0; i < keys.length; i++) {
+        if (Array.isArray(data[keys[i]])) return data[keys[i]];
+      }
+      return null;
+    }
+
+    /* ---------- 폰 저장분(로컬 수정) ---------- */
+    function localState(){
+      var raw = lsGet(LS_LOCAL);
+      var st = { added: [], edit: {}, del: [] };
+      if (!raw) return st;
+      try {
+        var v = JSON.parse(raw);
+        if (Array.isArray(v)) { st.added = v; return st; }
+        if (v && typeof v === 'object') {
+          if (Array.isArray(v.added)) st.added = v.added;
+          if (v.edit && typeof v.edit === 'object') st.edit = v.edit;
+          if (Array.isArray(v.del)) st.del = v.del;
+        }
+      } catch(e){}
+      return st;
+    }
+    function saveLocalState(st){
+      var out = { added: (st.added || []).map(normalize), edit: st.edit || {}, del: st.del || [] };
+      if (!out.added.length && !out.del.length && !Object.keys(out.edit).length) { lsDel(LS_LOCAL); return true; }
+      return lsSet(LS_LOCAL, JSON.stringify(out));
+    }
+    function hasLocalChanges(){
+      var st = localState();
+      return !!(st.added.length || st.del.length || Object.keys(st.edit).length);
+    }
+
+    /* 원본 + 폰 수정 병합 (폰 수정이 있으면 그 항목은 폰 값이 이긴다) */
+    function mergedList(){
+      var st = localState();
+      var out = [], seen = {};
+      var i, id;
+      for (i = 0; i < _base.length; i++) {
+        var b = normalize(_base[i]);
+        if (!b.id || seen[b.id]) continue;
+        if (st.del.indexOf(b.id) >= 0) continue;
+        var o = b;
+        if (st.edit[b.id]) { o = normalize(st.edit[b.id]); o.id = b.id; }
+        seen[b.id] = 1;
+        out.push(o);
+      }
+      for (i = 0; i < st.added.length; i++) {
+        var a = normalize(st.added[i]);
+        if (!a.id) a.id = newId();
+        if (st.del.indexOf(a.id) >= 0) continue;
+        if (st.edit[a.id]) { var a2 = normalize(st.edit[a.id]); a2.id = a.id; a = a2; }
+        if (seen[a.id]) {              /* 같은 id가 원본에도 있으면 폰 값으로 덮어쓴다 */
+          for (var j = 0; j < out.length; j++) { if (out[j].id === a.id) { out[j] = a; break; } }
+          continue;
+        }
+        seen[a.id] = 1;
+        out.push(a);
+      }
+      return out;
+    }
+    function findOrder(id){
+      var list = mergedList();
+      for (var i = 0; i < list.length; i++) { if (list[i].id === id) return list[i]; }
+      return null;
+    }
+    function isLocalAdded(id){
+      var st = localState();
+      for (var i = 0; i < st.added.length; i++) { if (normalize(st.added[i]).id === id) return true; }
+      return false;
+    }
+    /* 저장: 폰에서 추가한 항목은 added를 고치고, 원본 항목은 edit 덮어쓰기로 남긴다 */
+    function upsertOrder(obj){
+      var st = localState();
+      var item = normalize(obj);
+      var i;
+      var addedIdx = -1, inBase = false;
+      for (i = 0; i < st.added.length; i++) { if (normalize(st.added[i]).id === item.id) { addedIdx = i; break; } }
+      for (i = 0; i < _base.length; i++) { if (normalize(_base[i]).id === item.id) { inBase = true; break; } }
+      /* 원본(orders.json)에 있는 건은 덮어쓰기(edit), 이 폰에서 새로 만든 건은 추가(added) */
+      if (addedIdx >= 0) st.added[addedIdx] = item;
+      else if (inBase) st.edit[item.id] = item;
+      else st.added.push(item);
+      if (st.del.length) st.del = st.del.filter(function(x) { return x !== item.id; });
+      saveLocalState(st);
+      return item;
+    }
+    function removeOrder(id){
+      var st = localState();
+      st.added = (st.added || []).filter(function(o) { return normalize(o).id !== id; });
+      delete st.edit[id];
+      if (st.del.indexOf(id) < 0) st.del.push(id);
+      saveLocalState(st);
+    }
+
+    /* ---------- orders.json 읽기 ---------- */
+    function baseRepo(){
+      try {
+        var host = String(location.hostname || '');
+        var seg = String(location.pathname || '').split('/').filter(function(s) { return s !== ''; });
+        if (/\.github\.io$/i.test(host) && seg.length) return { owner: host.split('.')[0], repo: seg[0] };
+        if (/^raw\.githack\.com$/i.test(host) && seg.length >= 2) return { owner: seg[0], repo: seg[1] };
+        if (/^raw\.githubusercontent\.com$/i.test(host) && seg.length >= 2) return { owner: seg[0], repo: seg[1] };
+      } catch(e){}
+      return ORD_BASE_FALLBACK;
+    }
+    async function loadOrders(force){
+      if (_loading) return false;
+      _loading = true;
+      renderHeader();
+      var base = baseRepo();
+      var urls = [
+        'orders.json?t=' + Date.now(),
+        'https://raw.githubusercontent.com/' + base.owner + '/' + base.repo + '/main/orders.json?t=' + Date.now()
+      ];
+      var got = null, err = '';
+      for (var i = 0; i < urls.length; i++) {
+        try {
+          var res = await fetch(urls[i], { cache: 'no-store' });
+          if (!res.ok) { err = 'HTTP ' + res.status; continue; }
+          var data = await res.json();
+          var list = extractList(data);
+          if (!list) { err = 'orders 배열을 찾지 못했어요'; continue; }
+          got = { list: list, from: urls[i] };
+          break;
+        } catch(e) { err = (e && e.message) ? e.message : String(e); }
+      }
+      _loading = false;
+      if (got) {
+        _base = got.list.map(normalize);
+        _baseFrom = got.from;
+        _baseErr = '';
+      } else {
+        _base = _base || [];
+        _baseErr = err || 'orders.json 을 읽지 못했어요';
+      }
+      render();
+      if (got && force) toast('🔄 orders.json 새로 읽음 — ' + _base.length + '건', 'ok');
+      try { log('📋 수주 프로젝트: orders.json ' + (got ? ('읽음(' + _base.length + '건)') : ('읽기 실패 - ' + _baseErr)), got ? 'ok' : 'warn'); } catch(e){}
+      loadCounts();
+      return !!got;
+    }
+
+    /* ---------- GitHub API (PAT 있으면 쓰고, 없으면 공개 호출) ---------- */
+    async function ordApi(path){
+      var pat = '';
+      try { pat = (typeof getGitHubPat === 'function' ? getGitHubPat() : '') || ''; } catch(e) { pat = ''; }
+      var headers = { 'Accept': 'application/vnd.github+json' };
+      if (pat) headers['Authorization'] = 'Bearer ' + pat;
+      var res = await fetch('https://api.github.com' + path, { headers: headers, cache: 'no-store' });
+      var data = null;
+      try { data = await res.json(); } catch(e) { data = null; }
+      if (!res.ok) {
+        var msg = (data && data.message) || ('HTTP ' + res.status);
+        if (res.status === 403 || res.status === 429) msg = 'GitHub API 호출 한도를 넘었어요 (설정 탭에서 PAT를 넣으면 넉넉해져요)';
+        if (res.status === 404) msg = '저장소를 찾지 못했어요';
+        var err = new Error(msg); err.status = res.status; throw err;
+      }
+      return data;
+    }
+
+    function prCacheGet(){
+      if (_prCache) return _prCache;
+      _prCache = {};
+      try {
+        var v = JSON.parse(lsGet(LS_PRCACHE) || '{}');
+        if (v && typeof v === 'object') _prCache = v;
+      } catch(e) { _prCache = {}; }
+      return _prCache;
+    }
+    function prCacheSave(){
+      try {
+        var now = Date.now(), out = {};
+        for (var k in _prCache) {
+          if (!Object.prototype.hasOwnProperty.call(_prCache, k)) continue;
+          if (_prCache[k] && (now - (_prCache[k].at || 0)) < PR_TTL) out[k] = _prCache[k];
+        }
+        _prCache = out;
+        lsSet(LS_PRCACHE, JSON.stringify(out));
+      } catch(e){}
+    }
+    async function loadPRsFor(owner, repo, force){
+      var key = (String(owner || '') + '/' + String(repo || '')).toLowerCase();
+      var cache = prCacheGet();
+      var c = cache[key];
+      if (!force && c && (Date.now() - (c.at || 0) < PR_TTL)) return { prs: c.prs || [], cached: true };
+      if (!owner || !repo) return { prs: [], error: '저장소 정보가 없어요' };
+      try {
+        var list = await ordApi('/repos/' + encodeURIComponent(owner) + '/' + encodeURIComponent(repo) + '/pulls?state=open&per_page=20&sort=updated&direction=desc');
+        var prs = Array.isArray(list) ? list : [];
+        cache[key] = { at: Date.now(), prs: prs };
+        prCacheSave();
+        updateCountBadges(key, prs.length);
+        return { prs: prs };
+      } catch(e) {
+        return { prs: (c && c.prs) || [], error: (e && e.message) ? e.message : String(e) };
+      }
+    }
+    function updateCountBadges(key, n){
+      try {
+        var btns = document.querySelectorAll('[data-ord-prbtn]');
+        for (var i = 0; i < btns.length; i++) {
+          if (String(btns[i].getAttribute('data-ord-prbtn')).toLowerCase() === String(key).toLowerCase()) {
+            btns[i].textContent = '🔀 열린 PR ' + n;
+          }
+        }
+      } catch(e){}
+    }
+    /* 목록에 있는 저장소의 열린 PR 개수를 조용히 채운다 (캐시 10분) */
+    async function loadCounts(){
+      var list = mergedList();
+      var seen = {};
+      for (var i = 0; i < list.length; i++) {
+        var t = splitRepo(list[i].repo);
+        if (!t.owner || !t.repo) continue;
+        var key = (t.owner + '/' + t.repo).toLowerCase();
+        if (seen[key]) continue;
+        seen[key] = 1;
+        var cache = prCacheGet();
+        if (cache[key] && (Date.now() - (cache[key].at || 0) < PR_TTL)) { updateCountBadges(key, (cache[key].prs || []).length); continue; }
+        await loadPRsFor(t.owner, t.repo, false);
+      }
+    }
+
+    /* ---------- 화면 ---------- */
+    function renderHeader(){
+      var lbl = el('ordCountLabel');
+      if (!lbl) return;
+      if (_loading) { lbl.textContent = '불러오는 중…'; return; }
+      var n = mergedList().length;
+      var tail = hasLocalChanges() ? ' · 폰 수정 포함' : '';
+      if (_baseErr && !_base.length) tail = ' · ⚠️ 원본 읽기 실패';
+      lbl.textContent = '수주 ' + n + '건' + tail;
+    }
+    function rowHtml(it){
+      var st = statusOf(it.status);
+      var t = splitRepo(it.repo);
+      var full = t.full || '저장소 미지정';
+      var cache = prCacheGet();
+      var c = cache[(t.owner + '/' + t.repo).toLowerCase()];
+      var prTxt = c ? ('🔀 열린 PR ' + (c.prs || []).length) : '🔀 열린 PR ?';
+      var idAttr = esc(it.id);
+      var h = '';
+      h += '<div class="p-2 rounded-lg" data-ord-row="' + idAttr + '" style="border:1px solid var(--line);background:var(--card)">';
+      h +=   '<div class="flex justify-between items-start gap-1.5">';
+      h +=     '<div class="min-w-0 flex-1" role="button" tabindex="0" onclick="ordGoRepo(\'' + idAttr + '\')" title="눌러서 이 저장소로 전환 + 미리보기" style="cursor:pointer">';
+      h +=       '<div class="text-[11px] font-black" style="white-space:normal;word-break:break-word">' + esc(it.client || '고객명 없음') + ' <span class="opacity-40">·</span> ' + esc(it.project || '프로젝트명 없음') + '</div>';
+      h +=       '<div class="text-[9px] opacity-70 mt-0.5" style="white-space:normal;word-break:break-word">📦 ' + esc(it.package || '금액 미정') + ' · <span class="font-mono">' + esc(full) + '</span></div>';
+      if (it.demo) h += '<div class="text-[9px] mt-0.5" style="white-space:normal;word-break:break-word"><a href="' + esc(it.demo) + '" target="_blank" rel="noopener" class="underline" onclick="event.stopPropagation()">🌐 시연 링크 열기</a></div>';
+      if (it.note) h += '<div class="text-[9px] opacity-55 mt-0.5" style="white-space:normal;word-break:break-word">' + esc(it.note) + '</div>';
+      h +=     '</div>';
+      h +=     '<button type="button" onclick="ordCycleStatus(\'' + idAttr + '\', event)" class="btn btn-sm shrink-0 py-1 px-1.5 text-[9.5px] font-black" style="background:' + st.bg + ';color:' + st.color + ';border-color:' + st.line + '" title="눌러서 진행 상태 변경 (상담→시연중→제작중→검수중→이관완료)">' + st.emoji + ' ' + esc(st.label) + '</button>';
+      h +=   '</div>';
+      h +=   '<div class="grid grid-cols-3 gap-1 mt-1.5">';
+      h +=     '<button type="button" onclick="ordGoRepo(\'' + idAttr + '\')" class="btn btn-sm py-1.5 text-[9.5px] w-full" style="background:#e0f2fe;color:#0369a1;border-color:#bae6fd">🚀 전환</button>';
+      h +=     '<button type="button" data-ord-prbtn="' + esc(t.full) + '" onclick="ordShowPRs(\'' + idAttr + '\')" class="btn btn-sm py-1.5 text-[9.5px] w-full" style="background:#eef2ff;color:#4338ca;border-color:#c7d2fe">' + prTxt + '</button>';
+      h +=     '<button type="button" onclick="ordOpenEdit(\'' + idAttr + '\')" class="btn btn-sm py-1.5 text-[9.5px] w-full" style="background:#ffffff;color:#334155;border-color:#e2e8f0">✏️ 편집</button>';
+      h +=   '</div>';
+      h +=   '<div id="ordPRBox_' + idAttr + '" class="hidden mt-1.5 p-2 rounded-lg text-[9.5px]" style="background:var(--bg);border:1px dashed var(--line)"></div>';
+      h += '</div>';
+      return h;
+    }
+    function render(){
+      renderHeader();
+      var box = el('ordListBox');
+      if (!box) return;
+      if (_loading) { box.innerHTML = '<div class="text-[10px] opacity-60">⏳ 수주 목록을 불러오는 중…</div>'; return; }
+      var list = mergedList();
+      if (!list.length) {
+        box.innerHTML = '<div class="p-2 rounded-lg text-[10px] leading-relaxed" style="background:var(--bg);border:1px dashed var(--line)">' +
+          (_baseErr ? ('⚠️ orders.json 을 읽지 못했어요: <b>' + esc(_baseErr) + '</b><br>') : '') +
+          '수주 건이 없어요. <b>➕ 새 수주 건</b>으로 이 폰에서 바로 추가하거나, 저장소 루트에 <span class="font-mono">orders.json</span>을 넣어 주세요.' +
+          '</div>';
+        return;
+      }
+      var h = '';
+      for (var i = 0; i < list.length; i++) h += rowHtml(list[i]);
+      if (_baseErr) h += '<div class="text-[9px] leading-relaxed" style="color:#b45309">⚠️ orders.json 읽기 실패(' + esc(_baseErr) + ') — 폰에 저장된 수주 건만 보여요.</div>';
+      box.innerHTML = h;
+    }
+
+    window.ordReload = function(force){
+      if (force && !confirm('orders.json 을 GitHub에서 다시 읽어올까요?\n\n이 폰에서 바꾼 값은 그대로 남고, 원본에 있는 항목만 새로 고칩니다.')) return;
+      return loadOrders(true);
+    };
+
+    /* ---------- 상태 변경 ---------- */
+    window.ordCycleStatus = function(id, ev){
+      try { if (ev && ev.stopPropagation) ev.stopPropagation(); } catch(e){}
+      var it = findOrder(id);
+      if (!it) return;
+      var next = ORD_STATUSES[(statusIndex(it.status) + 1) % ORD_STATUSES.length];
+      var obj = cloneObj(it);
+      obj.status = next.key;
+      obj.updatedAt = today();
+      upsertOrder(obj);
+      render();
+      toast('📋 ' + (it.client || '') + ' ' + (it.project || '') + ' → ' + next.emoji + ' ' + next.label, 'ok');
+      try { log('📋 수주 상태 변경: ' + (it.client || '') + ' ' + (it.project || '') + ' → ' + next.label, 'info'); } catch(e){}
+    };
+
+    /* ---------- 저장소 전환 (+ 미리보기) ---------- */
+    function ensureRepoOption(sel, owner, repo){
+      if (!sel || !repo) return false;
+      var has = false;
+      try {
+        for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].value === repo) { has = true; break; } }
+      } catch(e) { has = false; }
+      if (!has) {
+        try {
+          var opt = document.createElement('option');
+          opt.value = repo;
+          var label = repo;
+          try { if (typeof repoLabel === 'function') label = repoLabel(repo, owner); } catch(e2) { label = repo; }
+          opt.textContent = (owner && owner !== 'apoco211') ? (owner + '/' + repo) : label;
+          var grp = null;
+          for (var g = 0; g < sel.children.length; g++) {
+            var ch = sel.children[g];
+            if (!ch || ch.tagName !== 'OPTGROUP') continue;
+            var gl = String(ch.label || '');
+            if (owner && owner !== 'apoco211' && gl.indexOf('조직') >= 0) { grp = ch; break; }
+          }
+          if (grp) grp.insertBefore(opt, grp.firstChild); else sel.appendChild(opt);
+        } catch(e3){}
+      }
+      try { sel.value = repo; } catch(e4){}
+      return sel.value === repo;
+    }
+    async function switchRepo(owner, repo, withPreview){
+      if (!repo) return false;
+      try { if (owner && typeof rememberRepoOwner === 'function') rememberRepoOwner(repo, owner); } catch(e){}
+      var sel = el('repoSelect');
+      if (sel) ensureRepoOption(sel, owner, repo);
+      try { currentRepo = repo; } catch(e){}
+      try { localStorage.setItem('current_repo', repo); } catch(e){}
+      try { if (typeof updateActiveRepoDisplay === 'function') updateActiveRepoDisplay(); } catch(e){}
+      try { mainFile = localStorage.getItem('main_file_' + repo) || 'index.html'; } catch(e) { mainFile = 'index.html'; }
+      if (el('mainFileInput')) el('mainFileInput').value = mainFile;
+      /* 열려 있던 🌿 카드가 이전 저장소 상태를 들고 있지 않게 새 저장소 기준으로 다시 조회 */
+      try { if (typeof bpOnRepoChange === 'function') bpOnRepoChange(); } catch(e){}
+      try { if (typeof loadRepoDocuments === 'function') loadRepoDocuments(); } catch(e){}
+      try { if (typeof loadRepoIdea === 'function') loadRepoIdea(); } catch(e){}
+      try { if (typeof scanRepoFileTree === 'function') scanRepoFileTree(); } catch(e){}
+      /* 미리보기까지 한 번에: 최신 소스(main)를 편집기에 채우고 미리보기 박스를 연다 */
+      var ok = false;
+      try {
+        if (typeof syncLatestSourceFromGithub === 'function') {
+          var code = await syncLatestSourceFromGithub(!!withPreview);
+          ok = !!(code && String(code).trim());
+        }
+      } catch(e){}
+      try { if (typeof updateFullContextBox === 'function') updateFullContextBox(); } catch(e){}
+      try { if (typeof loadGitHubCommitHistory === 'function') loadGitHubCommitHistory(); } catch(e){}
+      return ok;
+    }
+
+    window.ordGoRepo = async function(id){
+      var it = findOrder(id);
+      if (!it) return;
+      var t = splitRepo(it.repo);
+      if (!t.repo) return toast('연결 저장소가 비어 있어요. ✏️ 편집에서 owner/repo를 넣어 주세요.', 'err');
+      if (_busy['go_' + id]) return;
+      _busy['go_' + id] = 1;
+      var st = statusOf(it.status);
+      try { toast('🚀 ' + t.full + ' 로 전환 중…', 'info'); } catch(e){}
+      var ok = await switchRepo(t.owner, t.repo, true);
+      delete _busy['go_' + id];
+      toast('🚀 ' + t.full + ' 로 전환했어요 (' + st.emoji + ' ' + st.label + ')', ok ? 'ok' : 'warn');
+      try { log('📋 수주 프로젝트 → ' + t.full + ' 전환 · 미리보기 ' + (ok ? '완료' : '실패(코드 없음)'), ok ? 'ok' : 'warn'); } catch(e){}
+      /* 그 저장소의 열린 PR 개수도 바로 맞춰 둔다 */
+      if (t.owner) { try { await loadPRsFor(t.owner, t.repo, true); } catch(e){} }
+    };
+
+    /* ---------- 열린 PR 목록 / PR 미리보기 ---------- */
+    window.ordShowPRs = async function(id){
+      var it = findOrder(id);
+      if (!it) return;
+      var box = el('ordPRBox_' + id);
+      if (!box) return;
+      if (!box.classList.contains('hidden') && box.getAttribute('data-open') === '1') {
+        box.classList.add('hidden');
+        box.setAttribute('data-open', '0');
+        return;
+      }
+      box.classList.remove('hidden');
+      box.setAttribute('data-open', '1');
+      box.innerHTML = '⏳ 열린 PR 확인 중…';
+      var t = splitRepo(it.repo);
+      if (!t.repo) { box.innerHTML = '⚠️ 연결 저장소가 비어 있어요. ✏️ 편집에서 owner/repo를 넣어 주세요.'; return; }
+      if (!t.owner) { box.innerHTML = '⚠️ 저장소를 <span class="font-mono">owner/repo</span> 형식으로 적어 주세요. (조직 레포 포함)'; return; }
+      var res = await loadPRsFor(t.owner, t.repo, true);
+      var live = el('ordPRBox_' + id) || box;
+      if (res.error && !(res.prs || []).length) { live.innerHTML = '⚠️ PR 확인 실패: ' + esc(res.error); return; }
+      var prs = res.prs || [];
+      var gh = 'https://github.com/' + t.owner + '/' + t.repo + '/pulls';
+      if (!prs.length) {
+        live.innerHTML = '✅ 열린 PR이 없어요 · <a href="' + esc(gh) + '" target="_blank" rel="noopener" class="underline">↗ GitHub PR 목록</a>';
+        return;
+      }
+      var h = '<div class="font-bold mb-1">🔀 ' + esc(t.full) + ' 열린 PR ' + prs.length + '개</div>';
+      for (var i = 0; i < prs.length; i++) {
+        var p = prs[i] || {};
+        h += '<div class="flex justify-between items-center gap-1 py-1" style="border-bottom:1px solid var(--line)">' +
+          '<div class="min-w-0 flex-1">' +
+            '<div class="truncate font-bold">#' + esc(p.number) + ' · ' + esc(p.title || '(제목 없음)') + '</div>' +
+            '<div class="opacity-60 truncate">' + esc((p.user && p.user.login) || '') + ' · ' + esc(String((p.head && p.head.ref) || '')) + ' → ' + esc(String((p.base && p.base.ref) || 'main')) + '</div>' +
+          '</div>' +
+          '<div class="flex gap-1 shrink-0">' +
+            '<button type="button" onclick="ordPreviewPR(\'' + esc(id) + '\',' + Number(p.number || 0) + ')" class="btn btn-sm py-0.5 px-1.5 text-[9px] font-bold" style="background:#6366f1;color:#ffffff;border-color:#4f46e5">👁️ 미리보기</button>' +
+            '<a href="' + esc(p.html_url || gh) + '" target="_blank" rel="noopener" class="btn btn-sm py-0.5 px-1.5 text-[9px]">↗</a>' +
+          '</div>' +
+        '</div>';
+      }
+      live.innerHTML = h;
+    };
+
+    window.ordPreviewPR = async function(id, number){
+      var it = findOrder(id);
+      if (!it) return;
+      var t = splitRepo(it.repo);
+      if (!t.owner || !t.repo) return toast('저장소 정보가 부족해요. ✏️ 편집에서 owner/repo를 확인해 주세요.', 'err');
+      var res = await loadPRsFor(t.owner, t.repo, true);
+      var pr = null;
+      for (var i = 0; i < (res.prs || []).length; i++) { if (String(res.prs[i].number) === String(number)) { pr = res.prs[i]; break; } }
+      var ghUrl = (pr && pr.html_url) || ('https://github.com/' + t.owner + '/' + t.repo + '/pull/' + number);
+      if (String(currentRepo) !== String(t.repo)) {
+        await switchRepo(t.owner, t.repo, false);   /* PR 브랜치를 미리보기하므로 main 미리보기는 생략 */
+      }
+      try { if (typeof switchTab === 'function') switchTab('build'); } catch(e){}
+      var done = false;
+      try {
+        if (typeof bpSelectPR === 'function' && typeof bpPreviewBranch === 'function' && typeof bpState === 'object' && bpState) {
+          var detail = pr;
+          try { detail = await ordApi('/repos/' + encodeURIComponent(t.owner) + '/' + encodeURIComponent(t.repo) + '/pulls/' + encodeURIComponent(number)); } catch(e) { detail = pr; }
+          if (detail && detail.number) {
+            bpState.prs = [detail];
+            bpState.sel = null;
+            bpState.hiddenMerged = 0;
+            try { if (typeof bpRenderOptions === 'function') bpRenderOptions(); } catch(e){}
+            await bpSelectPR(detail);
+            try { if (typeof bpSetPill === 'function') bpSetPill('📋 ' + t.full + ' #' + number + ' 연결됨'); } catch(e){}
+            var card = el('branchPreviewCard');
+            if (card) { try { card.scrollIntoView({ behavior:'smooth', block:'start' }); } catch(e) { try { card.scrollIntoView(); } catch(e2){} } }
+            await bpPreviewBranch();
+            done = !!(bpState.sel && String(bpState.sel.number) === String(number));
+          }
+        }
+      } catch(e) { done = false; }
+      if (!done) {
+        try { window.open(ghUrl, '_blank', 'noopener'); } catch(e){}
+        toast('🌿 카드로 미리보기를 열지 못해 GitHub PR을 새 창으로 열었어요.', 'warn');
+      }
+    };
+
+    /* ---------- 추가 / 수정 모달 ---------- */
+    function fillForm(it){
+      if (el('ordFClient')) el('ordFClient').value = it ? (it.client || '') : '';
+      if (el('ordFProject')) el('ordFProject').value = it ? (it.project || '') : '';
+      if (el('ordFStatus')) el('ordFStatus').value = it ? statusOf(it.status).key : 'consult';
+      if (el('ordFPackage')) el('ordFPackage').value = it ? (it.package || '') : '';
+      if (el('ordFRepo')) el('ordFRepo').value = it ? (it.repo || '') : '';
+      if (el('ordFDemo')) el('ordFDemo').value = it ? (it.demo || '') : '';
+      if (el('ordFNote')) el('ordFNote').value = it ? (it.note || '') : '';
+      var delBtn = el('ordDeleteBtn');
+      if (delBtn) delBtn.style.display = (it && _editingId) ? 'block' : 'none';
+    }
+    window.ordOpenAdd = function(){
+      _editingId = '';
+      fillForm(null);
+      if (el('ordEditTitle')) el('ordEditTitle').textContent = '➕ 새 수주 건';
+      if (el('ordSaveBtn')) el('ordSaveBtn').textContent = '💾 이 폰에 저장';
+      var m = el('ordEditModal');
+      if (m) { m.style.display = 'flex'; try { document.body.classList.add('modal-open'); } catch(e){} }
+    };
+    window.ordOpenEdit = function(id){
+      var it = findOrder(id);
+      if (!it) return;
+      _editingId = it.id;
+      fillForm(it);
+      if (el('ordEditTitle')) el('ordEditTitle').textContent = '✏️ 수주 건 수정';
+      if (el('ordSaveBtn')) el('ordSaveBtn').textContent = '💾 이 폰에 저장';
+      var m = el('ordEditModal');
+      if (m) { m.style.display = 'flex'; try { document.body.classList.add('modal-open'); } catch(e){} }
+    };
+    window.ordCloseEditModal = function(){
+      var m = el('ordEditModal');
+      if (m) m.style.display = 'none';
+      try { document.body.classList.remove('modal-open'); } catch(e){}
+    };
+    window.ordSaveEdit = function(){
+      var client = el('ordFClient') ? el('ordFClient').value.trim() : '';
+      var project = el('ordFProject') ? el('ordFProject').value.trim() : '';
+      if (!client && !project) return toast('고객명이나 프로젝트명 중 하나는 넣어 주세요.', 'err');
+      var repoRaw = el('ordFRepo') ? el('ordFRepo').value.trim() : '';
+      var t = splitRepo(repoRaw);
+      var old = _editingId ? findOrder(_editingId) : null;
+      var obj = {
+        id: _editingId || newId(),
+        client: client,
+        project: project,
+        status: el('ordFStatus') ? statusKey(el('ordFStatus').value) : 'consult',
+        package: el('ordFPackage') ? el('ordFPackage').value.trim() : '',
+        repo: t.full,
+        demo: el('ordFDemo') ? el('ordFDemo').value.trim() : '',
+        note: el('ordFNote') ? el('ordFNote').value.trim() : '',
+        createdAt: (old && old.createdAt) || today(),
+        updatedAt: today()
+      };
+      upsertOrder(obj);
+      window.ordCloseEditModal();
+      render();
+      toast('💾 ' + (client || project) + ' 저장했어요 (이 폰) — 저장소에 반영하려면 ⬇️ JSON 내보내기', 'ok');
+      try { log('📋 수주 건 ' + (_editingId ? '수정' : '추가') + ': ' + (client || '') + ' ' + (project || '') + ' · ' + statusOf(obj.status).label + ' · ' + (obj.repo || '저장소 없음'), 'info'); } catch(e){}
+      _editingId = '';
+    };
+    window.ordDeleteFromModal = function(){
+      if (!_editingId) return;
+      var it = findOrder(_editingId);
+      if (!it) return;
+      if (!confirm('이 수주 건을 목록에서 지울까요?\n\n' + (it.client || '') + ' ' + (it.project || '') + '\n\n· 이 폰에서만 지워지고 orders.json 원본은 그대로예요. (↺ 초기화로 되돌림)')) return;
+      removeOrder(it.id);
+      window.ordCloseEditModal();
+      render();
+      _editingId = '';
+      toast('🗑️ 목록에서 지웠어요 (원본 orders.json 은 그대로)', 'ok');
+    };
+
+    /* ---------- JSON 내보내기 / 가져오기 / 초기화 ---------- */
+    window.ordExportJson = function(){
+      var list = mergedList().map(function(o) {
+        return {
+          id: o.id, client: o.client, project: o.project, status: o.status,
+          package: o.package, repo: o.repo, demo: o.demo, note: o.note,
+          createdAt: o.createdAt, updatedAt: o.updatedAt || today()
+        };
+      });
+      var data = { schema: 'builder-orders/v1', updatedAt: today(), orders: list };
+      var txt = JSON.stringify(data, null, 2);
+      /* 클립보드에도 조용히 넣어 둔다 (브라우저가 두 번째 내려받기를 막을 때 붙여넣기로 쓸 수 있게) */
+      try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).catch(function(){}); } } catch(e){}
+      try {
+        var blob = new Blob([txt], { type: 'application/json;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = 'orders.json';
+        document.body.appendChild(a); a.click();
+        setTimeout(function() { try { URL.revokeObjectURL(url); a.remove(); } catch(e){} }, 1500);
+        toast('⬇️ orders.json 내려받기 시작 — 저장소 루트에 올려 PR 하면 모두에게 반영돼요. (브라우저가 내려받기를 막으면 붙여넣기(Ctrl+V)로도 써요)', 'ok');
+      } catch(e) {
+        toast('⬇️ 내보내기 실패: ' + ((e && e.message) || e) + ' — 위 JSON 복사를 붙여넣어 주세요.', 'err');
+      }
+      try { log('📋 orders.json 내보내기 (' + list.length + '건)', 'ok'); } catch(e){}
+    };
+    window.ordImportFile = function(input){
+      var f = input && input.files && input.files[0];
+      if (!f) return;
+      var fr = new FileReader();
+      fr.onload = function() {
+        try {
+          var data = JSON.parse(String(fr.result || ''));
+          var list = extractList(data);
+          if (!list) return toast('⚠️ JSON에서 orders 배열을 찾지 못했어요.', 'err');
+          var normalized = list.map(normalize);
+          var st = { added: normalized, edit: {}, del: [] };
+          for (var i = 0; i < _base.length; i++) {
+            var bid = normalize(_base[i]).id;
+            var found = false;
+            for (var j = 0; j < normalized.length; j++) { if (normalized[j].id === bid) { found = true; break; } }
+            if (!found) st.del.push(bid);
+          }
+          saveLocalState(st);
+          render();
+          toast('⬆️ ' + normalized.length + '건을 이 폰 화면에 반영했어요 (원본은 그대로, ↺ 초기화로 되돌림)', 'ok');
+        } catch(e) {
+          toast('⚠️ JSON 읽기 실패: ' + ((e && e.message) || e), 'err');
+        }
+        try { input.value = ''; } catch(e){}
+      };
+      fr.readAsText(f);
+    };
+    window.ordResetLocal = function(){
+      if (!hasLocalChanges()) return toast('이미 원본 그대로예요.', 'info');
+      if (!confirm('이 폰에서 바꾼 내용을 모두 지우고 orders.json 원본으로 되돌릴까요?')) return;
+      lsDel(LS_LOCAL);
+      render();
+      loadCounts();
+      toast('↺ orders.json 원본으로 되돌렸어요', 'ok');
+    };
+
+    /* ---------- 시작 ---------- */
+    function init(){
+      if (!el('orderTrackerCard')) return;
+      render();
+      loadOrders(false);
+      try {
+        var rs = el('repoSelect');
+        if (rs && !rs._ordHooked) {
+          rs._ordHooked = true;
+          rs.addEventListener('change', function() { setTimeout(function() { try { renderHeader(); } catch(e){} }, 50); });
+        }
+      } catch(e){}
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+    window.addEventListener('load', function() { setTimeout(function() { try { render(); } catch(e){} }, 10); });
+    window.ordRefreshCard = function() { try { render(); } catch(e){} };
+  })();
 </script>
   <!-- v9.0.32: 빌드 내용 확인 팝업 - 중요 -->
   <div id="buildConfirmModal" class="fixed inset-0 z-[10002] hidden" style="display:none">
@@ -11563,6 +12312,43 @@ function startApp() {
         </div>
         <div class="text-[9.5px] opacity-60 leading-relaxed">ZIP이 열리지 않으면 [앱 소스만]으로 HTML을 받고 README는 복사해서 함께 보내주세요. 원본 코드는 이 화면에서 바뀌지 않아요.</div>
         <button type="button" onclick="closeDealCleanModal()" class="btn w-full py-2.5 text-[11px]">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- v9.7.4 NEW: 📋 수주 프로젝트 추가/수정 모달 -->
+  <div id="ordEditModal" class="drive-modal" style="display:none;">
+    <div class="drive-modal-content" style="max-width:520px;">
+      <div class="drive-modal-header border-b border-gray-200 dark:border-gray-700">
+        <div class="font-bold text-[13px]" id="ordEditTitle">➕ 새 수주 건</div>
+        <button type="button" onclick="ordCloseEditModal()" class="btn text-[12px] py-1 px-2">✕</button>
+      </div>
+      <div class="p-3 flex flex-col gap-2 drive-modal-body text-[11px]">
+        <div class="grid grid-cols-2 gap-2">
+          <label class="flex flex-col gap-0.5"><span class="text-[9.5px] font-bold opacity-70">고객명</span><input id="ordFClient" class="input text-[12px]" placeholder="손윤혁"></label>
+          <label class="flex flex-col gap-0.5"><span class="text-[9.5px] font-bold opacity-70">프로젝트명</span><input id="ordFProject" class="input text-[12px]" placeholder="퍼스플러스 MVP"></label>
+        </div>
+        <label class="flex flex-col gap-0.5"><span class="text-[9.5px] font-bold opacity-70">진행 상태</span>
+          <select id="ordFStatus" class="input text-[12px]">
+            <option value="consult">💬 상담</option>
+            <option value="demo">🟢 시연중</option>
+            <option value="build">🛠️ 제작중</option>
+            <option value="review">🔍 검수중</option>
+            <option value="delivered">📦 이관완료</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-0.5"><span class="text-[9.5px] font-bold opacity-70">패키지 / 금액</span><input id="ordFPackage" class="input text-[12px]" placeholder="79만/49만 조율중"></label>
+        <label class="flex flex-col gap-0.5"><span class="text-[9.5px] font-bold opacity-70">연결 저장소 (owner/repo)</span><input id="ordFRepo" class="input text-[12px] font-mono" placeholder="builder-studio-lab/demo-quote-mvp"></label>
+        <label class="flex flex-col gap-0.5"><span class="text-[9.5px] font-bold opacity-70">시연 링크 (비우면 GitHub Pages 주소 자동)</span><input id="ordFDemo" class="input text-[12px] font-mono" placeholder="https://owner.github.io/repo/"></label>
+        <label class="flex flex-col gap-0.5"><span class="text-[9.5px] font-bold opacity-70">메모</span><input id="ordFNote" class="input text-[12px]" placeholder="견적 조율 · 시연 피드백 대기"></label>
+        <div class="text-[9px] opacity-60 leading-relaxed">저장 위치: 이 폰(localStorage). 저장소 모두에게 반영하려면 저장 후 <b>⬇️ JSON 내보내기</b>로 받은 orders.json을 저장소 루트에 올려 PR 하세요.</div>
+        <div class="grid grid-cols-1 gap-1.5 mt-1">
+          <button type="button" id="ordSaveBtn" onclick="ordSaveEdit()" class="btn btn-emerald py-3 text-[12px] font-black w-full">💾 이 폰에 저장</button>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" id="ordDeleteBtn" onclick="ordDeleteFromModal()" class="btn py-2.5 text-[11px] w-full" style="background:#fff1f2;color:#e11d48;border-color:#fecdd3;display:none">🗑️ 목록에서 지우기</button>
+            <button type="button" onclick="ordCloseEditModal()" class="btn py-2.5 text-[11px] w-full">닫기</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
