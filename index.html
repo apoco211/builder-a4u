@@ -23,7 +23,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>Builder-a4u v9.7.2</title>
+  <title>Builder-a4u v9.7.3</title>
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -542,7 +542,7 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex flex-wrap justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.7.2</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.7.3</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit max-w-full min-w-0 overflow-hidden flex-wrap" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
@@ -827,8 +827,9 @@ window.__perfToggle = function(){
       </div>
     </div>
     <input id="prInboxFilterInput" class="input text-[10.5px] w-full mb-1.5" placeholder="🔍 저장소 · 제목 · 브랜치로 걸러보기" oninput="prInboxRender()">
-    <div id="prInboxBox" class="text-[10px] leading-relaxed"><span class="opacity-60">개인·조직 모든 레포의 열린 PR을 여기 한 화면에 모아 보여줘요. 줄을 누르면 그 PR의 diff·최종 승인(병합) 화면으로 이동합니다.</span></div>
-    <div class="text-[9px] opacity-60 mt-1 leading-relaxed">※ 줄을 누르면 아래 🌿 작업 브랜치 카드에서 diff 확인 → 최종 승인(병합)으로 이어져요. ⚡는 확인 창을 거쳐 Squash 병합합니다. (main 원본은 그대로 유지)</div>
+    <div id="prInboxBox" class="text-[10px] leading-relaxed"><span class="opacity-60">개인·조직 모든 레포의 열린 PR을 여기 한 화면에 모아 보여줘요. 줄을 누르면 그 PR의 저장소로 자동 전환되고 위 🌿 카드에 브랜치가 세팅돼 미리보기 버튼이 바로 켜집니다.</span></div>
+    <!-- v9.7.3: 줄 클릭 → 저장소 자동 전환 + 🌿 카드 미리보기 동선 안내 -->
+    <div class="text-[9px] opacity-60 mt-1 leading-relaxed">※ 줄을 누르면 위 🌿 작업 브랜치 카드로 이동하며 <b>저장소 전환 · 브랜치·PR 세팅 · 미리보기 버튼 활성화</b>까지 한 번에 돼요. <b>👁️ 미리보기</b>는 미리보기 화면까지 바로 열어 주고, ⚡는 확인 창을 거쳐 Squash 병합합니다. (main 원본은 그대로 유지)</div>
   </div>
 
   <!-- v9.7.0: 🌐 모든 레포 열린 PR 모아보기 (독립 카드) -->
@@ -3608,7 +3609,7 @@ function closeArtifactCleanupModal(){
     const d = new Date();
     const stamp = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
     const lines = [];
-    var builderVer = 'v9.7.2';
+    var builderVer = 'v9.7.3';
     try { var verMatch = String(document.title || '').match(/Builder-a4u\s+(v\d+\.\d+\.\d+)/i); if (verMatch) builderVer = verMatch[1]; } catch (e) {}
     lines.push('> 마지막 업데이트: ' + stamp + ' (KST) · Builder-a4u ' + builderVer + ' · ' + getActiveRepoOwner() + '/' + currentRepo);
     lines.push('');
@@ -6118,7 +6119,9 @@ ${contextConstraint}`;
       body: pr.body || '', htmlUrl: pr.html_url || '',
       base: (pr.base && pr.base.ref) || 'main',
       add: pr.additions || 0, del: pr.deletions || 0, files: pr.changed_files || 0,
-      draft: null, mergeableState: ''
+      draft: null, mergeableState: '',
+      /* v9.7.3: 포크 PR이면 head 저장소 — 브랜치 코드·미리보기를 head 저장소에서 가져오는 데 쓴다 */
+      headRepoFull: (pr.head && pr.head.repo && pr.head.repo.full_name) || ''
     };
     bpState.sel = sel;
     bpSetButtons(true);
@@ -6183,6 +6186,18 @@ ${contextConstraint}`;
     bpRenderSummary();
   }
 
+  /* v9.7.3: 다른 저장소(포크 등)의 파일 읽기 — 현재 선택 저장소가 아닌 owner/repo 에서 받아온다 */
+  async function bpGetFileInRepo(repoFull, ref, path) {
+    var seg = '/repos/' + String(repoFull || '').split('/').map(encodeURIComponent).join('/');
+    var data = await bpApi(seg + '/contents/' + bpEncPath(path) + '?ref=' + encodeURIComponent(ref));
+    if (!data || Array.isArray(data) || !data.content) {
+      var e = new Error('파일 내용을 받지 못했습니다: ' + repoFull + ' / ' + path);
+      e.status = 404;
+      throw e;
+    }
+    return { text: bpDecodeB64(data.content), sha: data.sha, path: data.path || path, repo: repoFull };
+  }
+
   async function bpFetchBranchCode(ref) {
     var list = [];
     var tf = bpTargetFile();
@@ -6190,6 +6205,9 @@ ${contextConstraint}`;
     if (list.indexOf('index.html') === -1) list.push('index.html');
     var lastErr = null;
     var tried = [];
+    var headFull = String((bpState.sel && bpState.sel.headRepoFull) || '');
+    var curFull = getActiveRepoOwner() + '/' + currentRepo;
+    var forkRepo = (headFull && headFull !== curFull) ? headFull : '';
     for (var i = 0; i < list.length; i++) {
       try {
         var got = await bpGetFile(ref, list[i]);
@@ -6199,9 +6217,18 @@ ${contextConstraint}`;
         tried.push(list[i]);
         lastErr = e;
         if (e.status !== 404) throw e;
+        /* v9.7.3: 포크 PR은 브랜치가 다른 저장소에 있다 — 그 저장소에서 한 번 더 시도 */
+        if (forkRepo) {
+          try {
+            var got2 = await bpGetFileInRepo(forkRepo, ref, list[i]);
+            got2.ref = ref;
+            try { log('🌿 포크 저장소(' + forkRepo + ')에서 브랜치 코드를 가져왔어요: ' + list[i], 'info'); } catch (e3) {}
+            return got2;
+          } catch (e2) { lastErr = e2; }
+        }
       }
     }
-    var err = new Error('브랜치 [' + ref + '] 에서 ' + tried.join(', ') + ' 파일을 찾지 못했습니다');
+    var err = new Error('브랜치 [' + ref + '] 에서 ' + tried.join(', ') + ' 파일을 찾지 못했습니다' + (forkRepo ? ' (포크 저장소 ' + forkRepo + ' 포함)' : ''));
     err.status = lastErr ? lastErr.status : 404;
     throw err;
   }
@@ -6496,7 +6523,7 @@ ${contextConstraint}`;
        (search/issues 는 head/base 를 주지 않아 브랜치 표시에 못 쓴다).
      · 동시 4개 제한 + 100개 초과 페이지네이션 + 90초 메모리 캐시로 rate limit 을 아낀다.
      · 기존 🌿 작업 브랜치 카드와 🌐 카드는 그대로 두고 독립 블록으로만 덧붙였다. */
-  var prInboxState = { items: [], repos: 0, failed: 0, rateLimited: false, at: 0, loading: false, shown: 15, err: '' };
+  var prInboxState = { items: [], repos: 0, failed: 0, rateLimited: false, at: 0, loading: false, shown: 15, err: '', busyKey: '', focusToken: 0 };
   var PR_INBOX_FIRST = 15;
 
   function prInboxStamp(iso) {
@@ -6513,6 +6540,197 @@ ${contextConstraint}`;
     if (!prInboxState.failed) return '';
     return '<div class="mt-1" style="color:#b45309">⚠️ ' + prInboxState.failed + '개 레포는 못 읽었어요 (권한·한도)' +
       (prInboxState.rateLimited ? ' · 잠시 뒤 다시 불러오거나 설정 탭에서 PAT를 확인해 주세요' : '') + '</div>';
+  }
+
+  /* ===== v9.7.3: 📥 대기함 줄 → 저장소 자동 전환 + 🌿 카드 미리보기 동선 =====
+     · 줄을 누르면 그 PR의 owner/repo 로 저장소를 바꾸고(드롭다운에 없어도 항목을 만들어 맞춤),
+       🌿 카드에 그 PR(head.ref → base, 포크 PR이면 head 저장소까지) 을 세워 미리보기 버튼을 바로 켠다.
+     · PR 상세는 목록과 별개로 GET /pulls/{n} 으로 직접 받아 오므로, 목록 상한(50)이나 한도 때문에
+       "눌러도 아무 일도 없는" 상태가 생기지 않는다. 브랜치·PR 드롭다운은 뒤이어 조용히 갱신한다.
+     · 기존 🌿 카드 로직(bpOnRepoChange/bpSelectPR/bpPreviewBranch)은 그대로 두고 재사용만 한다. */
+  function prInboxRowKey(it) { return (it.owner || '') + '/' + (it.repo || '') + '#' + it.number; }
+
+  function prInboxRowEl(key) {
+    try {
+      var box = $('prInboxBox');
+      if (!box || !box.querySelectorAll) return null;
+      var rows = box.querySelectorAll('[data-pr-row]');
+      for (var i = 0; i < rows.length; i++) { if (rows[i].getAttribute('data-pr-row') === key) return rows[i]; }
+    } catch (e) {}
+    return null;
+  }
+
+  /* 연결 중인 줄을 흐리게 하고 버튼을 잠깐 잠금 (두 번 눌러 상태가 엇갈리는 것 방지) */
+  function prInboxBusy(key, on) {
+    var row = prInboxRowEl(key);
+    if (!row) return;
+    try {
+      row.style.opacity = on ? '0.6' : '';
+      var btns = row.querySelectorAll('button');
+      for (var i = 0; i < btns.length; i++) btns[i].disabled = !!on;
+      var pv = row.querySelector('[data-pr-preview]');
+      if (pv) pv.textContent = on ? '⏳ 연결 중…' : '👁️ 미리보기';
+    } catch (e) {}
+  }
+
+  /* 저장소 드롭다운에 그 레포가 없으면(조직·별도·아카이브 레포 등) 항목을 만들어 끼워 넣고 선택한다 */
+  function prInboxSelectRepo(owner, repo) {
+    if (!owner || !repo) return false;
+    var sel = $('repoSelect');
+    if (!sel) return false;
+    var has = false;
+    try {
+      for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].value === repo) { has = true; break; } }
+    } catch (e) { has = false; }
+    if (!has) {
+      try {
+        var opt = document.createElement('option');
+        opt.value = repo;
+        var label = repo;
+        try { label = (getFavRepos().indexOf(repo) >= 0 ? '♥ ' : '') + repoLabel(repo, owner); } catch (e2) { label = repo; }
+        opt.textContent = label;
+        var orgGrp = null, mineGrp = null;
+        for (var g = 0; g < sel.children.length; g++) {
+          var ch = sel.children[g];
+          if (!ch || ch.tagName !== 'OPTGROUP') continue;
+          if (String(ch.label || '').indexOf('조직') >= 0 && !orgGrp) orgGrp = ch;
+          if (String(ch.label || '').indexOf('내 저장소') >= 0 && !mineGrp) mineGrp = ch;
+        }
+        var grp = (owner !== GITHUB_USER) ? orgGrp : mineGrp;
+        if (grp) grp.insertBefore(opt, grp.firstChild); else sel.appendChild(opt);
+      } catch (e3) {}
+    }
+    try { sel.value = repo; } catch (e4) {}
+    return sel.value === repo;
+  }
+
+  /* 🌿 카드의 PR 선택 목록에 그 PR이 없어도(목록 상한·한도) 고를 수 있게 항목을 보장한다 */
+  function prInboxBpPick(number) {
+    var sel = $('bpSelect');
+    if (!sel) return;
+    var val = 'pr:' + number, has = false;
+    try {
+      for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].value === val) { has = true; break; } }
+    } catch (e) { has = false; }
+    if (!has) {
+      try {
+        var opt = document.createElement('option');
+        opt.value = val;
+        opt.textContent = '📥 PR #' + number + ' (대기함에서 선택)';
+        sel.appendChild(opt);
+      } catch (e2) {}
+    }
+    try { sel.value = val; } catch (e3) {}
+  }
+
+  /* 🌿 카드로 부드럽게 이동 + 잠깐 테두리만 밝혀 어디로 왔는지 보이게 (색·여백은 그대로) */
+  function prInboxScrollToCard() {
+    var card = $('branchPreviewCard');
+    if (!card) return;
+    try { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    catch (e) { try { card.scrollIntoView(); } catch (e2) {} }
+    try {
+      /* 두 번 불러도(이동+세팅 뒤 재이동) 원래 그림자로 돌아가게 처음 값을 보관 */
+      if (!card._prInboxRing) card._prInboxRing = { orig: card.style.boxShadow || '', timer: null };
+      var ring = card._prInboxRing;
+      card.style.boxShadow = '0 0 0 3px rgba(16,185,129,0.55)';
+      if (ring.timer) { try { clearTimeout(ring.timer); } catch (e5) {} }
+      ring.timer = setTimeout(function() {
+        try { card.style.boxShadow = ring.orig; } catch (e3) {}
+        ring.timer = null;
+      }, 1300);
+    } catch (e4) {}
+  }
+
+  /* 🌿 카드의 PR·브랜치 목록을 새 저장소 기준으로 채운다.
+     기존 bpRefreshPulls 는 끝에서 항상 bpSetButtons(false) 를 부르므로(기존 동작),
+     대기함 동선에서는 그 함수를 부르지 않고 목록만 조용히 채워 방금 켠 미리보기 버튼을 유지한다. */
+  async function prInboxWarmBpList(token, it, detail) {
+    var seg = '/repos/' + encodeURIComponent(it.owner) + '/' + encodeURIComponent(it.repo);
+    var out = await Promise.all([
+      bpApi(seg + '/pulls?state=open&per_page=50&sort=updated&direction=desc').catch(function() { return null; }),
+      bpApi(seg + '/branches?per_page=100').catch(function() { return null; })
+    ]);
+    if (prInboxState.focusToken !== token) return false;
+    if (bpState.sel && String(bpState.sel.number) !== String(it.number)) return false;
+    var prs = Array.isArray(out[0]) ? out[0] : [];
+    if (!prs.some(function(p) { return String(p.number) === String(it.number); }) && detail) prs.unshift(detail);
+    var brs = (Array.isArray(out[1]) ? out[1] : []).filter(function(b) { return b && b.name && b.name !== 'main' && b.name !== 'gh-pages'; });
+    bpState.prs = prs;
+    bpState.branches = brs;
+    bpState.hiddenMerged = 0;
+    try { bpRenderOptions(); } catch (e) {}
+    prInboxBpPick(it.number);
+    try { bpSetPill('열린 PR ' + prs.length + ' · 브랜치 ' + brs.length); } catch (e) {}
+    return true;
+  }
+
+  async function prInboxFocusPR(i, opts) {
+    opts = opts || {};
+    var it = (window._prInboxView || [])[i];
+    if (!it) return false;
+    if (prInboxState.busyKey) return false;   /* 다른 줄을 연결하는 중 */
+    var key = prInboxRowKey(it);
+    var token = (prInboxState.focusToken || 0) + 1;
+    prInboxState.busyKey = key;
+    prInboxState.focusToken = token;
+    prInboxBusy(key, true);
+    var repoFull = it.owner + '/' + it.repo;
+    var ok = false;
+    try {
+      /* 1) 저장소 즉시 전환 — 드롭다운·상단 표시·owner 기억을 모두 맞춘다 */
+      try { rememberRepoOwner(it.repo, it.owner); } catch (e) {}
+      currentRepo = it.repo;
+      try { localStorage.setItem('current_repo', it.repo); } catch (e) {}
+      prInboxSelectRepo(it.owner, it.repo);
+      try { updateActiveRepoDisplay(); } catch (e) {}
+      /* 2) 🌿 카드가 이전 저장소 상태를 들고 있지 않게 비우고, 카드로 먼저 이동 */
+      try {
+        bpState.prs = []; bpState.branches = []; bpState.sel = null; bpState.hiddenMerged = 0; bpState.loadedAt = 0;
+        bpRenderOptions(); bpSetButtons(false); bpRenderSummary();
+        var d0 = $('bpDiffBox'); if (d0) { d0.classList.add('hidden'); d0.innerHTML = ''; }
+        bpTestLinkIdle();
+      } catch (e) {}
+      bpSetPill('📥 ' + repoFull + ' #' + it.number + ' 연결 중…');
+      prInboxScrollToCard();
+      /* 3) PR 상세를 목록과 무관하게 직접 받아 바로 세팅 (미리보기 버튼 즉시 활성) */
+      var detail = null;
+      try {
+        detail = await bpApi('/repos/' + encodeURIComponent(it.owner) + '/' + encodeURIComponent(it.repo) + '/pulls/' + it.number);
+      } catch (e) { detail = null; }
+      if (detail && detail.number) {
+        try { bpState.prs = [detail]; } catch (e) {}
+        prInboxBpPick(it.number);
+        try { await bpSelectPR(detail); } catch (e) {}
+      } else {
+        /* 상세를 못 받으면 기존 경로(이 저장소 PR/브랜치 새로고침)로 한 번 더 시도 */
+        try { await bpOnRepoChange(); } catch (e) {}
+        prInboxBpPick(it.number);
+        try { await bpOnSelectChange('pr:' + it.number); } catch (e) {}
+      }
+      ok = !!(bpState.sel && String(bpState.sel.number) === String(it.number));
+      if (!ok) {
+        bpSetPill('⚠️ 연결 실패');
+        try { bpStatus('⚠️ ' + escapeHtmlStar(repoFull) + ' PR #' + it.number + ' 를 🌿 카드로 가져오지 못했어요. 🌿 카드의 🔄 새로고침으로 다시 시도하거나 ↗ GitHub에서 확인해 주세요.', 'err'); } catch (e) {}
+        try { showToast('⚠️ ' + repoFull + ' #' + it.number + ' 연결 실패', 'err'); } catch (e) {}
+        try { log('⚠️ 통합 PR 대기함: ' + repoFull + ' #' + it.number + ' 🌿 카드 연결 실패', 'warn'); } catch (e) {}
+      } else {
+        try { bpSetPill('📥 ' + repoFull + ' #' + it.number + ' 연결됨'); } catch (e) {}
+        /* 4) 🌿 카드의 PR·브랜치 목록도 새 저장소 기준으로 조용히 채운다 (선택·버튼 상태는 그대로) */
+        try { prInboxWarmBpList(token, it, detail).catch(function() {}); } catch (e) {}
+        /* 5) 요청에 따라 diff 펼치기 / 미리보기 실행 */
+        if (opts.diff) {
+          var dbox = $('bpDiffBox');
+          if (dbox && dbox.classList.contains('hidden')) { try { await bpToggleDiff(); } catch (e) {} }
+        }
+        if (bpState.sel) prInboxScrollToCard();
+        if (opts.preview) { try { await bpPreviewBranch(); } catch (e) {} }
+      }
+    } finally {
+      prInboxState.busyKey = '';
+      prInboxBusy(key, false);
+    }
+    return ok;
   }
 
   async function prInboxLoad(force) {
@@ -6648,13 +6866,14 @@ ${contextConstraint}`;
       var aiPill = '';
       try { aiPill = aiStagePillHtml({ title: it.title, branch: it.head, author: it.author }); } catch (e) { aiPill = ''; }
       var repoFull = it.owner + '/' + it.repo;
-      html += '<div class="mb-1 rounded-xl border" style="border-color:var(--line);background:rgba(99,102,241,0.05)">' +
-        '<div onclick="prInboxOpenAt(' + i + ',false)" style="cursor:pointer;padding:6px 8px 4px">' +
+      html += '<div class="mb-1 rounded-xl border" data-pr-row="' + escapeHtmlStar(prInboxRowKey(it)) + '" style="border-color:var(--line);background:rgba(99,102,241,0.05)">' +
+        '<div onclick="prInboxFocusPR(' + i + ',false)" style="cursor:pointer;padding:6px 8px 4px">' +
           '<div class="flex justify-between items-baseline gap-1"><span class="font-extrabold truncate">' + escapeHtmlStar(repoFull) + '</span><span class="shrink-0 opacity-70 font-mono">#' + it.number + '</span></div>' +
           '<div class="text-[10.5px] font-bold leading-snug" style="white-space:normal;word-break:break-word">' + escapeHtmlStar(it.title || '(제목 없음)') + (it.draft ? ' <span class="opacity-60">· 초안</span>' : '') + (aiPill ? ' ' + aiPill : '') + '</div>' +
           '<div class="opacity-70 text-[9px] mt-0.5" style="white-space:normal;word-break:break-word">🌿 ' + escapeHtmlStar(it.head || '-') + ' → ' + escapeHtmlStar(it.base || 'main') + ' · ' + escapeHtmlStar(bpRelTime(it.updated)) + ' <span class="opacity-70">(' + escapeHtmlStar(prInboxStamp(it.updated)) + ')</span></div>' +
         '</div>' +
         '<div class="flex gap-1 px-2 pb-1.5 flex-wrap">' +
+          '<button data-pr-preview class="btn btn-sm text-[9px] py-0.5 px-1.5 font-bold" style="background:#6366f1;color:#ffffff;border-color:#4f46e5" onclick="prInboxFocusPR(' + i + ',{preview:true})" title="이 PR의 저장소로 전환해 위 🌿 카드에 브랜치·PR을 세팅하고 미리보기까지 엽니다">👁️ 미리보기</button>' +
           '<button class="btn btn-sm text-[9px] py-0.5 px-1.5" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe" onclick="prInboxOpenAt(' + i + ',true)">📄 Diff</button>' +
           '<button class="btn btn-sm text-[9px] py-0.5 px-1.5" style="background:#ecfdf5;color:#047857;border-color:#a7f3d0" onclick="prInboxSquashMerge(' + i + ')">⚡ Squash 병합</button>' +
           (it.htmlUrl ? '<a class="btn btn-sm text-[9px] py-0.5 px-1.5 no-underline" style="background:#f8fafc;color:#334155;border-color:#cbd5e1" href="' + escapeHtmlStar(it.htmlUrl) + '" target="_blank" rel="noopener">↗ GitHub</a>' : '') +
@@ -6672,22 +6891,8 @@ ${contextConstraint}`;
   }
 
   async function prInboxOpenAt(i, wantDiff) {
-    var it = (window._prInboxView || [])[i];
-    if (!it) return;
-    try { rememberRepoOwner(it.repo, it.owner); } catch (e) {}
-    currentRepo = it.repo;
-    try { localStorage.setItem('current_repo', it.repo); } catch (e) {}
-    var selEl = $('repoSelect'); if (selEl) selEl.value = it.repo;
-    try { updateActiveRepoDisplay(); } catch (e) {}
-    try { await bpOnRepoChange(); } catch (e) {}
-    var bpSel = $('bpSelect'); if (bpSel) bpSel.value = 'pr:' + it.number;
-    await bpOnSelectChange('pr:' + it.number);
-    var card = $('branchPreviewCard');
-    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    if (wantDiff) {
-      var dbox = $('bpDiffBox');
-      if (dbox && dbox.classList.contains('hidden')) { try { await bpToggleDiff(); } catch (e) {} }
-    }
+    /* v9.7.3: 저장소 전환·🌿 카드 세팅은 prInboxFocusPR 한 곳에서 처리 (Diff 버튼은 같은 동선 + diff 펼치기) */
+    return prInboxFocusPR(i, { diff: !!wantDiff });
   }
 
   async function prInboxSquashMerge(i) {
@@ -6963,6 +7168,7 @@ ${contextConstraint}`;
   window.prInboxRender = prInboxRender;
   window.prInboxShowMore = prInboxShowMore;
   window.prInboxOpenAt = prInboxOpenAt;
+  window.prInboxFocusPR = prInboxFocusPR;
   window.prInboxSquashMerge = prInboxSquashMerge;
   window.bpPreviewPullPage = bpPreviewPullPage;
   window.bpInlineLocalAssets = bpInlineLocalAssets;
