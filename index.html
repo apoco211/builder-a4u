@@ -12205,8 +12205,8 @@ function startApp() {
       });
       var data = { schema: 'builder-orders/v1', updatedAt: today(), orders: list };
       var txt = JSON.stringify(data, null, 2);
-      /* 복사는 먼저 조용히 해 두고, 마지막 안내는 '내려받기 시작'으로 남긴다 */
-      try { if (typeof copyToClipboard === 'function') copyToClipboard(txt, 'orders.json'); } catch(e){}
+      /* 클립보드에도 조용히 넣어 둔다 (브라우저가 두 번째 내려받기를 막을 때 붙여넣기로 쓸 수 있게) */
+      try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).catch(function(){}); } } catch(e){}
       try {
         var blob = new Blob([txt], { type: 'application/json;charset=utf-8' });
         var url = URL.createObjectURL(blob);
@@ -12214,7 +12214,7 @@ function startApp() {
         a.href = url; a.download = 'orders.json';
         document.body.appendChild(a); a.click();
         setTimeout(function() { try { URL.revokeObjectURL(url); a.remove(); } catch(e){} }, 1500);
-        toast('⬇️ orders.json 내려받기 시작 — 저장소에 올려 PR 하면 모두에게 반영돼요', 'ok');
+        toast('⬇️ orders.json 내려받기 시작 — 저장소 루트에 올려 PR 하면 모두에게 반영돼요. (브라우저가 내려받기를 막으면 붙여넣기(Ctrl+V)로도 써요)', 'ok');
       } catch(e) {
         toast('⬇️ 내보내기 실패: ' + ((e && e.message) || e) + ' — 위 JSON 복사를 붙여넣어 주세요.', 'err');
       }
