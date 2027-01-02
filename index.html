@@ -26,7 +26,7 @@
   <!-- v9.7.6 보안 위생: object/embed 삽입·<base> 탈취 차단. 스크립트/연결 출처는 Babel 미리보기(new Function)·GSI·GitHub·Drive·Apps Script 호환 때문에 제한하지 않는다 -->
   <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'">
   <meta name="referrer" content="no-referrer">
-  <title>Builder-a4u v9.7.6</title>
+  <title>Builder-a4u v9.7.7</title>
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -569,13 +569,13 @@ window.__perfToggle = function(){
 <div class="sticky-header">
   <div class="flex flex-wrap justify-between items-center gap-2 px-1 md:px-2">
     <div class="flex flex-col gap-1 min-w-0 flex-1">
-      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.7.6</h1>
+      <h1 class="text-[13px] sm:text-[14px] md:text-[16px] font-black tracking-tight leading-none whitespace-nowrap">Builder-a4u v9.7.7</h1>
       
       <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[9px] font-black border bg-[var(--card)] text-[var(--txt)] shadow-sm w-fit max-w-full min-w-0 overflow-hidden flex-wrap" style="border-color:var(--line)">
         <span class="animate-pulse text-emerald-500">🟢</span> 
         <span id="currentActiveRepoDisplay" class="text-blue-600 dark:text-blue-400 whitespace-nowrap truncate min-w-0">builder-a4u</span>
         <span id="repoFavBadge" class="shrink-0" title="즐겨찾기 아님" style="margin-left:1px;font-size:8.5px;line-height:15px;white-space:nowrap;color:var(--muted);">♡</span>
-        <span id="dealStatusBadge" class="shrink-0" onclick="dealJumpToCard(event)" title="수주 상태 · 눌러서 수주·이관 도구 열기" style="cursor:pointer;margin-left:1px;padding:0 5px;border-radius:999px;border:1px solid #cbd5e1;background:#f1f5f9;color:#475569;font-size:8.5px;line-height:15px;font-weight:900;white-space:nowrap;">⚪ 일반</span><span id='aiTierBadge' class='shrink-0' onclick='openAiStatsModal()' title='📊 AI 작업 통계 · 무료/유료 전환' style='cursor:pointer;margin-left:1px;padding:0 5px;border-radius:999px;border:1px solid #a7f3d0;background:#ecfdf5;color:#065f46;font-size:8.5px;line-height:15px;font-weight:900;white-space:nowrap;'>🆓 무료AI</span><script>function renderAiTierBadge(){var b=document.getElementById('aiTierBadge');if(!b)return;var paid=false;try{paid=localStorage.getItem('builder_ai_tier')==='paid';}catch(e){}b.textContent=paid?'💳 유료AI':'🆓 무료AI';b.style.background=paid?'#eff6ff':'#ecfdf5';b.style.borderColor=paid?'#bfdbfe':'#a7f3d0';b.style.color=paid?'#1d4ed8':'#065f46';}function toggleAiTierBadge(){try{var paid=localStorage.getItem('builder_ai_tier')==='paid';localStorage.setItem('builder_ai_tier',paid?'free':'paid');}catch(e){}renderAiTierBadge();}renderAiTierBadge();</script>
+        <span id="dealStatusBadge" class="shrink-0" onclick="dealJumpToCard(event)" title="수주 상태 · 눌러서 수주·이관 도구 열기" style="cursor:pointer;margin-left:1px;padding:0 5px;border-radius:999px;border:1px solid #cbd5e1;background:#f1f5f9;color:#475569;font-size:8.5px;line-height:15px;font-weight:900;white-space:nowrap;">⚪ 일반</span><span id="deployModeBadge" class="shrink-0" title="배포 방식: 비공개·보안/DB형 — Cloudflare Pages(pages.dev) + central-hub 연동 대상" style="display:none;margin-left:1px;padding:0 5px;border-radius:999px;border:1px solid #bae6fd;background:#e0f2fe;color:#0369a1;font-size:8.5px;line-height:15px;font-weight:900;white-space:nowrap;">☁️ pages.dev</span><span id='aiTierBadge' class='shrink-0' onclick='openAiStatsModal()' title='📊 AI 작업 통계 · 무료/유료 전환' style='cursor:pointer;margin-left:1px;padding:0 5px;border-radius:999px;border:1px solid #a7f3d0;background:#ecfdf5;color:#065f46;font-size:8.5px;line-height:15px;font-weight:900;white-space:nowrap;'>🆓 무료AI</span><script>function renderAiTierBadge(){var b=document.getElementById('aiTierBadge');if(!b)return;var paid=false;try{paid=localStorage.getItem('builder_ai_tier')==='paid';}catch(e){}b.textContent=paid?'💳 유료AI':'🆓 무료AI';b.style.background=paid?'#eff6ff':'#ecfdf5';b.style.borderColor=paid?'#bfdbfe':'#a7f3d0';b.style.color=paid?'#1d4ed8':'#065f46';}function toggleAiTierBadge(){try{var paid=localStorage.getItem('builder_ai_tier')==='paid';localStorage.setItem('builder_ai_tier',paid?'free':'paid');}catch(e){}renderAiTierBadge();}renderAiTierBadge();</script>
       </div>
     </div>
     <div class="flex gap-1 items-stretch shrink-0 ml-auto">
@@ -1457,6 +1457,15 @@ window.__perfToggle = function(){
           </div>
           <div id="aiRepoOwnerHint" class="text-[9.5px] opacity-65 mt-1 leading-tight">개인 계정 또는 조직을 고르세요. 조직을 고르면 그 조직 아래에 레포가 만들어집니다.</div>
         </div>
+        <!-- v9.7.7: 배포 방식 선택 1줄 (기본 공개형 github.io / 비공개·보안·DB형 pages.dev + central-hub) -->
+        <div>
+          <label class="text-[10px] font-bold block mb-1 text-gray-700 dark:text-gray-300">5. 배포 방식</label>
+          <select id="aiRepoDeployMode" class="input text-[13px] py-1.5 font-bold w-full" onchange="onDeployModeSelectChange('ai')">
+            <option value="public" selected>공개형 (github.io)</option>
+            <option value="cf">비공개·보안/DB형 (pages.dev + central-hub)</option>
+          </select>
+          <div id="aiRepoCfHint" class="text-[9.5px] font-bold mt-1" style="display:none;color:#0369a1;">[CF연결] 첫명령 프롬프트·IDEAS.md에 자동으로 들어가요 (토큰은 피클 보안 금고)</div>
+        </div>
         <div class="text-[9.5px] opacity-65 leading-tight">레포를 만든 직후 <b>.github</b> 파일 7개와 ANTHROPIC_API_KEY Secret을 자동으로 넣습니다(키를 저장해 둔 경우). 무료 워커는 키 없이도 답하고, @claude는 Claude GitHub App이 필요합니다.</div>
       </div>
       <button id="aiFinalCreateBtn" onclick="createNewProjectWithAI()" class="btn btn-emerald w-full mt-2 py-3 text-[13px] font-black shadow-md opacity-50 cursor-not-allowed">🚀 이 설정으로 프로젝트 생성 &amp; 자동 배포</button>
@@ -1479,8 +1488,17 @@ window.__perfToggle = function(){
       </div>
       <div>
         <label class="text-[10px] font-bold block mb-1">레포 이름 (영문)</label>
-        <input id="firstCmdRepoInput" class="input text-[12px] py-2" placeholder="예: taxi-call-pro">
+        <input id="firstCmdRepoInput" class="input text-[12px] py-2" placeholder="예: taxi-call-pro" oninput="onFirstCmdRepoInputChange()">
       </div>
+      <!-- v9.7.7: 배포 방식 선택 1줄 (기본 공개형 github.io / 비공개·보안·DB형 pages.dev + central-hub) -->
+      <div class="flex items-center gap-2">
+        <label class="text-[11px] font-bold shrink-0" for="firstCmdDeployMode">배포 방식</label>
+        <select id="firstCmdDeployMode" class="input text-[13px] py-2 font-bold flex-1 min-w-0" onchange="onDeployModeSelectChange('first')">
+          <option value="public" selected>공개형 (github.io)</option>
+          <option value="cf">비공개·보안/DB형 (pages.dev + central-hub)</option>
+        </select>
+      </div>
+      <div id="firstCmdCfHint" class="text-[10.5px] font-bold leading-snug" style="display:none;color:#0369a1;">[CF연결] Cloudflare Pages 자동 연결 · central-hub 뒷방 연동 대상</div>
       <div class="grid grid-cols-2 gap-2">
         <div>
           <label class="text-[10px] font-bold block mb-1">Q1. 주로 어디서 쓸까?</label>
@@ -3696,9 +3714,11 @@ function closeArtifactCleanupModal(){
     const d = new Date();
     const stamp = d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
     const lines = [];
-    var builderVer = 'v9.7.6';
+    var builderVer = 'v9.7.7';
     try { var verMatch = String(document.title || '').match(/Builder-a4u\s+(v\d+\.\d+\.\d+)/i); if (verMatch) builderVer = verMatch[1]; } catch (e) {}
     lines.push('> 마지막 업데이트: ' + stamp + ' (KST) · Builder-a4u ' + builderVer + ' · ' + getActiveRepoOwner() + '/' + currentRepo);
+    /* v9.7.7: 비공개·보안·DB형 배포 대상이면 IDEAS.md 머리말에 [CF연결] 안내 1줄 자동 삽입 */
+    try { if (window.getDeployModeForRepo && window.getDeployModeForRepo(currentRepo) === 'cf' && window.CF_CONNECT_LINE) lines.push('> ' + window.CF_CONNECT_LINE); } catch(e){}
     lines.push('');
     items.forEach((it) => {
       const body = String(it.text || '').replace(/\r/g, '').trim().split('\n').map(l => l.replace(/\s+$/, '')).join('\n  ');
@@ -10161,6 +10181,8 @@ if ('serviceWorker' in navigator) {
       if (!pat) return showToast('PAT 필요 - 설정 탭에서 입력', 'err');
       const iconOpts = window.aiIconOptions || { color: '#10b981', emoji: '✨' };
       if (window.aiIconCustomPhoto) iconOpts.photo = window.aiIconCustomPhoto;
+      // v9.7.7: 배포 방식 (공개형 github.io / 비공개·보안·DB형 pages.dev + central-hub)
+      const deployMode = ($('aiRepoDeployMode')?.value === 'cf') ? 'cf' : 'public';
       // v9.6.0: 개인/조직 선택 + 기본 무료 AI 워커 자동 포함
       const ownerSelEl = $('aiRepoOwnerSelect');
       const targetOwner = (ownerSelEl && ownerSelEl.value) ? String(ownerSelEl.value).trim() : '';
@@ -10181,6 +10203,8 @@ if ('serviceWorker' in navigator) {
             throw new Error(`레포 생성 실패: ${err.slice(0,200)}`);
           }
           log(`✅ 레포 생성 성공: ${ownerLabel}/${repoName}`, 'ok');
+          try { window.setDeployModeForRepo(repoName, deployMode); window._aiDeployMode = deployMode; } catch(e){}
+          log('🌐 배포 방식: ' + (deployMode === 'cf' ? '비공개·보안/DB형 (pages.dev + central-hub) — 첫명령·IDEAS.md에 [CF연결] 자동 삽입' : '공개형 (github.io)'), 'info');
           // v9.6.7: 체크박스 없이 무조건 무료 AI 워커 팩 7개 설치 + Anthropic Secret 자동 주입
           try {
             showToast('🤖 AI 워커 템플릿 설치 중...', 'info');
@@ -10375,6 +10399,67 @@ if ('serviceWorker' in navigator) {
     };
     rd.readAsDataURL(f);
   };
+  /* ===== v9.7.7: 배포 방식 선택 (공개형 github.io / 비공개·보안·DB형 pages.dev + central-hub) =====
+     비밀값은 절대 저장하지 않는다. 저장하는 값은 'public' | 'cf' 문자열 하나뿐이고,
+     토큰은 피클 보안 금고(CLOUDFLARE_PAGES_API_TOKEN)에만 둔다. */
+  window.DEPLOY_MODE_LS_PREFIX = 'deploy_mode_';
+  window.CF_CONNECT_TAG = '[CF연결]';
+  window.CF_CONNECT_LINE = '[CF연결] Cloudflare Pages 자동 연결 및 central-hub 뒷방 연동 대상 · 토큰은 피클 보안 금고 CLOUDFLARE_PAGES_API_TOKEN 사용';
+  window.getDeployModeForRepo = function(repo){
+    try { return localStorage.getItem(window.DEPLOY_MODE_LS_PREFIX + (repo || '')) === 'cf' ? 'cf' : 'public'; } catch(e){ return 'public'; }
+  };
+  window.setDeployModeForRepo = function(repo, mode){
+    if(!repo) return;
+    try { localStorage.setItem(window.DEPLOY_MODE_LS_PREFIX + repo, mode === 'cf' ? 'cf' : 'public'); } catch(e){}
+  };
+  window.isCfDeployTarget = function(repo, demoUrl){
+    if (demoUrl && /pages\.dev/i.test(String(demoUrl))) return true;
+    return window.getDeployModeForRepo(repo) === 'cf';
+  };
+  window.updateDeployModeHint = function(sel, hint){
+    try { if (hint) hint.style.display = (sel && sel.value === 'cf') ? 'block' : 'none'; } catch(e){}
+  };
+  window.onFirstCmdRepoInputChange = function(){
+    try {
+      var repo = ($('firstCmdRepoInput')?.value || '').trim();
+      var sel = $('firstCmdDeployMode');
+      if (!repo || !sel) return;
+      var mode = window.getDeployModeForRepo(repo);
+      sel.value = (mode === 'cf') ? 'cf' : 'public';
+      window.updateDeployModeHint(sel, $('firstCmdCfHint'));
+    } catch(e){}
+  };
+  window.onDeployModeSelectChange = function(which){
+    try {
+      if (which === 'ai') {
+        var aiSel = $('aiRepoDeployMode');
+        var aiMode = (aiSel && aiSel.value === 'cf') ? 'cf' : 'public';
+        window.updateDeployModeHint(aiSel, $('aiRepoCfHint'));
+        window._aiDeployMode = aiMode;
+        var fSel = $('firstCmdDeployMode'); if (fSel) { fSel.value = aiMode; window.updateDeployModeHint(fSel, $('firstCmdCfHint')); }
+        var repoA = ($('aiRepoNameInput')?.value || '').trim(); if (repoA) window.setDeployModeForRepo(repoA, aiMode);
+      } else {
+        var fSel2 = $('firstCmdDeployMode');
+        var fMode = (fSel2 && fSel2.value === 'cf') ? 'cf' : 'public';
+        window.updateDeployModeHint(fSel2, $('firstCmdCfHint'));
+        window._aiDeployMode = fMode;
+        var repo = ($('firstCmdRepoInput')?.value || '').trim();
+        if (repo) {
+          window.setDeployModeForRepo(repo, fMode);
+          try { updateActiveRepoDisplay(); } catch(e){}
+          try { if (typeof window.ordRefreshCard === 'function') window.ordRefreshCard(); } catch(e){}
+        }
+      }
+    } catch(e){}
+  };
+  window.applyDeployModeToPrompt = function(text, mode){
+    var t = String(text || '');
+    if (mode !== 'cf') return t;
+    if (t.indexOf(window.CF_CONNECT_TAG) >= 0) return t;
+    var lines = t.split('\n');
+    if (lines.length && lines[0].trim()) return lines[0] + '\n' + window.CF_CONNECT_LINE + '\n' + lines.slice(1).join('\n');
+    return window.CF_CONNECT_LINE + (t ? '\n' + t : '');
+  };
   window.openFirstCommandModal = function(){
     const m=$('firstCommandModal'); if(!m) return;
     try{
@@ -10382,6 +10467,15 @@ if ('serviceWorker' in navigator) {
       if(idea && $('firstCmdIdeaInput') && !$('firstCmdIdeaInput').value) $('firstCmdIdeaInput').value = idea;
       const rn = ($('aiRepoNameInput')?.value || window._lastSelectedRepoName || currentRepo || '').trim();
       if(rn && $('firstCmdRepoInput') && !$('firstCmdRepoInput').value) $('firstCmdRepoInput').value = rn;
+      /* v9.7.7: 배포 방식 — 이 레포에 저장된 값(기본 공개형)을 그대로 보여 준다 */
+      var dmSel = $('firstCmdDeployMode');
+      if (dmSel) {
+        var dmRepo = ($('firstCmdRepoInput')?.value || currentRepo || '').trim();
+        var dm = window.getDeployModeForRepo(dmRepo);
+        if (window._aiDeployMode === 'cf' && !dmRepo) dm = 'cf';
+        dmSel.value = (dm === 'cf') ? 'cf' : 'public';
+        window.updateDeployModeHint(dmSel, $('firstCmdCfHint'));
+      }
     }catch(e){}
     m.style.display='flex'; document.body.classList.add('modal-open');
   };
@@ -10395,22 +10489,26 @@ if ('serviceWorker' in navigator) {
     const q3Raw = ($('firstCmdQ3')?.value || '').trim();
     const q4 = $('firstCmdQ4')?.value || '심플하고 크게';
     const q3Empty = !q3Raw;
+    // v9.7.7: 배포 방식 (기본 공개형 github.io / 비공개·보안·DB형 pages.dev + central-hub)
+    const deployMode = ($('firstCmdDeployMode')?.value === 'cf') ? 'cf' : 'public';
+    try { window.setDeployModeForRepo(repo, deployMode); } catch(e){}
     // v9.3.1 FIX: 이어붙이기만 하던 걸 AI 다듬기로 바꿈. fallback도 placeholder 없이, 빌더용 규칙 2줄 빼고 고친 버전으로.
     const buildFallback = function(q3ForFallback){
-      return '[새 앱 첫명령 v1.0 - 단일 HTML 한 번에]\n\n앱 생각: ' + idea + '\n레포: ' + repo + '\nQ1 주로 어디서 쓸까: ' + q1 + '\nQ2 저장/로그인: ' + q2 + '\nQ3 첫 화면에 꼭 있어야 할 것: ' + q3ForFallback + '\nQ4 디자인 느낌: ' + q4 + '\n\n이걸로 ' + repo + ' 앱을 단일 HTML 파일 하나로 한 번에 만들어줘.\n규칙:\n- 단일 HTML 한 번에, 외부 파일 나누지 마.\n- iPhone 사파리 기준 터치/클릭 정상 동작, 모든 버튼·토글에 실제 기능 연결, 모호한 요구는 구현 전 한 번 되묻기.\n- 요청하지 않은 AI 챗봇·부가 탭 추가 금지, 핵심 기능만.\n- 전체 코드는 복사박스에 한 번에 주되, 너무 길어 잘릴 것 같으면 단일 HTML 파일 다운로드로 줘도 됨.\n- 마지막에 빌드번호와 빌드요약 복사박스를 꼭 넣어줘.\n  빌드번호 형식: v1.0\n  빌드요약: 바뀐 거 3줄 이내로.';
+      return window.applyDeployModeToPrompt('[새 앱 첫명령 v1.0 - 단일 HTML 한 번에]\n\n앱 생각: ' + idea + '\n레포: ' + repo + '\nQ1 주로 어디서 쓸까: ' + q1 + '\nQ2 저장/로그인: ' + q2 + '\nQ3 첫 화면에 꼭 있어야 할 것: ' + q3ForFallback + '\nQ4 디자인 느낌: ' + q4 + '\n\n이걸로 ' + repo + ' 앱을 단일 HTML 파일 하나로 한 번에 만들어줘.\n규칙:\n- 단일 HTML 한 번에, 외부 파일 나누지 마.\n- iPhone 사파리 기준 터치/클릭 정상 동작, 모든 버튼·토글에 실제 기능 연결, 모호한 요구는 구현 전 한 번 되묻기.\n- 요청하지 않은 AI 챗봇·부가 탭 추가 금지, 핵심 기능만.\n- 전체 코드는 복사박스에 한 번에 주되, 너무 길어 잘릴 것 같으면 단일 HTML 파일 다운로드로 줘도 됨.\n- 마지막에 빌드번호와 빌드요약 복사박스를 꼭 넣어줘.\n  빌드번호 형식: v1.0\n  빌드요약: 바뀐 거 3줄 이내로.', deployMode);
     };
     const btn = $('firstCmdBuildBtn'); const btnOrig = btn ? btn.textContent : '';
     const st = $('firstCmdStatus'); const ta = $('firstCmdOutput');
     if(btn){ btn.disabled=true; btn.textContent='🤖 AI가 다듬는 중...'; }
     if(st) st.textContent='🤖 AI가 생각 + 답변을 다듬는 중...';
     try{
-      const aiPrompt = '너는 새 앱 첫명령 프롬프트 작성자다. 아래 재료로 AI에 바로 붙여넣을 수 있는 첫명령 프롬프트 하나만 만들어줘. 설명이나 해설은 절대 붙이지 마. 프롬프트 본문만 출력해.\n\n[재료]\n앱 생각: ' + idea + '\n레포: ' + repo + '\nQ1 주로 어디서 쓸까: ' + q1 + '\nQ2 저장/로그인: ' + q2 + '\nQ3 첫 화면에 꼭 있어야 할 것: ' + (q3Empty ? '(비워둠 - 앱 생각에서 가장 중요한 첫 화면 기능 1개를 네가 구체적으로 추측해서 채워줘. 절대 "첫 화면 핵심 기능 1개" 같은 placeholder 문구를 그대로 쓰지 마.)' : q3Raw) + '\nQ4 디자인 느낌: ' + q4 + '\n\n[만들 프롬프트 형식]\n[새 앱 첫명령 v1.0 - 단일 HTML 한 번에] 로 시작\n앱 생각 / 레포 / Q1~Q4를 다듬어서 넣고, Q3가 비어있었으면 추측한 구체적인 기능을 넣었음을 티내지 말고 자연스럽게 적어\n그 다음 "이걸로 ' + repo + ' 앱을 단일 HTML 파일 하나로 한 번에 만들어줘." 흐름 3~4단계로 적어 (예: 경험 쓰기 -> 힌트 보기 -> 컨셉 고르기 -> 저장)\n규칙은 딱 이 5개만:\n- 단일 HTML 한 번에, 외부 파일 나누지 마.\n- iPhone 사파리 기준 터치/클릭 정상 동작, 모든 버튼·토글에 실제 기능 연결, 모호한 요구는 구현 전 한 번 되묻기.\n- 요청하지 않은 AI 챗봇·부가 탭 추가 금지, 핵심 기능만.\n- 전체 코드는 복사박스에 한 번에 주되, 너무 길어 잘릴 것 같으면 단일 HTML 파일 다운로드로 줘도 됨.\n- 마지막에 빌드번호와 빌드요약 복사박스를 꼭 넣어줘. 빌드번호 형식 v1.0, 빌드요약 3줄 이내.\n주의: "기존 UI를 바꾸지 마" 같은 기존 앱 수정용 규칙은 새 앱이라서 절대 넣지 마. "긴 코드를 채팅창에 타이핑하지 마" 같은 문장도 넣지 마. 대신 복사박스로 달라고 해.\n외부 API가 필요한지 재료에서 판단해서, 필요 없으면 "API 없이 로컬로" 라고 한 줄 넣어.';
+      const aiPrompt = '너는 새 앱 첫명령 프롬프트 작성자다. 아래 재료로 AI에 바로 붙여넣을 수 있는 첫명령 프롬프트 하나만 만들어줘. 설명이나 해설은 절대 붙이지 마. 프롬프트 본문만 출력해.\n\n[재료]\n앱 생각: ' + idea + '\n레포: ' + repo + '\nQ1 주로 어디서 쓸까: ' + q1 + '\nQ2 저장/로그인: ' + q2 + '\nQ3 첫 화면에 꼭 있어야 할 것: ' + (q3Empty ? '(비워둠 - 앱 생각에서 가장 중요한 첫 화면 기능 1개를 네가 구체적으로 추측해서 채워줘. 절대 "첫 화면 핵심 기능 1개" 같은 placeholder 문구를 그대로 쓰지 마.)' : q3Raw) + '\nQ4 디자인 느낌: ' + q4 + '\n배포 방식: ' + (deployMode === 'cf' ? '비공개·보안/DB형 (pages.dev + central-hub)' : '공개형 (github.io)') + '\n\n[만들 프롬프트 형식]\n[새 앱 첫명령 v1.0 - 단일 HTML 한 번에] 로 시작' + (deployMode === 'cf' ? '\n첫 줄 바로 다음 줄에 아래를 글자 그대로 한 줄 넣어(빠뜨리지 마): ' + window.CF_CONNECT_LINE : '') + '\n앱 생각 / 레포 / Q1~Q4를 다듬어서 넣고, Q3가 비어있었으면 추측한 구체적인 기능을 넣었음을 티내지 말고 자연스럽게 적어\n그 다음 "이걸로 ' + repo + ' 앱을 단일 HTML 파일 하나로 한 번에 만들어줘." 흐름 3~4단계로 적어 (예: 경험 쓰기 -> 힌트 보기 -> 컨셉 고르기 -> 저장)\n규칙은 딱 이 5개만:\n- 단일 HTML 한 번에, 외부 파일 나누지 마.\n- iPhone 사파리 기준 터치/클릭 정상 동작, 모든 버튼·토글에 실제 기능 연결, 모호한 요구는 구현 전 한 번 되묻기.\n- 요청하지 않은 AI 챗봇·부가 탭 추가 금지, 핵심 기능만.\n- 전체 코드는 복사박스에 한 번에 주되, 너무 길어 잘릴 것 같으면 단일 HTML 파일 다운로드로 줘도 됨.\n- 마지막에 빌드번호와 빌드요약 복사박스를 꼭 넣어줘. 빌드번호 형식 v1.0, 빌드요약 3줄 이내.\n주의: "기존 UI를 바꾸지 마" 같은 기존 앱 수정용 규칙은 새 앱이라서 절대 넣지 마. "긴 코드를 채팅창에 타이핑하지 마" 같은 문장도 넣지 마. 대신 복사박스로 달라고 해.\n외부 API가 필요한지 재료에서 판단해서, 필요 없으면 "API 없이 로컬로" 라고 한 줄 넣어.';
       const res = await callGeminiAPI(aiPrompt, 0.3, false);
       let text = (typeof res === 'string') ? res : (res && res.text ? res.text : '');
       text = String(text || '').replace(/```[a-z]*\n?/gi, '').replace(/```/g, '').trim();
       if(!text || text.length < 100) throw new Error('AI 응답이 너무 짧아요');
+      text = window.applyDeployModeToPrompt(text, deployMode);
       if(ta) ta.value = text;
-      if(st) st.textContent = 'AI가 다듬었어요.' + (q3Empty ? ' Q3는 생각에서 추측해서 채웠어요.' : '') + ' [프롬프트 복사] 누르면 AI창에 바로 붙여넣을 수 있어요.';
+      if(st) st.textContent = 'AI가 다듬었어요.' + (q3Empty ? ' Q3는 생각에서 추측해서 채웠어요.' : '') + (deployMode === 'cf' ? ' [CF연결] 줄이 들어갔어요.' : '') + ' [프롬프트 복사] 누르면 AI창에 바로 붙여넣을 수 있어요.';
       showToast('🤖 AI가 프롬프트 다듬었어요!', 'ok');
     }catch(e){
       // fallback: 이어붙이기지만 placeholder 없이, 빌더용 규칙 빼고 고친 버전
@@ -10901,6 +10999,11 @@ function setupEventListeners() {
       favBadge.title = isFav ? '즐겨찾기' : '즐겨찾기 아님';
       favBadge.style.color = isFav ? '#f59e0b' : 'var(--muted)';
     }
+    // v9.7.7: 현재 레포가 비공개·보안·DB형(pages.dev + central-hub) 대상이면 헤더에 뱃지 표시
+    try {
+      const dmBadge = $('deployModeBadge');
+      if (dmBadge) dmBadge.style.display = (window.isCfDeployTarget && window.isCfDeployTarget(currentRepo || 'builder-a4u')) ? 'inline-block' : 'none';
+    } catch(e) {}
     // 탭 타이틀도 업데이트
     try {
       const titleEl = document.querySelector('h1');
@@ -12045,7 +12148,7 @@ function startApp() {
       h +=   '<div class="flex justify-between items-start gap-1.5">';
       h +=     '<div class="min-w-0 flex-1" role="button" tabindex="0" onclick="ordGoRepo(\'' + idAttr + '\')" title="눌러서 이 저장소로 전환 + 미리보기" style="cursor:pointer">';
       h +=       '<div class="text-[11px] font-black" style="white-space:normal;word-break:break-word">' + esc(it.client || '고객명 없음') + ' <span class="opacity-40">·</span> ' + esc(it.project || '프로젝트명 없음') + '</div>';
-      h +=       '<div class="text-[9px] opacity-70 mt-0.5" style="white-space:normal;word-break:break-word">📦 ' + esc(it.package || '금액 미정') + ' · <span class="font-mono">' + esc(full) + '</span></div>';
+      h +=       '<div class="text-[9px] opacity-70 mt-0.5" style="white-space:normal;word-break:break-word">📦 ' + esc(it.package || '금액 미정') + ' · <span class="font-mono">' + esc(full) + '</span>' + ((window.isCfDeployTarget && window.isCfDeployTarget(t.repo, it.demo)) ? ' <span class="inline-flex items-center text-[9px] font-black px-1.5 py-0.5 rounded-full align-middle" style="background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd;" title="비공개·보안/DB형 배포 대상 — Cloudflare Pages(pages.dev) + central-hub">☁️ pages.dev</span>' : '') + '</div>';
       if (it.demo) h += '<div class="text-[9px] mt-0.5" style="white-space:normal;word-break:break-word"><a href="' + esc(it.demo) + '" target="_blank" rel="noopener" class="underline" onclick="event.stopPropagation()">🌐 시연 링크 열기</a></div>';
       if (it.note) h += '<div class="text-[9px] opacity-55 mt-0.5" style="white-space:normal;word-break:break-word">' + esc(it.note) + '</div>';
       h +=     '</div>';
@@ -12197,7 +12300,7 @@ function startApp() {
         live.innerHTML = '✅ 열린 PR이 없어요 · <a href="' + esc(gh) + '" target="_blank" rel="noopener" class="underline">↗ GitHub PR 목록</a>';
         return;
       }
-      var h = '<div class="font-bold mb-1">🔀 ' + esc(t.full) + ' 열린 PR ' + prs.length + '개</div>';
+      var h = '<div class="font-bold mb-1">🔀 ' + esc(t.full) + ' 열린 PR ' + prs.length + '개' + ((window.isCfDeployTarget && window.isCfDeployTarget(t.repo, it.demo)) ? ' <span class="inline-flex items-center text-[9px] font-black px-1.5 py-0.5 rounded-full align-middle" style="background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd;" title="비공개·보안/DB형 배포 대상 — Cloudflare Pages(pages.dev) + central-hub">☁️ pages.dev</span>' : '') + '</div>';
       for (var i = 0; i < prs.length; i++) {
         var p = prs[i] || {};
         h += '<div class="flex justify-between items-center gap-1 py-1" style="border-bottom:1px solid var(--line)">' +
